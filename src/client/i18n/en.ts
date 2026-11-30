@@ -1,5 +1,10 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "Character help": "Character help",
+  "Character help: {character}": "Character help: {character}",
+  "Character details": "Character details",
+  "Close character help": "Close character help",
+
   "{practice} to practise · {fresh} new · {total} cards":
     "{practice} to practise · {fresh} new · {total} cards",
   "Tap a card to reveal its meaning. Your ratings help choose which words and characters to bring back in future sessions.":

@@ -1,6 +1,11 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "Character help": "Aide sur le caractère",
+  "Character help: {character}": "Aide sur le caractère : {character}",
+  "Character details": "Détails du caractère",
+  "Close character help": "Fermer l’aide sur le caractère",
+
   "{practice} to practise · {fresh} new · {total} cards":
     "{practice} à travailler · {fresh} nouvelles · {total} cartes",
   "Tap a card to reveal its meaning. Your ratings help choose which words and characters to bring back in future sessions.":
