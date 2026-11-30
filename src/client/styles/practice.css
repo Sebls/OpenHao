@@ -275,3 +275,62 @@
   gap: 10px;
   align-items: center;
 }
+
+.practice .practice-character {
+  display: inline;
+  min-height: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 2px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+  text-decoration: underline dotted var(--muted);
+  text-underline-offset: 0.2em;
+}
+.practice .practice-character:hover,
+.practice .practice-character[aria-expanded="true"] {
+  color: var(--primary);
+  background: var(--selected);
+}
+.practice-character-help {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 240px;
+  max-width: calc(100vw - 16px);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 4px 16px rgb(11 16 21 / 10%);
+}
+.practice-character-help > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.practice-character-help button {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+.practice-character-help button:hover {
+  background: transparent;
+  color: var(--text);
+}

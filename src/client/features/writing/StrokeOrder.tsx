@@ -22,14 +22,14 @@ export function StrokeOrder({
 }: {
   entry: Entry;
   visible: boolean;
-  onPractise: () => void;
+  onPractise?: () => void;
 }) {
   const { t } = useI18n();
   const characters = writingCharacters(entry.form);
   const [expanded, setExpanded] = useState(readStrokeOrderPreference);
   const singleCharacter = entry.kind === "character" && characters.length === 1;
   if (!characters.length) return null;
-  const practiceButton = (
+  const practiceButton = onPractise && (
     <button className="full" onClick={onPractise}>
       {t(
         characters.length === 1
