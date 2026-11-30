@@ -20,6 +20,16 @@ Open the document, select a word on its original page, or use **Text companion &
 
 Lesson 1 is physical page 1 of `new-hsk-1`. It contains 47 entries, 77 occurrences and 12 reviewed questions across all seven categories; listening questions are hidden until local playback has completed successfully. Pages 2–5 remain readable originals marked **Not prepared**. Decorative seals and a tiny illustration label are visible but not confidently transcribed. Sentence-level/mixed-name IPA is omitted where unreviewed; word and character IPA remains available. The page's coverage notes disclose these exceptions.
 
+## Flashcards · 2026-11-30
+
+Open a document and choose **Flashcards** in the top navigation, or **Flashcards for page** beside the reader heading. The compact **Document**, **Study material** and **Cards this session** selectors choose the document, physical page/whole-document scope and up to 10, 20 or 50 cards. Session size stays selected across deck changes. The deck comes from each page’s prepared `flashcards.json`, which references its existing entries and annotations. Meanings and pronunciation stay in `entries.json`. The preparation policy includes reviewed Hanzi characters/words of up to four characters; sentences and images are excluded.
+
+Recall the meaning from the Hanzi front, then click/tap the card (or press Enter/Space) to reveal the meaning, reviewed pinyin and separately labeled IPA. Click again to turn it back without grading. Reduced-motion preferences use a static side swap. **Supporting details** expands the explanation. The **ⓘ** icon opens the full reader-style details without leaving the session: available parts, tone guides, stroke order/history, grammar and original text. Explore linked characters/sentences or start writing practice; **Flashcards** resumes the card. Escape/Close returns to the same revealed card.
+
+Rate recall with **Again — Repeat this session**, **Hard — More practice**, **Good — Regular practice** or **Easy — Less practice**. These choices tell the app which words and characters to bring back more often in future sessions. Again repeats the card in the current session too. New sessions choose cards randomly, favoring difficult and unseen material; all cards remain available without dates or waiting periods. Cards you know well can still appear occasionally. Counts show cards to practise (Again/Hard), unseen cards and the deck total.
+
+Recall ratings persist in this browser on this device under `openhao.flashcards.v1` (payload version 2). Old interval-based progress is read and converted into recall preferences while preserving review/lapse counts. Page and document scopes share progress for identical cards; different meanings, readings, documents and explanation languages stay separate. Unchanged semantic cards survive revisions. Reloading resets the session but retains saved preferences; clearing browser data removes them. Save failures are shown, and practice remains usable in the current deck. **How flashcards work** keeps guidance and storage information in a disclosure. There is no account or synchronization.
+
 ### Prepare or curate library flashcards
 
 After authoring/reviewing a requested page and marking it ready in staging, run:

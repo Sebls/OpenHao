@@ -15,6 +15,7 @@ src/
       reader/                 PDF canvas, overlays, geometry, accessible learning units
       learning-details/       Entry explanations, pronunciation text, character history and bundled history metadata
       practice/               Question eligibility, session reducer, practice/results UI
+      flashcards/             Reviewed decks, recall-weighted practice, browser storage and study UI
       writing/                Session reducer, boards, diagrams, local Hanzi Writer adapter
       speech/                 Local Mandarin voice lifecycle and playback controls
     ui/                       Shared sequence layout controls
@@ -27,6 +28,9 @@ src/
     http/sendFile.ts          File delivery and PDF byte ranges
     routes/hanzi.ts           Local character-data delivery
   content/
+    library/flashcards.ts     Preparation policy and legacy deck compatibility
+    library/readPage.ts       Shared prepared-page loader for HTTP/static export
+    commands/flashcards.ts    Additive page-scoped flashcard preparation
     cli.ts                    Command dispatch and error reporting
     options.ts                Typed command-line option parsing
     commands/                 Extraction, publication, lookup/repair, diagnostics
@@ -54,7 +58,7 @@ The browser and Node configurations both inherit strict TypeScript checking from
 
 Prepared data stays in `data/`, independent of source and builds. Published revisions and stable correction references are unchanged. This refactor does not prepare or republish lessons.
 
-The app owns the loaded document/revision, page, annotation selection, navigation, and session lifetime. Practice and writing use pure typed reducers. Their components dispatch actions instead of rewriting whole session objects. Board callbacks identify the character occurrence by index, so repeated characters keep independent progress. UI preferences retain their existing local-storage keys; learner progress remains in memory.
+The app owns the loaded document/revision, page, annotation selection, navigation, and session lifetime. Practice and writing use pure typed reducers. Their components dispatch actions instead of rewriting whole session objects. Board callbacks identify the character occurrence by index, so repeated characters keep independent progress. UI preferences retain their existing local-storage keys. Flashcard definitions live in page-level library files and reference entries/annotations without duplicating text. The client resolves supplied definitions; the content loader handles legacy v1 compatibility for HTTP/static export. Flashcard recall preferences persist separately in browser storage; other session state remains in memory.
 
 PDF.js and Hanzi Writer remain behind feature-specific adapters. The custom Hanzi SVG target implements its public rendering surface; one documented type assertion bridges upstream declarations that also include unused private base-class helpers. Pointer capture, cleanup, remaining-stroke playback, and local character loading are preserved.
 
