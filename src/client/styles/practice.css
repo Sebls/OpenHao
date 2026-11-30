@@ -317,4 +317,20 @@
 }
 .practice-character-help button {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1;
+}
+.practice-character-help button:hover {
+  background: transparent;
+  color: var(--text);
 }
