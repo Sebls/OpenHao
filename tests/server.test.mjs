@@ -180,6 +180,14 @@ p=f.open();q=p.new_page();q.insert_text((80,100),'你好',fontname='china-s',fon
       (await get(base, "/pdfjs/cmaps/UniGB-UCS2-H.bcmap")).status,
       200,
     );
+    const legacyPayload = await (
+      await get(base, "/api/document/http-fixture/1")
+    ).json();
+    assert.equal(legacyPayload.pages.p0001.flashcards.flashcards.length, 1);
+    assert.equal(
+      legacyPayload.pages.p0001.flashcards.flashcards[0].entryId,
+      "e1",
+    );
     const revision = path.join(data, "library/http-fixture/revisions/1");
     fs.cpSync(revision, stage, { recursive: true });
     const next = read(path.join(stage, "manifest.json"));
@@ -187,6 +195,11 @@ p=f.open();q=p.new_page();q.insert_text((80,100),'你好',fontname='china-s',fon
     next.contentRevision = 2;
     next.title = "New revision";
     write(path.join(stage, "manifest.json"), next);
+    // An authored empty deck overrides legacy inference in the served revision.
+    write(path.join(stage, "pages/p0001/flashcards.json"), {
+      ...identity,
+      flashcards: [],
+    });
     cli("publish", ["--id", "http-fixture"]);
     cat = await (await get(base, "/api/catalog")).json();
     assert.equal(cat.documents[0].contentRevision, 2);
@@ -199,6 +212,11 @@ p=f.open();q=p.new_page();q.insert_text((80,100),'你好',fontname='china-s',fon
       (await (await get(base, "/api/document/http-fixture/2")).json()).manifest
         .title,
       "New revision",
+    );
+    assert.deepEqual(
+      (await (await get(base, "/api/document/http-fixture/2")).json()).pages
+        .p0001.flashcards.flashcards,
+      [],
     );
     write(path.join(data, "library/invalid/current.json"), { revision: 1 });
     write(path.join(data, "library/invalid/revisions/1/manifest.json"), {
