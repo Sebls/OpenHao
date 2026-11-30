@@ -42,6 +42,20 @@ Use the [current visual design and reference roles](design-references/README.md)
 
 Issue #11 adds a saved explanation-language preference (EN/FR), with English fallback when French is unavailable. The interface stays English. Optional `variantGroup` metadata links parallel v1 packages into one library card. Switching in Reader or Writing retains the physical page and annotation; switching in Practice retains the page scope and reloads the selected language's question bank in setup. Leçon 00 is the pilot using its existing French translation. Stable category IDs remain unchanged; French practice displays “Chinese → French” and “French → Chinese.” This overrides the earlier English-only teaching scope for paired materials.
 
+### Flashcards and saved recall preferences · 2026-11-30
+
+Issue [#8](https://github.com/Sebls/OpenHao/issues/8) authorizes a separate Flashcards mode with persistent repetition preferences. The user's later design decision replaces date/interval-based spaced repetition with recall-based practice priority: show no dates or waiting periods and keep every card available. This supersedes both the earlier no-personal-progress baseline and the initial timed scheduler. Images remain excluded.
+
+- Practise a physical page or all prepared pages in a document. Card membership is prepared library content in page-level `flashcards.json`, with stable IDs and entry/source-annotation references. Meanings/pronunciation remain in `entries.json`; the browser only resolves/presents supplied cards. The preparation policy selects reviewed character/word entries of one to four Hanzi; exclude sentences, grammar, non-Hanzi forms, missing meanings and unprepared pages. Preserve explicitly empty decks. Add missing definitions through staging/new immutable revisions; retain v1 compatibility in the shared content loader.
+- A two-sided card flips on click/tap or Enter/Space and can turn back without grading. Honor reduced motion with a static swap. The front shows Hanzi; the back shows meaning in the document's explanation language, reviewed pinyin and separately labeled IPA. Explicit local pronunciation playback remains available.
+- After reveal, an information icon on the card opens the full reader's learning details in a modal. Reuse explanations, parts, tone guides, stroke order/history, source context and writing actions. Escape/Close restores focus to the icon without advancing the card. Do not show the removed standalone See original context button.
+- Compact document, page-scope and card-count selectors support sessions up to 10, 20 or 50 cards. Preserve session size across deck changes. Keep detailed guidance in a disclosure.
+- Recall choices remain Again, Hard, Good and Easy, with descriptions Repeat this session, More practice, Regular practice and Less practice. Explain that these ratings guide which words/characters return in future sessions. Again also appends a retry in the current session.
+- Select cards randomly without replacement, weighted toward those needing practice. Current weights are Again 8, Hard 5, unseen 4, Good 2 and Easy 1. Shuffle the selected cards before presenting them. These are selection preferences, not scheduled dates; all cards always remain eligible, including cards just rated Easy.
+- Store last recall rating, review count and lapse count separately from prepared content in browser storage under the existing `openhao.flashcards.v1` key, with payload version 2. Read and migrate valid version 1 history without losing counts; infer recall preference from its old interval/ease and discard calendar eligibility. Never mutate published content.
+- Page/document scopes share progress for identical semantic cards. Identity includes document, explanation language, unit kind, Hanzi, meaning and reviewed pronunciations. Distinct readings/meanings remain separate, unchanged cards survive revisions, and corrected meanings/readings start fresh.
+- Handle unavailable/full browser storage explicitly, ignore malformed records safely, and persist successful writes across reloads. Active sessions reset on reload. Clearing browser data removes recall preferences. No account or synchronization is required.
+
 ## 2. Product and deployment
 
 ### Writing practice update · 2026-11-23
@@ -62,7 +76,7 @@ The user authorized Hanzi Writer stroke-order animation and handwriting exercise
 - No application-integrated LLM API calls in this version. The AI agent runs a reusable skill outside the reader when the user adds a PDF or enriches existing material.
 - No accounts, cloud synchronization, public sharing, or multi-user backend are required. Use a local server bound to loopback by default. PWA installation and browser-cache-based content delivery are not required.
 - PDFs, coordinates, agent-prepared explanations, exercises, and reports persist in the local library across application restarts. This content persistence is required and distinct from optional learner progress.
-- No personal progress persistence in this version. Session scores, current page, practice selection, and answers may exist in memory. Preserve them during ordinary in-app navigation; persistence after reload or closing is not required. Offline storage of application/content assets is separate from learner progress.
+- Except for the flashcard recall-preference override above, no personal progress persistence is required in this version. Session scores, current page, practice selection, and answers may exist in memory. Preserve them during ordinary in-app navigation; persistence after reload or closing is not required. Offline storage of application/content assets is separate from learner progress.
 
 ## 3. First source document
 
@@ -163,7 +177,7 @@ R29. Use stored preferences and routine agent judgment to minimize questions. On
 
 | Original baseline                                        | Current decision                                                                                                           |
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Preserve reading/learning progress across reopening      | Deferred; preserve continuity only within the running session                                                              |
+| Preserve reading/learning progress across reopening      | Flashcard recall preferences persist locally; other session continuity remains in memory                                                              |
 | Automatic content extraction/annotation listed as future | Agent-led preparation skill is now part of the planned system; automatic in-app ingestion remains out of scope             |
 | Rendering strategy undecided                             | Faithful original pages plus overlay required; renderer implementation remains undecided                                   |
 | Different audio sources possible                         | Browser speech using local voices is the initial option; recordings unavailable                                            |

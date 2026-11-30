@@ -1,6 +1,7 @@
 import path from "node:path";
 import { log, python, refresh, staging } from "./commands/context.ts";
 import { diagnose } from "./commands/diagnose.ts";
+import { flashcards } from "./commands/flashcards.ts";
 import { extract } from "./commands/extract.ts";
 import { lookup } from "./commands/lookup.ts";
 import { publish } from "./commands/publish.ts";
@@ -11,7 +12,7 @@ try {
   const opts = parseOptions(args);
   if (opts.help || !command) {
     console.log(
-      'Commands: inspect --input PDF; extract --input PDF --id ID --pages "1,3-4" [--all-pages] [--ocr]; validate/publish --id ID; list; lookup --ref ID:p0001:annotation:ITEM@r1; repair --ref REF; diagnose --id ID --page 1. Extraction requires npm run setup:extractor. Author/review staged JSON before publication.',
+      'Commands: inspect --input PDF; extract --input PDF --id ID --pages "1,3-4" [--all-pages] [--ocr]; flashcards --id ID --pages "1,3-4" [--all-pages]; validate/publish --id ID; list; lookup --ref ID:p0001:annotation:ITEM@r1; repair --ref REF; diagnose --id ID --page 1. Extraction requires npm run setup:extractor. Author/review staged JSON before publication.',
     );
   } else if (command === "inspect") {
     const input = path.resolve(opts.input || "");
@@ -22,6 +23,7 @@ try {
     });
   } else if (command === "list") log(catalog());
   else if (command === "extract") extract(opts);
+  else if (command === "flashcards") flashcards(opts);
   else if (command === "publish") publish(opts);
   else if (command === "lookup" || command === "repair") lookup(opts, command);
   else if (command === "diagnose") diagnose(opts);

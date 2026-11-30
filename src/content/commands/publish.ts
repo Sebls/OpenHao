@@ -7,6 +7,7 @@ import { idCheck, log, refresh, staging } from "./context.ts";
 interface RepairRecord {
   id: string;
   sourceAnnotationIds?: string[];
+  entryId?: string;
 }
 export function publish(opts: Options) {
   const id = idCheck(opts.id),
@@ -66,6 +67,7 @@ export function publish(opts: Options) {
                 "entries.json",
                 "annotations.json",
                 "questions.json",
+                "flashcards.json",
                 "review.json",
               ].includes(filename)
             )
@@ -77,14 +79,19 @@ export function publish(opts: Options) {
                   "entries.json": "entry" as const,
                   "annotations.json": "annotation" as const,
                   "questions.json": "question" as const,
+                  "flashcards.json": "flashcard" as const,
                 }[
                   filename as
-                    "entries.json" | "annotations.json" | "questions.json"
+                    | "entries.json"
+                    | "annotations.json"
+                    | "questions.json"
+                    | "flashcards.json"
                 ],
                 collection = {
                   entry: "entries",
                   annotation: "annotations",
                   question: "questions",
+                  flashcard: "flashcards",
                 }[namespace];
               const oldRecords = read<Record<string, RepairRecord[]>>(
                   path.join(old, f),
@@ -116,14 +123,18 @@ export function publish(opts: Options) {
                   (t) => t.kind === namespace && t.itemId === record.id,
                 );
                 const dependent =
-                  namespace === "question" &&
-                  (record.sourceAnnotationIds || []).some(
-                    (id) =>
-                      dependentAnnotations.includes(id) ||
-                      targets.some(
-                        (t) => t.kind === "annotation" && t.itemId === id,
-                      ),
-                  );
+                  (namespace === "question" || namespace === "flashcard") &&
+                  ((namespace === "flashcard" &&
+                    targets.some(
+                      (t) => t.kind === "entry" && t.itemId === record.entryId,
+                    )) ||
+                    (record.sourceAnnotationIds || []).some(
+                      (id) =>
+                        dependentAnnotations.includes(id) ||
+                        targets.some(
+                          (t) => t.kind === "annotation" && t.itemId === id,
+                        ),
+                    ));
                 if (!direct && !dependent)
                   throw Error(
                     "Unrelated record modified during item repair: " +

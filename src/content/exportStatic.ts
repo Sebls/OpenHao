@@ -3,7 +3,8 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import type { PageContent } from "../contracts/content.ts";
 import { catalog } from "./library/catalog.ts";
-import { ROOT, read, safe } from "./library/files.ts";
+import { readPage } from "./library/readPage.ts";
+import { ROOT, safe } from "./library/files.ts";
 
 const require = createRequire(import.meta.url);
 const outDir = path.resolve("dist");
@@ -33,19 +34,7 @@ export function exportStatic(targetDir = outDir) {
     const pages: Record<string, PageContent> = {};
     for (const p of m.pages) {
       if (p.state !== "ready") continue;
-      const b = path.join(revDir, "pages", p.id);
-      pages[p.id] = {
-        text: fs.readFileSync(path.join(b, "text.txt"), "utf8"),
-        layout: read<PageContent["layout"]>(path.join(b, "layout.json")),
-        entries: read<PageContent["entries"]>(path.join(b, "entries.json")),
-        annotations: read<PageContent["annotations"]>(
-          path.join(b, "annotations.json"),
-        ),
-        questions: read<PageContent["questions"]>(
-          path.join(b, "questions.json"),
-        ),
-        review: read<PageContent["review"]>(path.join(b, "review.json")),
-      };
+      pages[p.id] = readPage(revDir, m, p);
     }
     writeJson(
       path.join(
