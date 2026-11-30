@@ -1,3 +1,4 @@
+import { PracticeCharacterHelp } from "./PracticeCharacterHelp.tsx";
 import { useI18n } from "../../i18n/I18n.tsx";
 import type {
   Manifest,
@@ -114,131 +115,153 @@ export function Practice({
   );
 
   return (
-    <section className="practice">
-      <div className="practice-header-row">
-        <p className="eyebrow">
-          {isInfinite
-            ? t("QUESTION {value0} · INFINITE · {value1}", {
-                value0: s.index + 1,
-                value1: topicLabel.toUpperCase(),
-              })
-            : t("QUESTION {value0} OF {value1} · {value2}", {
-                value0: s.index + 1,
-                value1: totalCount,
-                value2: topicLabel.toUpperCase(),
-              })}
-        </p>
-        {isInfinite && (
-          <button
-            type="button"
-            className="quiet"
-            onClick={() => dispatch({ type: "finish" })}
-          >
-            {t("Finish session")}
-          </button>
-        )}
-      </div>
-      {!isInfinite && <progress max={totalCount} value={s.index} />}
-      <fieldset disabled={s.checked}>
-        <legend lang={q.promptLanguage}>{q.prompt}</legend>
-        {phrase && (
-          <p className="practice-phrase" lang="zh-CN">
-            {phrase}
-          </p>
-        )}
-        {q.requiresAudio && (
-          <PronunciationButton speech={speech} text={q.speechTarget || ""} />
-        )}
-        <div className="options">
-          {q.options.map((o) => (
-            <label
-              key={o.id}
-              className={
-                s.checked && o.id === q.correctOptionId
-                  ? "answer-correct"
-                  : s.checked && s.choice === o.id
-                    ? "answer-incorrect"
-                    : s.choice === o.id
-                      ? "chosen"
-                      : ""
-              }
-            >
-              <input
-                type="radio"
-                name={q.id}
-                checked={s.choice === o.id}
-                onChange={() => dispatch({ type: "choose", optionId: o.id })}
-              />
-              <span
-                lang={
-                  /[\u3400-\u9fff]/.test(o.text)
-                    ? "zh-CN"
-                    : manifest.translationLanguage
-                }
-              >
-                {o.text}
-              </span>
-              {s.checked && o.id === q.correctOptionId && (
-                <span className="answer-label">{t("✓ Correct answer")}</span>
-              )}
-              {s.checked && s.choice === o.id && o.id !== q.correctOptionId && (
-                <span className="answer-label">{t("✕ Your answer")}</span>
-              )}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      {!s.checked ? (
-        <div className="practice-actions-inline">
-          <button
-            className="primary"
-            disabled={!s.choice}
-            onClick={() => {
-              dispatch({ type: "check" });
-              onAnswer(q, correct);
-            }}
-          >
-            {t("Check answer")}
-          </button>
-        </div>
-      ) : (
-        <div
-          className={`feedback ${correct ? "answer-correct" : "answer-incorrect"}`}
-          role="status"
-        >
-          <h3>
-            {correct
-              ? t("✓ Correct")
-              : t("✕ Incorrect — let’s take another look")}
-          </h3>
-          {!correct && (
-            <p>
-              {t("Correct answer:")}{" "}
-              {q.options.find((o) => o.id === q.correctOptionId)?.text}
+    <PracticeCharacterHelp
+      key={`${q.id}:${s.index}`}
+      question={q}
+      pages={pages}
+      speech={speech}
+    >
+      {(renderText) => (
+        <section className="practice">
+          <div className="practice-header-row">
+            <p className="eyebrow">
+              {isInfinite
+                ? t("QUESTION {value0} · INFINITE · {value1}", {
+                    value0: s.index + 1,
+                    value1: topicLabel.toUpperCase(),
+                  })
+                : t("QUESTION {value0} OF {value1} · {value2}", {
+                    value0: s.index + 1,
+                    value1: totalCount,
+                    value2: topicLabel.toUpperCase(),
+                  })}
             </p>
-          )}
-          <h4>{t("Why this answer")}</h4>
-          <p lang={q.explanationLanguage}>{q.explanation}</p>
-          <div className="practice-actions-inline">
-            <button onClick={() => source(q)}>
-              {t("See original context")}
-            </button>
-            <button className="primary" onClick={onNext}>
-              {!isInfinite && s.index + 1 >= totalCount
-                ? t("See results")
-                : t("Continue →")}
-            </button>
+            {isInfinite && (
+              <button
+                type="button"
+                className="quiet"
+                onClick={() => dispatch({ type: "finish" })}
+              >
+                {t("Finish session")}
+              </button>
+            )}
           </div>
-          <details>
-            <summary>{t("Correction reference")}</summary>
-            <input
-              readOnly
-              value={`${manifest.documentId}:${q.pageId}:question:${q.id}@r${manifest.contentRevision}`}
-              onFocus={(e) => e.target.select()}
-            />
-          </details>
-        </div>
+          {!isInfinite && <progress max={totalCount} value={s.index} />}
+          <fieldset>
+            <legend lang={q.promptLanguage}>
+              {renderText(q.prompt, "prompt")}
+            </legend>
+            {phrase && (
+              <p className="practice-phrase" lang="zh-CN">
+                {renderText(phrase, "phrase")}
+              </p>
+            )}
+            {q.requiresAudio && (
+              <PronunciationButton
+                speech={speech}
+                text={q.speechTarget || ""}
+              />
+            )}
+            <div className="options">
+              {q.options.map((o) => (
+                <label
+                  key={o.id}
+                  className={
+                    s.checked && o.id === q.correctOptionId
+                      ? "answer-correct"
+                      : s.checked && s.choice === o.id
+                        ? "answer-incorrect"
+                        : s.choice === o.id
+                          ? "chosen"
+                          : ""
+                  }
+                >
+                  <input
+                    disabled={s.checked}
+                    aria-label={o.text}
+                    type="radio"
+                    name={q.id}
+                    checked={s.choice === o.id}
+                    onChange={() =>
+                      dispatch({ type: "choose", optionId: o.id })
+                    }
+                  />
+                  <span
+                    lang={
+                      /[\u3400-\u9fff]/.test(o.text)
+                        ? "zh-CN"
+                        : manifest.translationLanguage
+                    }
+                  >
+                    {renderText(o.text, `option:${o.id}`)}
+                  </span>
+                  {s.checked && o.id === q.correctOptionId && (
+                    <span className="answer-label">
+                      {t("✓ Correct answer")}
+                    </span>
+                  )}
+                  {s.checked &&
+                    s.choice === o.id &&
+                    o.id !== q.correctOptionId && (
+                      <span className="answer-label">{t("✕ Your answer")}</span>
+                    )}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          {!s.checked ? (
+            <div className="practice-actions-inline">
+              <button
+                className="primary"
+                disabled={!s.choice}
+                onClick={() => {
+                  dispatch({ type: "check" });
+                  onAnswer(q, correct);
+                }}
+              >
+                {t("Check answer")}
+              </button>
+            </div>
+          ) : (
+            <div
+              className={`feedback ${correct ? "answer-correct" : "answer-incorrect"}`}
+              role="status"
+            >
+              <h3>
+                {correct
+                  ? t("✓ Correct")
+                  : t("✕ Incorrect — let’s take another look")}
+              </h3>
+              {!correct && (
+                <p>
+                  {t("Correct answer:")}{" "}
+                  {q.options.find((o) => o.id === q.correctOptionId)?.text}
+                </p>
+              )}
+              <h4>{t("Why this answer")}</h4>
+              <p lang={q.explanationLanguage}>{q.explanation}</p>
+              <div className="practice-actions-inline">
+                <button onClick={() => source(q)}>
+                  {t("See original context")}
+                </button>
+                <button className="primary" onClick={onNext}>
+                  {!isInfinite && s.index + 1 >= totalCount
+                    ? t("See results")
+                    : t("Continue →")}
+                </button>
+              </div>
+              <details>
+                <summary>{t("Correction reference")}</summary>
+                <input
+                  readOnly
+                  value={`${manifest.documentId}:${q.pageId}:question:${q.id}@r${manifest.contentRevision}`}
+                  onFocus={(e) => e.target.select()}
+                />
+              </details>
+            </div>
+          )}
+        </section>
       )}
-    </section>
+    </PracticeCharacterHelp>
   );
 }
