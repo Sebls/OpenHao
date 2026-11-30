@@ -6,6 +6,7 @@ import { createServer } from "vite";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { practiceCharacters } from "../src/client/features/practice/characterHelp.ts";
 
 const entry = (id, form, extra = {}) => ({
   id,
@@ -26,6 +27,36 @@ const page = (entries) => ({
   annotations: { annotations: [] },
   layout: { lines: [] },
 });
+const question = { pageId: "own", entryIds: ["word"], sourceAnnotationIds: [] };
+
+test("practice character help reuses reviewed library characters and prefers question parts", () => {
+  const contextual = entry("part", "行", {
+    pronunciations: [
+      { system: "pinyin", value: "háng", reviewStatus: "reviewed" },
+      { system: "ipa", value: "UNREVIEWED", reviewStatus: "draft" },
+    ],
+  });
+  const own = page([
+    entry("other-reading", "行"),
+    entry("word", "银行", { kind: "word", constituentIds: ["part"] }),
+    contextual,
+    entry("unreviewed", "你", { reviewStatus: "draft" }),
+  ]);
+  const pages = {
+    other: page([entry("elsewhere", "行"), entry("person", "人")]),
+    own,
+  };
+  const before = JSON.stringify(pages);
+  const characters = practiceCharacters(question, pages);
+  assert.equal(characters.get("行").entry.id, "part");
+  assert.equal(characters.get("行").entry.pronunciations.length, 1);
+  assert.equal(characters.get("人").entry.id, "person");
+  assert.equal(characters.has("银行"), false);
+  assert.equal(characters.has("你"), false);
+  assert.equal(characters.has("好"), false);
+  assert.equal(JSON.stringify(pages), before);
+});
+
 test("practice details omit answer-bearing content while reader details retain it", async () => {
   // Vite supplies the same bundled history metadata and environment as the app.
   const cacheDir = await mkdtemp(path.join(tmpdir(), "chinois-help-vite-"));
