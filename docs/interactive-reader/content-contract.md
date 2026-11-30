@@ -13,6 +13,7 @@ Status: implementation specification, revised 2026-11-20 for incremental page pr
     entries.json
     annotations.json
     questions.json
+    flashcards.json              # optional v1 extension; required by the current preparation workflow
     review.json
   pages/p0002/                   # exists only after this page is prepared/extracted
     ...
@@ -99,7 +100,7 @@ Repeated text must have separate occurrences even if it reuses one entry. A sour
 
 Source and entry forms can differ only through an explicit mapping (for example, a source containing visual spaces). Validation checks the source quote against the transcript, and separately checks that the mapped learning form is explained; it must not rewrite the source to force a match.
 
-Entries/occurrences/questions are owned by a page and have document-unique stable IDs. Reuse another prepared page's entry by explicit ID/reference where appropriate, but do not rewrite that entry when adding a new page. Preserve contextual senses and track dependencies. Do not add a complex global dictionary as an initial prerequisite.
+Entries/occurrences/questions/flashcards are owned by a page and have document-unique stable IDs. Reuse another prepared page's entry by explicit ID/reference where appropriate, but do not rewrite that entry when adding a new page. Preserve contextual senses and track dependencies. Do not add a complex global dictionary as an initial prerequisite.
 
 Correction references combine `documentId`, `pageId`, item kind/ID, and the observed `contentRevision`, for example `hsk1:p0001:annotation:a001@r2`. Repository lookup returns the exact record, its current revision, owning file, and source context. If the record was repaired since the copied revision, resolve its stable identity and report the newer revision; never redirect to a different identical-looking word. Preserve IDs during repairs. Any unavoidable retired ID has an explicit alias/tombstone rather than silent reassignment.
 
@@ -145,6 +146,32 @@ Illustrative record shape (IDs are placeholders, not extracted source data):
 Use English instructions/feedback and Chinese where it is the learning target. Runtime practice uses reviewed questions only. Shuffle options by ID without changing correctness. Structural validation cannot prove linguistic correctness: review must check ambiguity, synonyms, factual grounding, distractor plausibility, and explanations. Character-identification tasks must genuinely distinguish written forms; do not accidentally reveal the answer through attached translations/pinyin. Listening questions require working local speech. Missing-word tasks remain multiple-choice, with one contextually defensible completion. Category availability depends on prepared content; do not invent a grammar question merely to fill a quota.
 
 Question eligibility for selected material: all its `sourceAnnotationIds` must be in the selected occurrence set or its explicitly selected container scope. A question must not silently introduce an unselected passage. If an occurrence has no eligible question/template, explain the insufficient coverage. Never send the selection to an external service to fill the gap.
+
+## 6a. Prepared flashcard decks · 2026-11-30
+
+Flashcard membership belongs to library content. Each ready page prepared by the current workflow has `flashcards.json`, validated with `schemas/flashcards.schema.json` and included in manifest checksums. Its shape is:
+
+```json
+{
+  "documentId": "example-document",
+  "pageId": "p0001",
+  "extractionRevision": 1,
+  "flashcards": [
+    {
+      "id": "fc-p0001-entry-greeting",
+      "entryId": "entry-greeting",
+      "sourceAnnotationIds": ["occurrence-greeting-001"],
+      "reviewStatus": "reviewed"
+    }
+  ]
+}
+```
+
+Card IDs are stable and document-unique. `entryId` and every source annotation must resolve within the owning page; all sources must reference the same entry. Reviewed cards require reviewed entries and sources. Character/word Hanzi targets of one to four characters are supported. Front/back text, meanings, pronunciations and explanations are resolved from the entry, never duplicated or invented in the card record. An explicit empty `flashcards` array is authoritative and suppresses automatic inclusion. Draft/needs-review definitions remain excluded from practice.
+
+`npm run content:flashcards -- --id ID --pages "1,3-4"` seeds missing definitions from existing reviewed character/word entries and their reviewed occurrences; authors can curate them in staging. It never rewrites an existing deck. For a requested backfill across existing prepared pages, `--all-pages` skips unprepared pages and existing decks. Validate and publish to a new immutable revision. Old page files, IDs, extractions and source PDFs remain unchanged. `flashcard` correction references use the normal scoped lookup/repair workflow; annotation/entry repairs report dependent cards and require their references/review status to remain valid.
+
+For compatibility, `flashcards.json` is optional in schema version 1.0. The shared content loader supplies legacy definitions for old packages without the file; both HTTP and static export use that loader. The browser only consumes supplied definitions and resolves references. It does not derive membership from Hanzi, entry kind or lesson text. Semantic deduplication/progress identity remains generic client logic, retaining existing saved recall ratings across this additive migration. Personal recall preferences are stored separately from published definitions.
 
 ## 7. Validation and review report
 

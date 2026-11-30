@@ -5,6 +5,7 @@ import type {
   AnnotationsFile,
   Character,
   EntriesFile,
+  FlashcardsFile,
   Issue,
   Layout,
   Manifest,
@@ -16,7 +17,8 @@ import type {
 import { ROOT, hash, read, safe } from "../library/files.ts";
 const ajv = new Ajv({ allErrors: true, strict: false });
 const manifestSchema = ajv.compile(read("schemas/package.schema.json")),
-  pageSchema = ajv.compile(read("schemas/page.schema.json"));
+  pageSchema = ajv.compile(read("schemas/page.schema.json")),
+  flashcardsSchema = ajv.compile(read("schemas/flashcards.schema.json"));
 export function validate(
   dir: string,
   { checksums = true } = {},
@@ -44,10 +46,11 @@ export function validate(
       entry: new Set<string>(),
       annotation: new Set<string>(),
       question: new Set<string>(),
+      flashcard: new Set<string>(),
     };
     const unique = (
       records: { id: string }[],
-      namespace: "entry" | "annotation" | "question",
+      namespace: "entry" | "annotation" | "question" | "flashcard",
       pageId: string,
     ) => {
       for (const r of records) {
@@ -84,7 +87,17 @@ export function validate(
         A = load<AnnotationsFile>("annotations.json"),
         Q = load<QuestionsFile>("questions.json"),
         review = load<Review>("review.json");
-      for (const o of [layout, E, A, Q, review]) {
+      const flashcardsPath = safe(dir, prefix + "flashcards.json");
+      const F =
+        prefix + "flashcards.json" in m.files || fs.existsSync(flashcardsPath)
+          ? load<FlashcardsFile>("flashcards.json")
+          : undefined;
+      if (F && !flashcardsSchema(F))
+        fail(
+          "Invalid flashcards file: " + ajv.errorsText(flashcardsSchema.errors),
+          p.id,
+        );
+      for (const o of [layout, E, A, Q, review, ...(F ? [F] : [])]) {
         if (!pageSchema(o)) fail(ajv.errorsText(pageSchema.errors), p.id);
         if (
           o.documentId !== m.documentId ||
@@ -225,6 +238,41 @@ export function validate(
           !a.formMapping
         )
           fail("Unexplained source/form mismatch", p.id);
+      }
+      if (F && Array.isArray(F.flashcards)) {
+        unique(F.flashcards, "flashcard", p.id);
+        for (const card of F.flashcards) {
+          const entry = em.get(card.entryId);
+          if (
+            !entry ||
+            !["character", "word"].includes(entry.kind) ||
+            !/^\p{Script=Han}{1,4}$/u.test(entry.form) ||
+            !entry.meaning.trim()
+          )
+            fail(
+              "Flashcard references missing/unsupported entry: " + card.id,
+              p.id,
+            );
+          if (
+            card.reviewStatus === "reviewed" &&
+            entry?.reviewStatus !== "reviewed"
+          )
+            fail("Reviewed flashcard links uncertain entry: " + card.id, p.id);
+          for (const id of card.sourceAnnotationIds ?? []) {
+            const annotation = am.get(id);
+            if (
+              !annotation ||
+              annotation.entryId !== card.entryId ||
+              (card.reviewStatus === "reviewed" &&
+                annotation.reviewStatus !== "reviewed")
+            )
+              fail(
+                "Flashcard references missing/mismatched/uncertain annotation: " +
+                  card.id,
+                p.id,
+              );
+          }
+        }
       }
       for (const q of questions) {
         const ids = q.options.map((o) => o.id),
