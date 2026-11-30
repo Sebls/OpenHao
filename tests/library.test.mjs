@@ -364,3 +364,128 @@ test("item repairs cannot change unrelated records or frozen extraction", () => 
   assert.equal(current("fixture"), latest);
   fs.rmSync(stage, { recursive: true });
 });
+
+test("flashcard preparation publishes additive files with stable references, validation and scoped repair", async () => {
+  const pdfPath = path.join(temp, "flashcard-source.pdf");
+  const generated = spawnSync(
+    ".venv/bin/python",
+    [
+      "-c",
+      `import pymupdf as f
+p=f.open();q=p.new_page();q.insert_text((80,100),'你好',fontname='china-s',fontsize=30);p.save(${JSON.stringify(pdfPath)})`,
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(generated.status, 0, generated.stderr);
+  command("extract", [
+    "--input",
+    pdfPath,
+    "--id",
+    "flashcard-fixture",
+    "--pages",
+    "1",
+  ]);
+  const stage = author("flashcard-fixture", 1);
+  command("publish", ["--id", "flashcard-fixture"]);
+  const old = current("flashcard-fixture");
+  const oldManifest = read(path.join(old, "manifest.json"));
+  const { readPage } = await import("../src/content/library/readPage.ts");
+  const legacy = readPage(old, oldManifest, oldManifest.pages[0]);
+  assert.equal(legacy.flashcards.flashcards.length, 1);
+  assert.equal(
+    fs.existsSync(path.join(old, "pages/p0001/flashcards.json")),
+    false,
+  );
+  command("flashcards", ["--id", "flashcard-fixture"], false);
+  command("flashcards", ["--id", "flashcard-fixture", "--pages", "1"]);
+  const file = path.join(stage, "pages/p0001/flashcards.json");
+  const definitions = read(file);
+  assert.equal(definitions.flashcards[0].entryId, "p0001-e");
+  assert.deepEqual(definitions.flashcards[0].sourceAnnotationIds, ["p0001-a"]);
+  assert.deepEqual(definitions, legacy.flashcards);
+  const original = JSON.stringify(definitions);
+  for (const mutate of [
+    (d) => (d.flashcards[0].entryId = "missing"),
+    (d) => (d.flashcards[0].sourceAnnotationIds = ["missing"]),
+    (d) => d.flashcards.push(d.flashcards[0]),
+    (d) => (d.flashcards[0].sourceAnnotationIds = []),
+    (d) => (d.extractionRevision = 99),
+    (d) => (d.flashcards[0].front = "invented text"),
+  ]) {
+    const broken = JSON.parse(original);
+    mutate(broken);
+    write(file, broken);
+    seal(stage);
+    assert.equal(validate(stage).ok, false);
+  }
+  write(file, definitions);
+  seal(stage);
+  assert.equal(validate(stage).ok, true);
+  fs.unlinkSync(file); // A referenced missing file must fail too.
+  assert.equal(validate(stage).ok, false);
+  write(file, definitions);
+  seal(stage);
+  const unhashed = read(path.join(stage, "manifest.json"));
+  delete unhashed.files["pages/p0001/flashcards.json"];
+  write(path.join(stage, "manifest.json"), unhashed);
+  assert.equal(validate(stage).ok, false);
+  command("publish", ["--id", "flashcard-fixture"]);
+  const latest = current("flashcard-fixture");
+  const nextManifest = read(path.join(latest, "manifest.json"));
+  for (const [name, sum] of Object.entries(oldManifest.files).filter(([f]) =>
+    f.startsWith("pages/"),
+  ))
+    assert.equal(nextManifest.files[name], sum, name);
+  assert.equal(
+    fs.existsSync(path.join(old, "pages/p0001/flashcards.json")),
+    false,
+  );
+  assert.deepEqual(
+    readPage(latest, nextManifest, nextManifest.pages[0]).flashcards,
+    definitions,
+  );
+  fs.cpSync(latest, stage, { recursive: true });
+  const unscoped = read(path.join(stage, "manifest.json"));
+  unscoped.baseRevision = 2;
+  unscoped.contentRevision = 3;
+  write(path.join(stage, "manifest.json"), unscoped);
+  const unauthorized = read(file);
+  unauthorized.flashcards[0].reviewStatus = "needs-review";
+  write(file, unauthorized);
+  command("publish", ["--id", "flashcard-fixture"], false);
+  assert.equal(
+    read(path.join(current("flashcard-fixture"), "manifest.json"))
+      .contentRevision,
+    2,
+  );
+  fs.rmSync(stage, { recursive: true });
+  const noOp = JSON.parse(
+    command("flashcards", ["--id", "flashcard-fixture", "--all-pages"]).stdout,
+  );
+  assert.deepEqual(noOp.added, []);
+  assert.equal(fs.existsSync(stage), false);
+  const reference = `flashcard-fixture:p0001:flashcard:${definitions.flashcards[0].id}@r2`;
+  assert.equal(
+    JSON.parse(command("lookup", ["--ref", reference]).stdout).record.id,
+    definitions.flashcards[0].id,
+  );
+  command("repair", ["--ref", reference]);
+  const changed = read(file);
+  changed.flashcards[0].reviewStatus = "needs-review";
+  write(file, changed);
+  command("publish", ["--id", "flashcard-fixture"]);
+  assert.equal(
+    read(path.join(current("flashcard-fixture"), "pages/p0001/flashcards.json"))
+      .flashcards[0].reviewStatus,
+    "needs-review",
+  );
+  // Export uses exactly the same saved definition, not regenerated entries.
+  const { exportStatic } = await import("../src/content/exportStatic.ts");
+  const output = path.join(temp, "static");
+  exportStatic(output);
+  assert.equal(
+    read(path.join(output, "api/document/flashcard-fixture/3.json")).pages.p0001
+      .flashcards.flashcards[0].reviewStatus,
+    "needs-review",
+  );
+});

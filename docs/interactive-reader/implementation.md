@@ -20,6 +20,20 @@ Open the document, select a word on its original page, or use **Text companion &
 
 Lesson 1 is physical page 1 of `new-hsk-1`. It contains 47 entries, 77 occurrences and 12 reviewed questions across all seven categories; listening questions are hidden until local playback has completed successfully. Pages 2–5 remain readable originals marked **Not prepared**. Decorative seals and a tiny illustration label are visible but not confidently transcribed. Sentence-level/mixed-name IPA is omitted where unreviewed; word and character IPA remains available. The page's coverage notes disclose these exceptions.
 
+### Prepare or curate library flashcards
+
+After authoring/reviewing a requested page and marking it ready in staging, run:
+
+```sh
+npm run content:flashcards -- --id DOCUMENT --pages "1,3-4"
+npm run content:validate -- --id DOCUMENT
+npm run content:publish -- --id DOCUMENT
+```
+
+The command writes only missing `pages/pNNNN/flashcards.json` files. It groups reviewed source occurrences by entry and records stable IDs, entry/source references and review status. Inspect/curate the definitions before publication; an explicit empty deck stays empty. For a requested backfill of all currently prepared pages use `--all-pages`. Existing decks are preserved, and a repeat run is a no-op. No original PDF is reprocessed and accepted page files remain unchanged.
+
+Correct a published definition with `content:lookup` / `content:repair` using `DOCUMENT:p0001:flashcard:CARD_ID@rREVISION`; retain its ID, review dependencies, validate and publish. Meanings/pinyin remain entry corrections. Legacy v1 packages still work through compatibility definitions supplied by the content loader; the browser never chooses vocabulary from document text. Local HTTP and GitHub Pages export load the same prepared definitions.
+
 ## Offline use and pronunciation
 
 After initial npm installation, all app assets, PDF data, translations and questions are served from this computer. No account, API key, AI session, dictionary service or CDN is used while studying. Keep the installed `node_modules`, `dist`, and `data` directories. Starting the local server and reopening the localhost URL do not need internet. Application/content files persist on disk; browser cache is not their only copy.
