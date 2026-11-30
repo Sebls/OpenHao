@@ -10,6 +10,7 @@ import {
   saveProgress,
   STORAGE_KEY,
 } from "../src/client/features/flashcards/model.ts";
+import { formatRoute, parseRoute } from "../src/client/app/router.ts";
 
 const entry = (id, form = "好", meaning = "good", extras = {}) => ({
   id,
@@ -149,6 +150,22 @@ test("progress survives reload and safely handles unavailable or malformed stora
     }),
     false,
   );
+});
+
+test("flashcard routes round-trip scope, locale and Pages base path", () => {
+  for (const base of ["/", "/OpenHao/"])
+    for (const locale of ["en", "fr"])
+      for (const pageNumber of [undefined, 2]) {
+        const route = {
+          view: "flashcards",
+          documentId: "lesson",
+          ...(pageNumber ? { pageNumber } : {}),
+        };
+        assert.deepEqual(
+          parseRoute(formatRoute(route, base, locale), base),
+          route,
+        );
+      }
 });
 
 test("session requires revealing, retries forgotten cards, completes and starts cleanly", () => {

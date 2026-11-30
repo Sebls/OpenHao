@@ -1,6 +1,77 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "{practice} to practise · {fresh} new · {total} cards":
+    "{practice} à travailler · {fresh} nouvelles · {total} cartes",
+  "Tap a card to reveal its meaning. Your ratings help choose which words and characters to bring back in future sessions.":
+    "Touchez une carte pour révéler son sens. Vos évaluations déterminent quels mots et caractères reprendre dans les prochaines séances.",
+  "Your recall ratings are saved in this browser. Words that need practice appear more often; every card stays available.":
+    "Vos évaluations sont enregistrées dans ce navigateur. Les mots à travailler reviennent plus souvent ; toutes les cartes restent disponibles.",
+  "Your practice preferences are saved.":
+    "Vos préférences de révision sont enregistrées.",
+  "Repeat this session": "Revoir cette séance",
+  "More practice": "Plus de pratique",
+  "Regular practice": "Pratique régulière",
+  "Less practice": "Moins de pratique",
+  "Your choice tells the app which words and characters to repeat in future sessions.":
+    "Votre choix indique les mots et caractères à reprendre dans les prochaines séances.",
+  "Your recall ratings could not be saved. Allow browser storage to remember which cards need practice.":
+    "Vos évaluations n’ont pas pu être enregistrées. Autorisez le stockage pour mémoriser les cartes à travailler.",
+  "Sessions reset on reload. Flashcard recall ratings are saved in this browser.":
+    "Les séances recommencent au rechargement. Les évaluations des cartes sont enregistrées dans ce navigateur.",
+
+  "Choose your deck": "Choisissez votre paquet",
+  Document: "Document",
+  "{count} cards": "{count} cartes",
+  "How flashcards work": "Comment fonctionnent les cartes",
+  "Tap a card to reveal its meaning. Rate your recall to schedule the next review.":
+    "Touchez une carte pour révéler son sens. Évaluez votre souvenir pour programmer la prochaine révision.",
+  "Show character": "Afficher le caractère",
+  Hanzi: "Hanzi",
+  Meaning: "Sens",
+  "Tap to reveal": "Touchez pour révéler",
+  "Tap to turn back": "Touchez pour retourner",
+
+  Tomorrow: "Demain",
+  "Supporting details": "Précisions",
+  Flashcards: "Cartes mémoire",
+  "Flashcards for page": "Cartes de la page",
+  "SPACED REPETITION": "RÉPÉTITION ESPACÉE",
+  "A little practice, remembered longer.":
+    "Un peu de pratique, une mémoire durable.",
+  "Recall the meaning, reveal the answer, then rate how well you remembered it. Due cards come first.":
+    "Retrouvez le sens, révélez la réponse, puis évaluez votre souvenir. Les cartes à réviser passent en premier.",
+  "Study material": "Contenu à étudier",
+  "{due} due · {fresh} new · {total} cards":
+    "{due} à réviser · {fresh} nouvelles · {total} cartes",
+  "Only reviewed Hanzi characters and words of up to four characters from prepared pages are included. Repeated meanings share one card.":
+    "Seuls les caractères et mots Hanzi validés, de quatre caractères au maximum, des pages préparées sont inclus. Les sens répétés partagent une carte.",
+  "No reviewed flashcards are available for this selection. Choose another page or the whole document.":
+    "Aucune carte validée pour cette sélection. Choisissez une autre page ou le document entier.",
+  "All caught up. Next review: {date}.":
+    "Tout est à jour. Prochaine révision : {date}.",
+  "Cards this session": "Cartes pour cette séance",
+  "Study {count} cards": "Étudier {count} cartes",
+  "Review dates are saved in this browser on this device. Clearing browser data removes flashcard progress.":
+    "Les dates de révision sont enregistrées dans ce navigateur sur cet appareil. Effacer les données du navigateur supprime la progression des cartes.",
+  "Your next review is scheduled.": "Votre prochaine révision est programmée.",
+  "{count} reviews completed · {again} retries":
+    "{count} révisions terminées · {again} reprises",
+  "Back to deck": "Retour au paquet",
+  "CARD {current} · {remaining} remaining":
+    "CARTE {current} · {remaining} restantes",
+  "Session progress": "Progression de la séance",
+  "Reveal answer": "Révéler la réponse",
+  "How well did you remember?": "Quel était votre souvenir ?",
+  Again: "À revoir",
+  Hard: "Difficile",
+  Good: "Bien",
+  Easy: "Facile",
+  "Retry this session": "Revoir cette séance",
+  "In {days} days": "Dans {days} jours",
+  "Flashcard progress could not be saved. Keep this tab open and allow browser storage to retain review dates.":
+    "La progression des cartes n’a pas pu être enregistrée. Gardez cet onglet ouvert et autorisez le stockage pour conserver les dates de révision.",
+
   "Character history": "Histoire du caractère",
   "Character evolution": "Évolution du caractère",
   "Character history layout": "Disposition de l’histoire du caractère",
@@ -66,8 +137,8 @@ export const fr = {
   "No prepared documents yet. Ask the agent to prepare a PDF and physical pages.":
     "Aucun document préparé pour le moment. Demandez à l’agent de préparer un PDF et les pages souhaitées.",
   "A document needs attention:": "Un document nécessite votre attention :",
-  "Session progress resets when you reload.":
-    "La progression de la session est réinitialisée au rechargement.",
+  "Sessions reset on reload. Flashcard review dates are saved in this browser.":
+    "Les séances recommencent au rechargement. Les dates de révision des cartes sont enregistrées dans ce navigateur.",
   "SESSION COMPLETE": "SESSION TERMINÉE",
   "This is your session result. Take your time with the words that need another look.":
     "Voici votre résultat pour cette session. Prenez le temps de revoir les mots qui le nécessitent.",
