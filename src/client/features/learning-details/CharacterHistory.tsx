@@ -37,7 +37,13 @@ const historyByCharacter = new Map(
   }),
 );
 
-export function CharacterHistory({ entry }: { entry: Entry }) {
+export function CharacterHistory({
+  entry,
+  formsOnly = false,
+}: {
+  entry: Entry;
+  formsOnly?: boolean;
+}) {
   const { t, language } = useI18n();
   const character = entry.form;
   const history = historyByCharacter.get(character);
@@ -55,7 +61,7 @@ export function CharacterHistory({ entry }: { entry: Entry }) {
   return (
     <details className="character-history" open>
       <summary>{t("Character history")}</summary>
-      {meaning && (
+      {!formsOnly && meaning && (
         <figure className="history-meaning">
           <img
             src={`${assetPath}meaning.svg`}
@@ -127,7 +133,7 @@ export function CharacterHistory({ entry }: { entry: Entry }) {
           </li>
         </ol>
       </div>
-      {origin && (
+      {!formsOnly && origin && (
         <div className="history-origin">
           <p>{translateContent(origin.text, language)}</p>
           <p className="history-sources">
