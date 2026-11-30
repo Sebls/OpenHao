@@ -1,4 +1,5 @@
 import type {
+  Annotation,
   Entry,
   PageContent,
   Question,
@@ -51,4 +52,33 @@ export function practiceCharacters(
     }
   }
   return result;
+}
+
+/** Resolve a real source occurrence, preferring the question's own context. */
+export function practiceCharacterAnnotation(
+  question: Question,
+  content: PageContent,
+  entry: Entry,
+): Annotation | undefined {
+  const sources = content.annotations.annotations.filter((a) =>
+    question.sourceAnnotationIds.includes(a.id),
+  );
+  const occurrences = content.annotations.annotations.filter(
+    (a) => a.entryId === entry.id && a.reviewStatus === "reviewed",
+  );
+  return (
+    occurrences.find((a) =>
+      a.anchors.every((anchor) =>
+        sources.some((source) =>
+          source.anchors.some(
+            (outer) =>
+              outer.pageId === anchor.pageId &&
+              outer.extractionRevision === anchor.extractionRevision &&
+              outer.start <= anchor.start &&
+              outer.end >= anchor.end,
+          ),
+        ),
+      ),
+    ) ?? occurrences[0]
+  );
 }

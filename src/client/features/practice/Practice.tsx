@@ -118,6 +118,7 @@ export function Practice({
     <PracticeCharacterHelp
       key={`${q.id}:${s.index}`}
       question={q}
+      manifest={manifest}
       pages={pages}
       speech={speech}
     >

@@ -6,23 +6,33 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import type { PageContent, Question } from "../../../contracts/content.ts";
+import type {
+  Annotation,
+  Manifest,
+  PageContent,
+  Question,
+} from "../../../contracts/content.ts";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { LearningDetails } from "../learning-details/LearningDetails.tsx";
 import { pinyin } from "../learning-details/pronunciation.ts";
 import type { Speech } from "../speech/useSpeech.ts";
-import { practiceCharacters } from "./characterHelp.ts";
+import {
+  practiceCharacters,
+  practiceCharacterAnnotation,
+} from "./characterHelp.ts";
 
 type Selection = { character: string; id: string; trigger: HTMLButtonElement };
 
 /** Help owns only presentation state and never dispatches practice actions. */
 export function PracticeCharacterHelp({
   question,
+  manifest,
   pages,
   speech,
   children,
 }: {
   question: Question;
+  manifest: Manifest;
   pages: Record<string, PageContent>;
   speech: Speech;
   children: (
@@ -37,9 +47,29 @@ export function PracticeCharacterHelp({
   );
   const [selected, setSelected] = useState<Selection | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [detailAnnotation, setDetailAnnotation] = useState<Annotation | null>(
+    null,
+  );
   const dialog = useRef<HTMLDialogElement>(null);
   const details = useRef<HTMLElement>(null);
   const item = selected && characters.get(selected.character);
+  const active = item
+    ? (detailAnnotation ??
+      practiceCharacterAnnotation(question, item.content, item.entry))
+    : undefined;
+  const detailEntry =
+    item &&
+    (detailAnnotation
+      ? item.content.entries.entries.find(
+          (entry) => entry.id === detailAnnotation.entryId,
+        )
+      : item.entry);
+
+  useEffect(() => {
+    if (!expanded) return;
+    details.current?.focus({ preventScroll: true });
+    details.current?.scrollTo({ top: 0 });
+  }, [detailAnnotation, expanded]);
 
   useEffect(() => {
     if (!expanded) return;
@@ -58,6 +88,7 @@ export function PracticeCharacterHelp({
   const close = () => {
     speech.stop();
     setExpanded(false);
+    setDetailAnnotation(null);
     setSelected(null);
     selected?.trigger.focus({ preventScroll: true });
   };
@@ -85,6 +116,7 @@ export function PracticeCharacterHelp({
             else {
               speech.stop();
               setExpanded(false);
+              setDetailAnnotation(null);
               setSelected({ character, id, trigger: event.currentTarget });
             }
           }}
@@ -138,7 +170,7 @@ export function PracticeCharacterHelp({
           </button>
         </div>
       )}
-      {expanded && item && (
+      {expanded && item && detailEntry && (
         <dialog
           ref={dialog}
           id={helpId}
@@ -150,16 +182,23 @@ export function PracticeCharacterHelp({
           }}
         >
           <LearningDetails
-            entry={item.entry}
+            key={active?.id ?? detailEntry.id}
+            entry={detailEntry}
+            active={active}
             content={item.content}
             speech={speech}
-            reference=""
+            reference={
+              active
+                ? `${manifest.documentId}:${active.anchors[0].pageId}:annotation:${active.id}@r${manifest.contentRevision}`
+                : ""
+            }
             visible
             detailsRef={details}
             onClose={close}
-            onPractise={() => {}}
-            choose={() => {}}
-            practiceHelp
+            choose={(annotation) => {
+              speech.stop();
+              setDetailAnnotation(annotation);
+            }}
           />
         </dialog>
       )}

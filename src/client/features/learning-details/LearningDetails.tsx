@@ -21,7 +21,7 @@ interface Props {
   visible: boolean;
   detailsRef: RefObject<HTMLElement | null>;
   onClose: () => void;
-  onPractise: () => void;
+  onPractise?: () => void;
   choose: (annotation: Annotation) => void;
   practiceHelp?: boolean;
 }
@@ -186,18 +186,34 @@ export function LearningDetails({
               {content.annotations.annotations
                 .filter(
                   (a) =>
-                    a.kind === "sentence" &&
-                    a.anchors.some(
-                      (x) =>
-                        x.start <= active.anchors[0].start &&
-                        x.end >= active.anchors[0].end,
+                    a.id !== active.id &&
+                    (a.kind === "word" ||
+                      a.kind === "expression" ||
+                      a.kind === "sentence") &&
+                    a.reviewStatus === "reviewed" &&
+                    active.anchors.every((anchor) =>
+                      a.anchors.some(
+                        (x) =>
+                          x.pageId === anchor.pageId &&
+                          x.extractionRevision === anchor.extractionRevision &&
+                          x.start <= anchor.start &&
+                          x.end >= anchor.end,
+                      ),
                     ),
                 )
-                .map((a) => (
-                  <button key={a.id} onClick={() => choose(a)}>
-                    {t("Explore sentence")}
-                  </button>
-                ))}
+                .map((a) => {
+                  const context = content.entries.entries.find(
+                    (item) => item.id === a.entryId,
+                  );
+                  return (
+                    context && (
+                      <button key={a.id} onClick={() => choose(a)}>
+                        <span lang="zh-CN">{context.form}</span> ·{" "}
+                        {context.meaning}
+                      </button>
+                    )
+                  );
+                })}
             </div>
           </details>
           <button

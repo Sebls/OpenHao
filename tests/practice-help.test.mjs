@@ -6,7 +6,10 @@ import { createServer } from "vite";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { practiceCharacters } from "../src/client/features/practice/characterHelp.ts";
+import {
+  practiceCharacters,
+  practiceCharacterAnnotation,
+} from "../src/client/features/practice/characterHelp.ts";
 
 const entry = (id, form, extra = {}) => ({
   id,
@@ -57,7 +60,7 @@ test("practice character help reuses reviewed library characters and prefers que
   assert.equal(JSON.stringify(pages), before);
 });
 
-test("practice details omit answer-bearing content while reader details retain it", async () => {
+test("full details expose source meanings while optional restricted mode hides them", async () => {
   // Vite supplies the same bundled history metadata and environment as the app.
   const cacheDir = await mkdtemp(path.join(tmpdir(), "chinois-help-vite-"));
   const vite = await createServer({
@@ -78,8 +81,44 @@ test("practice details omit answer-bearing content while reader details retain i
     );
     const props = {
       entry: entry("person", "人"),
-      active: { anchors: [{ start: 0, end: 1 }] },
-      content: page([]),
+      active: {
+        id: "character",
+        anchors: [{ pageId: "own", extractionRevision: 1, start: 0, end: 1 }],
+      },
+      content: {
+        ...page([
+          entry("word", "人们", {
+            kind: "word",
+            meaning: "WHOLE_WORD_MEANING",
+          }),
+          entry("sentence", "人们来了。", {
+            kind: "sentence",
+            meaning: "WHOLE_SENTENCE_MEANING",
+          }),
+        ]),
+        annotations: {
+          annotations: [
+            {
+              id: "word",
+              entryId: "word",
+              kind: "word",
+              reviewStatus: "reviewed",
+              anchors: [
+                { pageId: "own", extractionRevision: 1, start: 0, end: 2 },
+              ],
+            },
+            {
+              id: "sentence",
+              entryId: "sentence",
+              kind: "sentence",
+              reviewStatus: "reviewed",
+              anchors: [
+                { pageId: "own", extractionRevision: 1, start: 0, end: 5 },
+              ],
+            },
+          ],
+        },
+      },
       speech: { available: false, stop() {} },
       reference: "SECRET_REFERENCE",
       detailsRef: { current: null },
@@ -117,6 +156,8 @@ test("practice details omit answer-bearing content while reader details retain i
       "SECRET_NOTE",
       "history-meaning",
       "history-origin",
+      "WHOLE_WORD_MEANING",
+      "WHOLE_SENTENCE_MEANING",
     ])
       assert.ok(reader.includes(text), text);
   } finally {
@@ -124,4 +165,44 @@ test("practice details omit answer-bearing content while reader details retain i
     await vite.close();
     await rm(cacheDir, { recursive: true, force: true });
   }
+});
+
+test("character details select a source occurrence inside the question's full context", () => {
+  const anchor = (start, end, pageId = "own") => ({
+    pageId,
+    extractionRevision: 1,
+    start,
+    end,
+  });
+  const occurrence = (id, start, pageId = "own") => ({
+    id,
+    entryId: "person",
+    reviewStatus: "reviewed",
+    anchors: [anchor(start, start + 1, pageId)],
+  });
+  const first = occurrence("elsewhere", 0);
+  const wanted = occurrence("in-question", 10);
+  const content = {
+    annotations: {
+      annotations: [
+        first,
+        occurrence("other-page", 10, "other"),
+        wanted,
+        { id: "source", anchors: [anchor(10, 15)] },
+      ],
+    },
+  };
+  const q = { ...question, sourceAnnotationIds: ["source"] };
+  assert.equal(
+    practiceCharacterAnnotation(q, content, entry("person", "人")),
+    wanted,
+  );
+  assert.equal(
+    practiceCharacterAnnotation(question, content, entry("person", "人")),
+    first,
+  );
+  assert.equal(
+    practiceCharacterAnnotation(q, content, entry("missing", "你")),
+    undefined,
+  );
 });
