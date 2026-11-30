@@ -279,6 +279,44 @@
   outline: none;
 }
 
+.flashcard-stage {
+  position: relative;
+}
+.flashcard-info {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--primary);
+  background: transparent;
+  font-size: 1.25rem;
+}
+.flashcard-dialog {
+  width: min(540px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--surface);
+}
+.flashcard-dialog::backdrop {
+  background: rgb(11 16 21 / 32%);
+}
+.flashcard-dialog > .details {
+  position: static;
+  border: 0;
+  padding: 24px;
+  max-height: calc(100dvh - 36px);
+}
+.flashcard-dialog .wide-close {
+  display: inline;
+}
+.flashcard-dialog .narrow-close {
+  display: none;
+}
+
 .flashcard-rating-help {
   font-size: 0.75rem;
   margin-bottom: 14px;

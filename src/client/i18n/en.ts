@@ -19,6 +19,10 @@ export const en = {
   "Sessions reset on reload. Flashcard recall ratings are saved in this browser.":
     "Sessions reset on reload. Flashcard recall ratings are saved in this browser.",
 
+  "Show Hanzi details": "Show Hanzi details",
+  "Learning details are unavailable for this card.":
+    "Learning details are unavailable for this card.",
+
   "Choose your deck": "Choose your deck",
   Document: "Document",
   "{count} cards": "{count} cards",

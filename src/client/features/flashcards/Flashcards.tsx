@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Manifest, StudyDocument } from "../../../contracts/content.ts";
 import { useI18n } from "../../i18n/I18n.tsx";
+import { FlashcardDetails } from "./FlashcardDetails.tsx";
 import { documentTitle } from "../library/documentTitle.ts";
 import { PronunciationButton } from "../speech/PronunciationButton.tsx";
 import type { Speech } from "../speech/useSpeech.ts";
@@ -27,6 +28,7 @@ export function Flashcards({
   visible,
   speech,
   onScope,
+  onPractise,
   back,
 }: {
   doc: StudyDocument;
@@ -40,6 +42,7 @@ export function Flashcards({
   visible: boolean;
   speech: Speech;
   onScope: (page?: number) => void;
+  onPractise: (pageNumber: number, annotationId: string) => void;
   back: () => void;
 }) {
   const { t, language } = useI18n();
@@ -47,6 +50,8 @@ export function Flashcards({
   const revealed = session?.revealed ?? false;
   const [saveFailed, setSaveFailed] = useState(false);
   const revealButton = useRef<HTMLButtonElement>(null);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const infoButton = useRef<HTMLButtonElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const deck = useMemo(() => buildDeck(doc, pageNumber), [doc, pageNumber]);
   const sessionCount = Math.min(deck.length, limit);
@@ -322,6 +327,19 @@ export function Flashcards({
                   </span>
                 </span>
               </button>
+              {revealed && (
+                <button
+                  ref={infoButton}
+                  type="button"
+                  className="flashcard-info icon-control"
+                  aria-label={t("Show Hanzi details")}
+                  title={t("Show Hanzi details")}
+                  aria-haspopup="dialog"
+                  onClick={() => setDetailsOpen(true)}
+                >
+                  <span aria-hidden="true">ⓘ</span>
+                </button>
+              )}
             </div>
             <div className="flashcard-tools">
               <PronunciationButton
@@ -396,6 +414,21 @@ export function Flashcards({
             )}
           </>
         )
+      )}
+      {visible && revealed && detailsOpen && card && (
+        <FlashcardDetails
+          key={`${card.id}:${session?.index}`}
+          doc={doc}
+          card={card}
+          speech={speech}
+          onClose={() => {
+            setDetailsOpen(false);
+            requestAnimationFrame(() =>
+              infoButton.current?.focus({ preventScroll: true }),
+            );
+          }}
+          onPractise={onPractise}
+        />
       )}
       {saveFailed && (
         <p className="banner" role="alert">

@@ -20,6 +20,10 @@ export const fr = {
   "Sessions reset on reload. Flashcard recall ratings are saved in this browser.":
     "Les séances recommencent au rechargement. Les évaluations des cartes sont enregistrées dans ce navigateur.",
 
+  "Show Hanzi details": "Afficher les détails du hanzi",
+  "Learning details are unavailable for this card.":
+    "Les détails ne sont pas disponibles pour cette carte.",
+
   "Choose your deck": "Choisissez votre paquet",
   Document: "Document",
   "{count} cards": "{count} cartes",
