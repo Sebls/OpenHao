@@ -1,5 +1,79 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "{practice} to practise · {fresh} new · {total} cards":
+    "{practice} to practise · {fresh} new · {total} cards",
+  "Tap a card to reveal its meaning. Your ratings help choose which words and characters to bring back in future sessions.":
+    "Tap a card to reveal its meaning. Your ratings help choose which words and characters to bring back in future sessions.",
+  "Your recall ratings are saved in this browser. Words that need practice appear more often; every card stays available.":
+    "Your recall ratings are saved in this browser. Words that need practice appear more often; every card stays available.",
+  "Your practice preferences are saved.":
+    "Your practice preferences are saved.",
+  "Repeat this session": "Repeat this session",
+  "More practice": "More practice",
+  "Regular practice": "Regular practice",
+  "Less practice": "Less practice",
+  "Your choice tells the app which words and characters to repeat in future sessions.":
+    "Your choice tells the app which words and characters to repeat in future sessions.",
+  "Your recall ratings could not be saved. Allow browser storage to remember which cards need practice.":
+    "Your recall ratings could not be saved. Allow browser storage to remember which cards need practice.",
+  "Sessions reset on reload. Flashcard recall ratings are saved in this browser.":
+    "Sessions reset on reload. Flashcard recall ratings are saved in this browser.",
+
+  "Show Hanzi details": "Show Hanzi details",
+  "Learning details are unavailable for this card.":
+    "Learning details are unavailable for this card.",
+
+  "Choose your deck": "Choose your deck",
+  Document: "Document",
+  "{count} cards": "{count} cards",
+  "How flashcards work": "How flashcards work",
+  "Tap a card to reveal its meaning. Rate your recall to schedule the next review.":
+    "Tap a card to reveal its meaning. Rate your recall to schedule the next review.",
+  "Show character": "Show character",
+  Hanzi: "Hanzi",
+  Meaning: "Meaning",
+  "Tap to reveal": "Tap to reveal",
+  "Tap to turn back": "Tap to turn back",
+
+  Tomorrow: "Tomorrow",
+  "Supporting details": "Supporting details",
+  Flashcards: "Flashcards",
+  "Flashcards for page": "Flashcards for page",
+  "SPACED REPETITION": "SPACED REPETITION",
+  "A little practice, remembered longer.":
+    "A little practice, remembered longer.",
+  "Recall the meaning, reveal the answer, then rate how well you remembered it. Due cards come first.":
+    "Recall the meaning, reveal the answer, then rate how well you remembered it. Due cards come first.",
+  "Study material": "Study material",
+  "{due} due · {fresh} new · {total} cards":
+    "{due} due · {fresh} new · {total} cards",
+  "Only reviewed Hanzi characters and words of up to four characters from prepared pages are included. Repeated meanings share one card.":
+    "Only reviewed Hanzi characters and words of up to four characters from prepared pages are included. Repeated meanings share one card.",
+  "No reviewed flashcards are available for this selection. Choose another page or the whole document.":
+    "No reviewed flashcards are available for this selection. Choose another page or the whole document.",
+  "All caught up. Next review: {date}.": "All caught up. Next review: {date}.",
+  "Cards this session": "Cards this session",
+  "Study {count} cards": "Study {count} cards",
+  "Review dates are saved in this browser on this device. Clearing browser data removes flashcard progress.":
+    "Review dates are saved in this browser on this device. Clearing browser data removes flashcard progress.",
+  "Your next review is scheduled.": "Your next review is scheduled.",
+  "{count} reviews completed · {again} retries":
+    "{count} reviews completed · {again} retries",
+  "Back to deck": "Back to deck",
+  "CARD {current} · {remaining} remaining":
+    "CARD {current} · {remaining} remaining",
+  "Session progress": "Session progress",
+  "Reveal answer": "Reveal answer",
+  "How well did you remember?": "How well did you remember?",
+  Again: "Again",
+  Hard: "Hard",
+  Good: "Good",
+  Easy: "Easy",
+  "Retry this session": "Retry this session",
+  "In {days} days": "In {days} days",
+  "Flashcard progress could not be saved. Keep this tab open and allow browser storage to retain review dates.":
+    "Flashcard progress could not be saved. Keep this tab open and allow browser storage to retain review dates.",
+
   "Character history": "Character history",
   "Character evolution": "Character evolution",
   "Character history layout": "Character history layout",
@@ -65,8 +139,8 @@ export const en = {
   "No prepared documents yet. Ask the agent to prepare a PDF and physical pages.":
     "No prepared documents yet. Ask the agent to prepare a PDF and physical pages.",
   "A document needs attention:": "A document needs attention:",
-  "Session progress resets when you reload.":
-    "Session progress resets when you reload.",
+  "Sessions reset on reload. Flashcard review dates are saved in this browser.":
+    "Sessions reset on reload. Flashcard review dates are saved in this browser.",
   "SESSION COMPLETE": "SESSION COMPLETE",
   "This is your session result. Take your time with the words that need another look.":
     "This is your session result. Take your time with the words that need another look.",

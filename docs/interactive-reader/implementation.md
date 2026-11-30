@@ -20,6 +20,30 @@ Open the document, select a word on its original page, or use **Text companion &
 
 Lesson 1 is physical page 1 of `new-hsk-1`. It contains 47 entries, 77 occurrences and 12 reviewed questions across all seven categories; listening questions are hidden until local playback has completed successfully. Pages 2–5 remain readable originals marked **Not prepared**. Decorative seals and a tiny illustration label are visible but not confidently transcribed. Sentence-level/mixed-name IPA is omitted where unreviewed; word and character IPA remains available. The page's coverage notes disclose these exceptions.
 
+## Flashcards · 2026-11-30
+
+Open a document and choose **Flashcards** in the top navigation, or **Flashcards for page** beside the reader heading. The compact **Document**, **Study material** and **Cards this session** selectors choose the document, physical page/whole-document scope and up to 10, 20 or 50 cards. Session size stays selected across deck changes. The deck comes from each page’s prepared `flashcards.json`, which references its existing entries and annotations. Meanings and pronunciation stay in `entries.json`. The preparation policy includes reviewed Hanzi characters/words of up to four characters; sentences and images are excluded.
+
+Recall the meaning from the Hanzi front, then click/tap the card (or press Enter/Space) to reveal the meaning, reviewed pinyin and separately labeled IPA. Click again to turn it back without grading. Reduced-motion preferences use a static side swap. **Supporting details** expands the explanation. The **ⓘ** icon opens the full reader-style details without leaving the session: available parts, tone guides, stroke order/history, grammar and original text. Explore linked characters/sentences or start writing practice; **Flashcards** resumes the card. Escape/Close returns to the same revealed card.
+
+Rate recall with **Again — Repeat this session**, **Hard — More practice**, **Good — Regular practice** or **Easy — Less practice**. These choices tell the app which words and characters to bring back more often in future sessions. Again repeats the card in the current session too. New sessions choose cards randomly, favoring difficult and unseen material; all cards remain available without dates or waiting periods. Cards you know well can still appear occasionally. Counts show cards to practise (Again/Hard), unseen cards and the deck total.
+
+Recall ratings persist in this browser on this device under `openhao.flashcards.v1` (payload version 2). Old interval-based progress is read and converted into recall preferences while preserving review/lapse counts. Page and document scopes share progress for identical cards; different meanings, readings, documents and explanation languages stay separate. Unchanged semantic cards survive revisions. Reloading resets the session but retains saved preferences; clearing browser data removes them. Save failures are shown, and practice remains usable in the current deck. **How flashcards work** keeps guidance and storage information in a disclosure. There is no account or synchronization.
+
+### Prepare or curate library flashcards
+
+After authoring/reviewing a requested page and marking it ready in staging, run:
+
+```sh
+npm run content:flashcards -- --id DOCUMENT --pages "1,3-4"
+npm run content:validate -- --id DOCUMENT
+npm run content:publish -- --id DOCUMENT
+```
+
+The command writes only missing `pages/pNNNN/flashcards.json` files. It groups reviewed source occurrences by entry and records stable IDs, entry/source references and review status. Inspect/curate the definitions before publication; an explicit empty deck stays empty. For a requested backfill of all currently prepared pages use `--all-pages`. Existing decks are preserved, and a repeat run is a no-op. No original PDF is reprocessed and accepted page files remain unchanged.
+
+Correct a published definition with `content:lookup` / `content:repair` using `DOCUMENT:p0001:flashcard:CARD_ID@rREVISION`; retain its ID, review dependencies, validate and publish. Meanings/pinyin remain entry corrections. Legacy v1 packages still work through compatibility definitions supplied by the content loader; the browser never chooses vocabulary from document text. Local HTTP and GitHub Pages export load the same prepared definitions.
+
 ## Offline use and pronunciation
 
 After initial npm installation, all app assets, PDF data, translations and questions are served from this computer. No account, API key, AI session, dictionary service or CDN is used while studying. Keep the installed `node_modules`, `dist`, and `data` directories. Starting the local server and reopening the localhost URL do not need internet. Application/content files persist on disk; browser cache is not their only copy.

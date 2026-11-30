@@ -1,0 +1,324 @@
+.flashcards[hidden] {
+  display: none;
+}
+.flashcards {
+  max-width: 560px;
+  margin-block: 40px;
+}
+.flashcard-setup {
+  padding: 28px 0;
+}
+.flashcard-setup h2 {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+}
+.flashcard-selectors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+}
+.flashcard-selectors label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 6px;
+}
+.flashcard-selectors label > span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.flashcard-document {
+  grid-column: 1 / -1;
+}
+.flashcard-selectors select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background-color: #f8f9fb;
+  border-color: transparent;
+  text-overflow: ellipsis;
+}
+.flashcard-selectors select:hover {
+  border-color: var(--line);
+}
+.flashcard-start-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+.flashcard-counts {
+  font-size: 0.8125rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.flashcard-start-row button {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+}
+.flashcard-help {
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.flashcard-help summary {
+  width: fit-content;
+  cursor: pointer;
+}
+.flashcard-help p {
+  margin: 12px 0 0;
+}
+.flashcards .practice-header-row .eyebrow {
+  font-size: 0.6875rem;
+}
+.flashcards .practice-header-row button {
+  border-color: transparent;
+  color: var(--muted);
+  padding-inline: 8px;
+}
+.flashcards progress {
+  margin-top: 12px;
+  height: 2px;
+}
+.flashcard-stage {
+  perspective: 1400px;
+  margin: 28px auto 16px;
+  max-width: 440px;
+}
+.flip-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 18px;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.flip-card:hover,
+.flip-card:active {
+  background: transparent;
+}
+.flip-card:active {
+  scale: 0.992;
+}
+.flip-card-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 500ms cubic-bezier(0.22, 0.68, 0, 1);
+}
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-side {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 350px;
+  padding: 24px;
+  border: 1px solid rgb(11 16 21 / 13%);
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #fafbfc;
+  box-shadow: 0 5px 18px rgb(11 16 21 / 4%);
+  overflow-wrap: anywhere;
+}
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: #f2f6ff;
+  border-color: rgb(5 98 239 / 18%);
+}
+.flip-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+.flip-card-meta > span[lang] {
+  font-size: 1.125rem;
+  color: var(--text);
+}
+.flashcard-hanzi {
+  display: block;
+  font-size: clamp(3.5rem, 13vw, 6rem);
+  line-height: 1.5;
+  color: var(--text);
+  padding: 24px 0;
+}
+.flip-card-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.flip-card-hint > span {
+  display: inline-block;
+  margin-right: 5px;
+}
+.flashcard-answer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 0;
+}
+.flashcard-meaning {
+  display: block;
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text);
+}
+.flashcard-pronunciation {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.flashcard-pronunciation > span {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.flashcard-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.flashcard-tools .quiet {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.flashcard-ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.flashcard-ratings button {
+  padding: 12px 6px;
+}
+.flashcard-ratings small {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.6875rem;
+}
+.practice .flashcard-rating {
+  margin: 24px 0 0;
+}
+.practice .flashcard-rating legend {
+  font-size: 0.8125rem;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+.flashcard-details {
+  margin-top: 22px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.flashcard-details summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.flashcard-details p {
+  margin-top: 12px;
+}
+@media (max-width: 480px) {
+  .flashcards {
+    margin-block: 24px;
+  }
+  .flashcard-setup {
+    padding-block: 8px;
+  }
+  .flashcard-stage {
+    margin-top: 20px;
+  }
+  .flip-card-side {
+    min-height: 300px;
+    padding: 20px;
+  }
+  .flashcard-hanzi {
+    font-size: 3.8rem;
+  }
+  .flashcard-ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flashcard-start-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner,
+  .flip-card.is-flipped .flip-card-inner,
+  .flip-card-back {
+    transform: none;
+    transition: none;
+  }
+  .flip-card-side[aria-hidden="true"] {
+    visibility: hidden;
+  }
+  .flip-card:active {
+    scale: 1;
+  }
+}
+@media (prefers-contrast: more) {
+  .flip-card-side {
+    border-color: var(--text);
+  }
+}
+
+.flashcard-setup h2:focus {
+  outline: none;
+}
+
+.flashcard-stage {
+  position: relative;
+}
+.flashcard-info {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--primary);
+  background: transparent;
+  font-size: 1.25rem;
+}
+.flashcard-dialog {
+  width: min(540px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--surface);
+}
+.flashcard-dialog::backdrop {
+  background: rgb(11 16 21 / 32%);
+}
+.flashcard-dialog > .details {
+  position: static;
+  border: 0;
+  padding: 24px;
+  max-height: calc(100dvh - 36px);
+}
+.flashcard-dialog .wide-close {
+  display: inline;
+}
+.flashcard-dialog .narrow-close {
+  display: none;
+}
+
+.flashcard-rating-help {
+  font-size: 0.75rem;
+  margin-bottom: 14px;
+  max-width: 46ch;
+}

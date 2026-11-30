@@ -115,6 +115,15 @@ export interface AnnotationsFile extends PageIdentity {
 export interface QuestionsFile extends PageIdentity {
   questions: Question[];
 }
+export interface FlashcardDefinition {
+  id: string;
+  entryId: string;
+  sourceAnnotationIds: string[];
+  reviewStatus: ReviewStatus;
+}
+export interface FlashcardsFile extends PageIdentity {
+  flashcards: FlashcardDefinition[];
+}
 export interface Review extends PageIdentity {
   sourceVisualReview: boolean;
   linguisticReview: boolean;
@@ -128,6 +137,8 @@ export interface PageContent {
   entries: EntriesFile;
   annotations: AnnotationsFile;
   questions: QuestionsFile;
+  /** Optional for existing v1 packages; an explicit empty deck is authoritative. */
+  flashcards?: FlashcardsFile;
   review: Review;
 }
 export interface Page {
@@ -142,7 +153,7 @@ export interface Page {
   mediaBox?: Rect;
   cropBox?: Rect;
 }
-export type ItemKind = "entry" | "annotation" | "question";
+export type ItemKind = "entry" | "annotation" | "question" | "flashcard";
 export interface Manifest {
   schemaVersion: "1.0";
   documentId: string;

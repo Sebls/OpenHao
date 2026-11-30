@@ -7,6 +7,7 @@ import { idCheck, log, refresh, staging } from "./context.ts";
 interface RepairRecord {
   id: string;
   sourceAnnotationIds?: string[];
+  entryId?: string;
 }
 export function publish(opts: Options) {
   const id = idCheck(opts.id),
@@ -70,6 +71,7 @@ export function publish(opts: Options) {
                 "entries.json",
                 "annotations.json",
                 "questions.json",
+                "flashcards.json",
                 "review.json",
               ].includes(filename)
             )
@@ -81,14 +83,19 @@ export function publish(opts: Options) {
                   "entries.json": "entry" as const,
                   "annotations.json": "annotation" as const,
                   "questions.json": "question" as const,
+                  "flashcards.json": "flashcard" as const,
                 }[
                   filename as
-                    "entries.json" | "annotations.json" | "questions.json"
+                    | "entries.json"
+                    | "annotations.json"
+                    | "questions.json"
+                    | "flashcards.json"
                 ],
                 collection = {
                   entry: "entries",
                   annotation: "annotations",
                   question: "questions",
+                  flashcard: "flashcards",
                 }[namespace];
               const oldRecords = read<Record<string, RepairRecord[]>>(
                   path.join(old, f),
@@ -96,14 +103,22 @@ export function publish(opts: Options) {
                 newRecords = read<Record<string, RepairRecord[]>>(
                   path.join(dir, f),
                 )[collection];
-              if (isQuestionAddition && !isRepair && filename === "questions.json") {
+              if (
+                isQuestionAddition &&
+                !isRepair &&
+                filename === "questions.json"
+              ) {
                 if (
                   newRecords.length < oldRecords.length ||
                   oldRecords.some((r) => !newRecords.some((n) => n.id === r.id))
                 )
-                  throw Error("Question addition must preserve all existing question IDs");
+                  throw Error(
+                    "Question addition must preserve all existing question IDs",
+                  );
                 for (const record of oldRecords) {
-                  const replacement = newRecords.find((n) => n.id === record.id);
+                  const replacement = newRecords.find(
+                    (n) => n.id === record.id,
+                  );
                   if (JSON.stringify(record) !== JSON.stringify(replacement))
                     throw Error(
                       "Existing question modified during question addition: " +
@@ -128,21 +143,28 @@ export function publish(opts: Options) {
                   )
                   .map((a) => a.id);
                 for (const record of oldRecords) {
-                  const replacement = newRecords.find((n) => n.id === record.id);
+                  const replacement = newRecords.find(
+                    (n) => n.id === record.id,
+                  );
                   if (JSON.stringify(record) === JSON.stringify(replacement))
                     continue;
                   const direct = targets.some(
                     (t) => t.kind === namespace && t.itemId === record.id,
                   );
                   const dependent =
-                    namespace === "question" &&
-                    (record.sourceAnnotationIds || []).some(
-                      (id) =>
-                        dependentAnnotations.includes(id) ||
-                        targets.some(
-                          (t) => t.kind === "annotation" && t.itemId === id,
-                        ),
-                    );
+                    (namespace === "question" || namespace === "flashcard") &&
+                    ((namespace === "flashcard" &&
+                      targets.some(
+                        (t) =>
+                          t.kind === "entry" && t.itemId === record.entryId,
+                      )) ||
+                      (record.sourceAnnotationIds || []).some(
+                        (id) =>
+                          dependentAnnotations.includes(id) ||
+                          targets.some(
+                            (t) => t.kind === "annotation" && t.itemId === id,
+                          ),
+                      ));
                   if (!direct && !dependent)
                     throw Error(
                       "Unrelated record modified during item repair: " +

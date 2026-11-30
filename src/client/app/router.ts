@@ -14,6 +14,11 @@ export type AppRoute =
       pageNumber?: number;
     }
   | {
+      view: "flashcards";
+      documentId: string;
+      pageNumber?: number;
+    }
+  | {
       view: "writing";
       documentId: string;
       pageNumber: number;
@@ -89,10 +94,13 @@ export function parseRoute(
   }
 
   // /doc/:documentId/practice
-  if (segments.length === 3 && segments[2] === "practice") {
+  if (
+    segments.length === 3 &&
+    (segments[2] === "practice" || segments[2] === "flashcards")
+  ) {
     const pageNumber = parsePositiveInt(url.searchParams.get("page"));
     return {
-      view: "practice",
+      view: segments[2],
       documentId,
       ...(pageNumber !== undefined ? { pageNumber } : {}),
     };
@@ -136,9 +144,10 @@ export function formatRoute(
       const params = new URLSearchParams({ annotation: route.annotationId });
       return `${pathname}?${params.toString()}`;
     }
+    case "flashcards":
     case "practice": {
       const doc = encodeURIComponent(route.documentId);
-      const pathname = `${prefix}/doc/${doc}/practice`;
+      const pathname = `${prefix}/doc/${doc}/${route.view}`;
       const params = new URLSearchParams();
       if (route.pageNumber !== undefined) {
         params.set("page", String(route.pageNumber));

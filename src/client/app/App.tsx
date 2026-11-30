@@ -19,6 +19,8 @@ import type {
 import { getCatalog, getDocument } from "../api/library.ts";
 import { LearningDetails } from "../features/learning-details/LearningDetails.tsx";
 import { documentTitle } from "../features/library/documentTitle.ts";
+import { flashcardReducer } from "../features/flashcards/model.ts";
+import { Flashcards } from "../features/flashcards/Flashcards.tsx";
 import { Library } from "../features/library/Library.tsx";
 import { Practice } from "../features/practice/Practice.tsx";
 import { PracticeSetup } from "../features/practice/PracticeSetup.tsx";
@@ -82,11 +84,27 @@ export function App() {
       AppRoute,
       { view: "writing" }
     > | null>(null);
+  const [lastFlashcardsRoute, setLastFlashcardsRoute] = useState<Extract<
+    AppRoute,
+    { view: "flashcards" }
+  > | null>(null);
+  const [flashcardSession, dispatchFlashcards] = useReducer(
+    flashcardReducer,
+    null,
+  );
+  const activeFlashcardsKey = useRef("");
+  const [flashcardLimit, setFlashcardLimit] = useState(20);
   const [session, dispatchPractice] = useReducer(practiceReducer, null);
   const [writingSession, dispatchWriting] = useReducer(writingReducer, null);
   const speech = useSpeech(),
     speechRef = useRef(speech),
-    scroll = useRef({ library: 0, reader: 0, practice: 0, writing: 0 }),
+    scroll = useRef({
+      library: 0,
+      reader: 0,
+      practice: 0,
+      writing: 0,
+      flashcards: 0,
+    }),
     lastReaderPage = useRef(1),
     activePracticeKey = useRef(""),
     activeWritingKey = useRef(""),
@@ -204,6 +222,9 @@ export function App() {
         activePracticeKey.current = "";
         activeWritingKey.current = "";
         setDoc(data);
+        setLastFlashcardsRoute(null);
+        activeFlashcardsKey.current = "";
+        dispatchFlashcards({ type: "clear" });
         setLastPracticeRoute(null);
         setLastWritingRoute(null);
         dispatchPractice({ type: "clear" });
@@ -275,6 +296,20 @@ export function App() {
           d.documentId === m.documentId &&
           d.contentRevision > m.contentRevision,
       );
+
+  useEffect(() => {
+    if (route?.view !== "flashcards" || !activeDocMatchesRoute || !doc) return;
+    const key = `${doc.manifest.documentId}:${doc.manifest.contentRevision}:${route.pageNumber ?? "all"}`;
+    if (key !== activeFlashcardsKey.current) {
+      activeFlashcardsKey.current = key;
+      dispatchFlashcards({ type: "clear" });
+    }
+    setLastFlashcardsRoute(route);
+  }, [route, activeDocMatchesRoute, doc]);
+
+  useEffect(() => {
+    speechRef.current.stop();
+  }, [view]);
 
   // Sync Practice scope when on a practice route; clear stale session on scope change.
   useEffect(() => {
@@ -365,6 +400,8 @@ export function App() {
         value0: pageNo,
         value1: documentTitle(m, language),
       });
+    } else if (route.view === "flashcards" && m) {
+      document.title = `${t("Flashcards")} · ${documentTitle(m, language)} · OpenHao`;
     } else if (route.view === "practice" && m) {
       document.title = t("Practice · {value0} · OpenHao", {
         value0: documentTitle(m, language),
@@ -654,6 +691,18 @@ export function App() {
               >
                 {t("Practice")}
               </button>
+              <button
+                aria-current={route?.view === "flashcards" ? "page" : undefined}
+                onClick={() =>
+                  navigate(
+                    lastFlashcardsRoute?.documentId === m.documentId
+                      ? lastFlashcardsRoute
+                      : { view: "flashcards", documentId: m.documentId },
+                  )
+                }
+              >
+                {t("Flashcards")}
+              </button>
               {writingSession &&
                 lastWritingRoute &&
                 lastWritingRoute.documentId === m.documentId && (
@@ -728,9 +777,11 @@ export function App() {
               <h1>
                 {view === "reader"
                   ? t("Page {value0}", { value0: pageNo })
-                  : view === "writing"
-                    ? t("Writing practice")
-                    : t("Practice")}{" "}
+                  : view === "flashcards"
+                    ? t("Flashcards")
+                    : view === "writing"
+                      ? t("Writing practice")
+                      : t("Practice")}{" "}
                 <span>
                   {view === "reader"
                     ? page?.state === "ready"
@@ -743,6 +794,17 @@ export function App() {
             <div className="actions">
               {view === "reader" ? (
                 <>
+                  <button
+                    onClick={() =>
+                      navigate({
+                        view: "flashcards",
+                        documentId: m!.documentId,
+                        pageNumber: pageNo,
+                      })
+                    }
+                  >
+                    {t("Flashcards for page")}
+                  </button>
                   <button
                     onClick={() => openPracticeSetup(pageNo)}
                     disabled={!content}
@@ -1018,6 +1080,42 @@ export function App() {
                 />
               );
             })()}
+          {lastFlashcardsRoute &&
+            lastFlashcardsRoute.documentId === doc.manifest.documentId && (
+              <Flashcards
+                key={`${doc.manifest.documentId}:${doc.manifest.contentRevision}:${lastFlashcardsRoute.pageNumber ?? "all"}`}
+                doc={doc}
+                documents={catalog.documents.filter(
+                  (candidate) => candidate.translationLanguage === language,
+                )}
+                onDocument={(documentId) =>
+                  navigate({ view: "flashcards", documentId })
+                }
+                limit={flashcardLimit}
+                onLimit={setFlashcardLimit}
+                session={flashcardSession}
+                dispatch={dispatchFlashcards}
+                pageNumber={lastFlashcardsRoute.pageNumber}
+                visible={view === "flashcards"}
+                speech={speech}
+                onScope={(pageNumber) =>
+                  navigate({
+                    view: "flashcards",
+                    documentId: doc.manifest.documentId,
+                    pageNumber,
+                  })
+                }
+                onPractise={(pageNumber, annotationId) =>
+                  navigate({
+                    view: "writing",
+                    documentId: doc.manifest.documentId,
+                    pageNumber,
+                    annotationId,
+                  })
+                }
+                back={back}
+              />
+            )}
           {writingSession && (
             <WritingPractice
               key={writingSession.id}

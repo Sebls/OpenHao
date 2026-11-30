@@ -176,7 +176,9 @@ export function Library({
         </p>
       ))}
       <p className="footnote">
-        {t("Session progress resets when you reload.")}
+        {t(
+          "Sessions reset on reload. Flashcard recall ratings are saved in this browser.",
+        )}
       </p>
     </main>
   );
