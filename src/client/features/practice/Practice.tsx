@@ -100,7 +100,12 @@ export function Practice({
           </button>
         )}{" "}
         <button onClick={back}>{t("Return to reading")}</button>{" "}
-        <button onClick={newSession}>{t("New session")}</button>
+        <button
+          className={mistakes.length === 0 ? "primary" : undefined}
+          onClick={newSession}
+        >
+          {t("New session")}
+        </button>
       </section>
     );
   }
@@ -137,15 +142,13 @@ export function Practice({
                     value2: topicLabel.toUpperCase(),
                   })}
             </p>
-            {isInfinite && (
-              <button
-                type="button"
-                className="quiet"
-                onClick={() => dispatch({ type: "finish" })}
-              >
-                {t("Finish session")}
-              </button>
-            )}
+            <button
+              type="button"
+              className="quiet"
+              onClick={() => dispatch({ type: "finish" })}
+            >
+              {t("End session")}
+            </button>
           </div>
           {!isInfinite && <progress max={totalCount} value={s.index} />}
           <fieldset>

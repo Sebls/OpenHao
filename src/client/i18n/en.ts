@@ -1,5 +1,7 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "End session": "End session",
+  "Session summary": "Session summary",
   "Character help": "Character help",
   "Character help: {character}": "Character help: {character}",
   "Character details": "Character details",

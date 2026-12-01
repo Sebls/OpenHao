@@ -60,13 +60,13 @@ export function Flashcards({
     ["again", "hard"].includes(progress[c.id]?.rating),
   ).length;
   const card = session?.queue[session.index];
-  const complete = session && !card;
+  const complete = session && (session.finished || !card);
 
   useEffect(() => {
     if (!visible) return;
-    if (card) revealButton.current?.focus();
-    else if (!card) heading.current?.focus({ preventScroll: true });
-  }, [visible, card?.id, session?.index]);
+    if (card && !complete) revealButton.current?.focus();
+    else heading.current?.focus({ preventScroll: true });
+  }, [visible, card?.id, session?.index, complete]);
 
   function rate(rating: Rating) {
     if (!card || !session || !revealed) return;
@@ -207,7 +207,7 @@ export function Flashcards({
         <>
           <p className="eyebrow">{t("SESSION COMPLETE")}</p>
           <h2 ref={heading} tabIndex={-1}>
-            {t("Your practice preferences are saved.")}
+            {t("Session summary")}
           </h2>
           <p>
             {t("{count} reviews completed · {again} retries", {
@@ -240,10 +240,11 @@ export function Flashcards({
               <button
                 onClick={() => {
                   speech.stop();
-                  dispatch({ type: "clear" });
+                  setDetailsOpen(false);
+                  dispatch({ type: "finish" });
                 }}
               >
-                {t("Finish session")}
+                {t("End session")}
               </button>
             </div>
             <progress

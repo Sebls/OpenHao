@@ -173,3 +173,27 @@ test("questionPhrase resolves linked sentence-comprehension phrases without dupl
     null,
   );
 });
+
+test("ending fixed practice counts only checked answers and preserves mistakes for retry", () => {
+  let session = practiceReducer(null, {
+    type: "start",
+    questions: [question("one"), question("two")],
+    mode: "fixed",
+    targetCount: 10,
+  });
+  session = practiceReducer(session, { type: "choose", optionId: "wrong" });
+  session = practiceReducer(session, { type: "check" });
+  session = practiceReducer(session, { type: "next" });
+  session = practiceReducer(session, { type: "choose", optionId: "right" });
+  const ended = practiceReducer(session, { type: "finish" });
+  assert.equal(ended.finished, true);
+  assert.equal(ended.records.length, 1);
+  assert.deepEqual(ended.answers, { one: "wrong" });
+  assert.equal(ended.choice, null);
+  const retry = practiceReducer(ended, { type: "retry" });
+  assert.deepEqual(
+    retry.questions.map((q) => q.id),
+    ["one"],
+  );
+  assert.equal(retry.finished, false);
+});

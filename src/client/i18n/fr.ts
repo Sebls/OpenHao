@@ -1,6 +1,8 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "End session": "Terminer la séance",
+  "Session summary": "Bilan de la séance",
   "Character help": "Aide sur le caractère",
   "Character help: {character}": "Aide sur le caractère : {character}",
   "Character details": "Détails du caractère",

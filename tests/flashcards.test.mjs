@@ -281,3 +281,34 @@ test("prepared flashcard definitions own deck membership, including an explicit 
   delete doc.pages.p1.flashcards;
   assert.equal(buildDeck(doc, 1).length, 0);
 });
+
+test("ending a flashcard session keeps completed reviews and does not rate the open card", () => {
+  const cards = buildDeck(document(), 1);
+  let session = flashcardReducer(null, { type: "start", cards });
+  session = flashcardReducer(session, { type: "reveal" });
+  session = flashcardReducer(session, { type: "rate", rating: "again" });
+  session = flashcardReducer(session, { type: "reveal" });
+  const ended = flashcardReducer(session, { type: "finish" });
+  assert.equal(ended.finished, true);
+  assert.equal(ended.index, 1);
+  assert.equal(ended.again, 1);
+  assert.equal(ended.queue, session.queue);
+  assert.equal(ended.revealed, false);
+  for (const action of [{ type: "flip" }, { type: "rate", rating: "good" }])
+    assert.equal(flashcardReducer(ended, action), ended);
+  assert.equal(flashcardReducer(ended, { type: "clear" }), null);
+  assert.equal(
+    flashcardReducer(ended, { type: "start", cards }).finished,
+    false,
+  );
+});
+
+test("ending before the first flashcard review produces an empty summary", () => {
+  const initial = flashcardReducer(null, {
+    type: "start",
+    cards: buildDeck(document(), 1),
+  });
+  const ended = flashcardReducer(initial, { type: "finish" });
+  assert.equal(ended.index, 0);
+  assert.equal(ended.finished, true);
+});
