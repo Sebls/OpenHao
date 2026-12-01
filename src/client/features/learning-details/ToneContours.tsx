@@ -11,9 +11,9 @@ import { toneIpa } from "./toneIpa.ts";
 const expandedPreference = "reader.tone-guide-expanded";
 function readExpandedPreference() {
   try {
-    return localStorage.getItem(expandedPreference) !== "false";
+    return localStorage.getItem(expandedPreference) === "true";
   } catch {
-    return true;
+    return false;
   }
 }
 

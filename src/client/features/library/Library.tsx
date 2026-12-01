@@ -17,7 +17,7 @@ function PreparationProgress({ manifest }: { manifest: Manifest }) {
     <div className="preparation-progress">
       <div className="preparation-summary">
         <span>
-          {t("{ready} of {total} pages prepared", {
+          {t("Learning content: {ready} of {total} pages prepared", {
             ready: ready.length,
             total: manifest.source.pageCount,
           })}

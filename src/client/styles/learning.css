@@ -367,3 +367,63 @@ pre {
   color: var(--muted);
   margin: 2px 0 3px;
 }
+
+.detail-copy {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+.detail-copy svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.copy-status {
+  font-size: 0.8125rem;
+}
+.details textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px;
+  font: 0.75rem/1.6 var(--mono);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  resize: vertical;
+}
+
+.copy-toast {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 3;
+  width: max-content;
+  max-width: min(320px, 100%);
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  pointer-events: none;
+  animation: copy-toast-fade 2500ms ease both;
+}
+@keyframes copy-toast-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  88% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy-toast {
+    animation: none;
+  }
+}

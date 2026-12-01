@@ -215,13 +215,15 @@ export interface FlashcardSession {
   index: number;
   again: number;
   revealed: boolean;
+  finished: boolean;
 }
 export type FlashcardAction =
   | { type: "start"; cards: Flashcard[] }
   | { type: "reveal" }
   | { type: "flip" }
   | { type: "rate"; rating: Rating }
-  | { type: "clear" };
+  | { type: "clear" }
+  | { type: "finish" };
 
 export function flashcardReducer(
   session: FlashcardSession | null,
@@ -229,8 +231,17 @@ export function flashcardReducer(
 ): FlashcardSession | null {
   if (action.type === "clear") return null;
   if (action.type === "start")
-    return { queue: [...action.cards], index: 0, again: 0, revealed: false };
-  if (!session || !session.queue[session.index]) return session;
+    return {
+      queue: [...action.cards],
+      index: 0,
+      again: 0,
+      revealed: false,
+      finished: false,
+    };
+  if (!session || session.finished) return session;
+  if (action.type === "finish")
+    return { ...session, finished: true, revealed: false };
+  if (!session.queue[session.index]) return session;
   if (action.type === "flip")
     return { ...session, revealed: !session.revealed };
   if (action.type === "reveal") return { ...session, revealed: true };
@@ -243,5 +254,7 @@ export function flashcardReducer(
     index: session.index + 1,
     again: session.again + (action.rating === "again" ? 1 : 0),
     revealed: false,
+    finished:
+      session.index + 1 >= session.queue.length && action.rating !== "again",
   };
 }

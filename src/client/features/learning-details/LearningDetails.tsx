@@ -1,6 +1,6 @@
 import { useI18n } from "../../i18n/I18n.tsx";
 import type { RefObject } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type {
   Annotation,
   Entry,
@@ -11,6 +11,8 @@ import type { Speech } from "../speech/useSpeech.ts";
 import { StrokeOrder } from "../writing/StrokeOrder.tsx";
 import { CharacterHistory } from "./CharacterHistory.tsx";
 import { pinyin } from "./pronunciation.ts";
+import { learningDetailsMarkdown } from "./markdown.ts";
+import { historyByCharacter } from "./historyData.ts";
 import { ToneContours } from "./ToneContours.tsx";
 interface Props {
   entry: Entry;
@@ -24,6 +26,7 @@ interface Props {
   onPractise?: () => void;
   choose: (annotation: Annotation) => void;
   practiceHelp?: boolean;
+  closeLabel?: string;
 }
 export function LearningDetails({
   entry,
@@ -37,9 +40,24 @@ export function LearningDetails({
   onPractise,
   choose,
   practiceHelp = false,
+  closeLabel,
 }: Props) {
-  const { t } = useI18n();
-  const [copy, setCopy] = useState("");
+  const { t, language } = useI18n();
+  const [copy, setCopy] = useState<"copied" | "failed" | null>(null);
+  const [copyNotice, setCopyNotice] = useState(0);
+  useEffect(() => {
+    if (copy !== "copied") return;
+    const timeout = window.setTimeout(() => setCopy(null), 2500);
+    return () => window.clearTimeout(timeout);
+  }, [copy, copyNotice]);
+  const markdown = learningDetailsMarkdown({
+    entry,
+    active,
+    content,
+    reference,
+    language,
+    history: historyByCharacter.get(entry.form),
+  });
   return (
     <aside
       className="details"
@@ -56,7 +74,9 @@ export function LearningDetails({
           aria-label={t("Close learning details")}
         >
           <span className="wide-close">×</span>
-          <span className="narrow-close">{t("← Return to page")}</span>
+          <span className="narrow-close">
+            {closeLabel ?? t("← Return to page")}
+          </span>
         </button>
       </div>
       <h2 lang="zh-CN">{entry.form}</h2>
@@ -139,7 +159,7 @@ export function LearningDetails({
       {!practiceHelp && active && (
         <>
           {!!entry.constituentIds?.length && (
-            <details open>
+            <details>
               <summary>{t("Explore the parts")}</summary>
               <div className="parts">
                 {entry.constituentIds?.map((id) => {
@@ -216,29 +236,46 @@ export function LearningDetails({
                 })}
             </div>
           </details>
-          <button
-            className="quiet"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(reference);
-                setCopy(t("Reference copied"));
-              } catch {
-                setCopy(t("Copy the reference below"));
-              }
-            }}
-          >
-            {t("Copy reference")}
-          </button>
-          {copy && (
-            <div role="status">
-              <small>{copy}</small>
-              <input
-                readOnly
-                aria-label={t("Correction reference")}
-                value={reference}
-                onFocus={(e) => e.target.select()}
-              />
-            </div>
+          <div className="detail-copy">
+            <button
+              type="button"
+              className="icon-control"
+              aria-label={t("Copy information as Markdown")}
+              title={t("Copy information as Markdown")}
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(markdown);
+                  setCopy("copied");
+                  setCopyNotice((notice) => notice + 1);
+                } catch {
+                  setCopy("failed");
+                }
+              }}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="13" rx="2" />
+                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+              </svg>
+            </button>
+            {copy === "copied" && (
+              <div key={copyNotice} role="status" className="copy-toast">
+                {t("Information copied as Markdown")}
+              </div>
+            )}
+          </div>
+          {copy === "failed" && (
+            <p role="status" className="copy-status">
+              {t("Copy the Markdown below")}
+            </p>
+          )}
+          {copy === "failed" && (
+            <textarea
+              readOnly
+              rows={10}
+              aria-label={t("Learning information in Markdown")}
+              value={markdown}
+              onFocus={(event) => event.target.select()}
+            />
           )}
         </>
       )}

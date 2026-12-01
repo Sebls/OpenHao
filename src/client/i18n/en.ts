@@ -1,5 +1,21 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "Resume practice": "Resume practice",
+  "Resume flashcards": "Resume flashcards",
+  "Practise this page": "Practise this page",
+  "Back to practice": "Back to practice",
+  "Back to flashcard": "Back to flashcard",
+  "End session": "End session",
+  "Session summary": "Session summary",
+  "Clickable regions": "Clickable regions",
+  "Learning content: {ready} of {total} pages prepared":
+    "Learning content: {ready} of {total} pages prepared",
+  "Occurrence {current} of {total}": "Occurrence {current} of {total}",
+  "Copy information as Markdown": "Copy information as Markdown",
+  "Information copied as Markdown": "Information copied as Markdown",
+  "Copy the Markdown below": "Copy the Markdown below",
+  "Learning information in Markdown": "Learning information in Markdown",
+  "Source reference": "Source reference",
   "Character help": "Character help",
   "Character help: {character}": "Character help: {character}",
   "Character details": "Character details",

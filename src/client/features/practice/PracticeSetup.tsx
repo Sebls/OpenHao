@@ -1,6 +1,8 @@
 import { formatTopicLabel } from "./topics.ts";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { useState } from "react";
+import type { Manifest } from "../../../contracts/content.ts";
+import { StudyScope } from "../../ui/StudyScope.tsx";
 import type { TopicSummary } from "./history.ts";
 import type { PracticeMode } from "./session.ts";
 
@@ -13,13 +15,17 @@ export function PracticeSetup({
   questionCount,
   topicStats,
   onStart,
-  onBack,
+  pages,
+  pageNumber,
+  onScope,
 }: {
   scopeLabel: string;
   questionCount: number;
   topicStats: TopicSummary[];
   onStart: (mode: PracticeMode, targetCount: number | null) => void;
-  onBack: () => void;
+  pages: Manifest["pages"];
+  pageNumber?: number;
+  onScope: (pageNumber?: number) => void;
 }) {
   const { t, language } = useI18n();
   const [choice, setChoice] = useState<LengthChoice>(
@@ -54,6 +60,7 @@ export function PracticeSetup({
         )}
       </p>
 
+      <StudyScope pages={pages} pageNumber={pageNumber} onChange={onScope} />
       <div className="setup-section">
         <h3>{t("Session length")}</h3>
         <div
@@ -123,9 +130,6 @@ export function PracticeSetup({
                     : "Start {count} questions",
                   { count: targetCount },
                 )}
-          </button>
-          <button type="button" onClick={onBack}>
-            {t("Return to reading")}
           </button>
         </div>
       </div>

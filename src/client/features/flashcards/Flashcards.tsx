@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Manifest, StudyDocument } from "../../../contracts/content.ts";
 import { useI18n } from "../../i18n/I18n.tsx";
+import { StudyScope } from "../../ui/StudyScope.tsx";
 import { FlashcardDetails } from "./FlashcardDetails.tsx";
 import { documentTitle } from "../library/documentTitle.ts";
 import { PronunciationButton } from "../speech/PronunciationButton.tsx";
@@ -28,8 +29,7 @@ export function Flashcards({
   visible,
   speech,
   onScope,
-  onPractise,
-  back,
+  scopeLabel,
 }: {
   doc: StudyDocument;
   documents: Manifest[];
@@ -42,8 +42,7 @@ export function Flashcards({
   visible: boolean;
   speech: Speech;
   onScope: (page?: number) => void;
-  onPractise: (pageNumber: number, annotationId: string) => void;
-  back: () => void;
+  scopeLabel: string;
 }) {
   const { t, language } = useI18n();
   const [progress, setProgress] = useState(loadProgress);
@@ -60,13 +59,13 @@ export function Flashcards({
     ["again", "hard"].includes(progress[c.id]?.rating),
   ).length;
   const card = session?.queue[session.index];
-  const complete = session && !card;
+  const complete = session && (session.finished || !card);
 
   useEffect(() => {
     if (!visible) return;
-    if (card) revealButton.current?.focus();
-    else if (!card) heading.current?.focus({ preventScroll: true });
-  }, [visible, card?.id, session?.index]);
+    if (card && !complete) revealButton.current?.focus();
+    else heading.current?.focus({ preventScroll: true });
+  }, [visible, card?.id, session?.index, complete]);
 
   function rate(rating: Rating) {
     if (!card || !session || !revealed) return;
@@ -87,6 +86,7 @@ export function Flashcards({
       hidden={!visible}
       aria-label={t("Flashcards")}
     >
+      {session && <p className="session-scope">{scopeLabel}</p>}
       {!session ? (
         <>
           <div className="flashcard-setup">
@@ -117,28 +117,14 @@ export function Flashcards({
                   ))}
                 </select>
               </label>
-              <label htmlFor="flashcard-scope">
-                <span>{t("Study material")}</span>
-                <select
-                  id="flashcard-scope"
-                  value={pageNumber ?? "all"}
-                  onChange={(e) => {
-                    speech.stop();
-                    onScope(
-                      e.target.value === "all"
-                        ? undefined
-                        : Number(e.target.value),
-                    );
-                  }}
-                >
-                  <option value="all">{t("Whole document")}</option>
-                  {doc.manifest.pages.map((page) => (
-                    <option key={page.id} value={page.pageNumber}>
-                      {t("Page {value0}", { value0: page.pageNumber })}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <StudyScope
+                pages={doc.manifest.pages}
+                pageNumber={pageNumber}
+                onChange={(page) => {
+                  speech.stop();
+                  onScope(page);
+                }}
+              />
               <label htmlFor="flashcard-limit">
                 <span>{t("Cards this session")}</span>
                 <select
@@ -207,7 +193,7 @@ export function Flashcards({
         <>
           <p className="eyebrow">{t("SESSION COMPLETE")}</p>
           <h2 ref={heading} tabIndex={-1}>
-            {t("Your practice preferences are saved.")}
+            {t("Session summary")}
           </h2>
           <p>
             {t("{count} reviews completed · {again} retries", {
@@ -224,7 +210,6 @@ export function Flashcards({
             >
               {t("Back to deck")}
             </button>
-            <button onClick={back}>{t("Return to reading")}</button>
           </div>
         </>
       ) : (
@@ -240,10 +225,11 @@ export function Flashcards({
               <button
                 onClick={() => {
                   speech.stop();
-                  dispatch({ type: "clear" });
+                  setDetailsOpen(false);
+                  dispatch({ type: "finish" });
                 }}
               >
-                {t("Finish session")}
+                {t("End session")}
               </button>
             </div>
             <progress
@@ -332,8 +318,8 @@ export function Flashcards({
                   ref={infoButton}
                   type="button"
                   className="flashcard-info icon-control"
-                  aria-label={t("Show Hanzi details")}
-                  title={t("Show Hanzi details")}
+                  aria-label={t("Learning details")}
+                  title={t("Learning details")}
                   aria-haspopup="dialog"
                   onClick={() => setDetailsOpen(true)}
                 >
@@ -404,14 +390,6 @@ export function Flashcards({
                 </div>
               </fieldset>
             )}
-            {revealed && card.entry.explanation && (
-              <details key={card.id} className="flashcard-details">
-                <summary>{t("Supporting details")}</summary>
-                <p lang={doc.manifest.translationLanguage}>
-                  {card.entry.explanation}
-                </p>
-              </details>
-            )}
           </>
         )
       )}
@@ -427,7 +405,6 @@ export function Flashcards({
               infoButton.current?.focus({ preventScroll: true }),
             );
           }}
-          onPractise={onPractise}
         />
       )}
       {saveFailed && (

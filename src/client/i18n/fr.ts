@@ -1,6 +1,22 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "Resume practice": "Reprendre les exercices",
+  "Resume flashcards": "Reprendre les cartes",
+  "Practise this page": "S’exercer sur cette page",
+  "Back to practice": "Retour aux exercices",
+  "Back to flashcard": "Retour à la carte",
+  "End session": "Terminer la séance",
+  "Session summary": "Bilan de la séance",
+  "Clickable regions": "Zones interactives",
+  "Learning content: {ready} of {total} pages prepared":
+    "Contenu pédagogique : {ready} pages préparées sur {total}",
+  "Occurrence {current} of {total}": "Occurrence {current} sur {total}",
+  "Copy information as Markdown": "Copier les informations en Markdown",
+  "Information copied as Markdown": "Informations copiées en Markdown",
+  "Copy the Markdown below": "Copiez le Markdown ci-dessous",
+  "Learning information in Markdown": "Informations pédagogiques en Markdown",
+  "Source reference": "Référence source",
   "Character help": "Aide sur le caractère",
   "Character help: {character}": "Aide sur le caractère : {character}",
   "Character details": "Détails du caractère",
