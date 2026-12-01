@@ -70,12 +70,10 @@ export function WritingPractice({
   session: s,
   dispatch,
   visible,
-  back,
 }: {
   session: WritingSession;
   dispatch: (action: WritingAction) => void;
   visible: boolean;
-  back: () => void;
 }) {
   const { t } = useI18n();
   const [helpOpen, setHelpOpen] = useState(false);
@@ -173,7 +171,6 @@ export function WritingPractice({
             {t("Practise again")}
           </button>
         )}
-        <button onClick={back}>{t("Return to reading")}</button>
       </div>
       <p className="footnote">
         {t(

@@ -79,10 +79,6 @@ export function App() {
     [lastPracticeRoute, setLastPracticeRoute] = useState<Extract<
       AppRoute,
       { view: "practice" }
-    > | null>(null),
-    [lastWritingRoute, setLastWritingRoute] = useState<Extract<
-      AppRoute,
-      { view: "writing" }
     > | null>(null);
   const [lastFlashcardsRoute, setLastFlashcardsRoute] = useState<Extract<
     AppRoute,
@@ -93,6 +89,11 @@ export function App() {
     null,
   );
   const activeFlashcardsKey = useRef("");
+  const lastReaderRoute = useRef<Extract<AppRoute, { view: "reader" }> | null>(
+    null,
+  );
+  const [writingOrigin, setWritingOrigin] = useState<AppRoute | null>(null);
+  const [sourceOrigin, setSourceOrigin] = useState<AppRoute | null>(null);
   const [flashcardLimit, setFlashcardLimit] = useState(20);
   const [session, dispatchPractice] = useReducer(practiceReducer, null);
   const [writingSession, dispatchWriting] = useReducer(writingReducer, null);
@@ -214,19 +215,22 @@ export function App() {
         const isVariant =
           doc?.manifest.variantGroup &&
           doc.manifest.variantGroup === data.manifest.variantGroup;
-        if (!isVariant) lastReaderPage.current = firstReady;
-        else if (route?.view !== "library" && route?.pageNumber)
+        if (!isVariant) {
+          lastReaderPage.current = firstReady;
+          lastReaderRoute.current = null;
+        } else if (route?.view !== "library" && route?.pageNumber)
           lastReaderPage.current = route.pageNumber;
         scroll.current.reader = 0;
         narrowReaderScroll.current = null;
         activePracticeKey.current = "";
         activeWritingKey.current = "";
         setDoc(data);
+        setWritingOrigin(null);
+        setSourceOrigin(null);
         setLastFlashcardsRoute(null);
         activeFlashcardsKey.current = "";
         dispatchFlashcards({ type: "clear" });
         setLastPracticeRoute(null);
-        setLastWritingRoute(null);
         dispatchPractice({ type: "clear" });
         dispatchWriting({ type: "clear" });
       })
@@ -276,6 +280,7 @@ export function App() {
   useEffect(() => {
     if (route?.view === "reader" && route.pageNumber && activeDocMatchesRoute) {
       lastReaderPage.current = pageNo;
+      lastReaderRoute.current = route;
     }
   }, [route, pageNo, activeDocMatchesRoute]);
 
@@ -376,7 +381,6 @@ export function App() {
       return;
     }
     setError("");
-    setLastWritingRoute(route);
     dispatchWriting({
       type: "start",
       session: createWritingSession(
@@ -459,7 +463,11 @@ export function App() {
     if (!keep) {
       setError("");
       setNotice("");
-      navigate({ view: "reader", documentId: manifest.documentId });
+      navigate(
+        lastReaderRoute.current?.documentId === manifest.documentId
+          ? lastReaderRoute.current
+          : { view: "reader", documentId: manifest.documentId },
+      );
       return;
     }
     try {
@@ -517,23 +525,6 @@ export function App() {
 
   function openPracticeSetup(pageFilter?: number) {
     if (!doc || !m) return;
-    let selected: Set<string> | null = null;
-    if (pageFilter !== undefined) {
-      const targetPage = m.pages.find((p) => p.pageNumber === pageFilter);
-      const pageContent = targetPage && doc.pages[targetPage.id];
-      selected = new Set(
-        pageContent?.annotations.annotations.map((a) => a.id) || [],
-      );
-    }
-    const bank = eligibleQuestions(doc.pages, selected, speech.working);
-    if (!bank.length) {
-      setNotice(
-        t(
-          "No reviewed questions cover this selection. Practise the prepared document or another page.",
-        ),
-      );
-      return;
-    }
     setNotice("");
     scroll.current.practice = 0;
     activePracticeKey.current = "";
@@ -551,6 +542,7 @@ export function App() {
 
   function beginWriting() {
     if (!entry || !active || !page || !content || !m) return;
+    setWritingOrigin(route);
     speech.stop();
     scroll.current.writing = 0;
     navigate({
@@ -568,7 +560,26 @@ export function App() {
     }
     speech.stop();
     setNotice("");
+    if (
+      view === "writing" &&
+      writingOrigin &&
+      writingOrigin.view !== "library" &&
+      writingOrigin.documentId === m.documentId
+    ) {
+      navigate(writingOrigin);
+      return;
+    }
+    if (route?.view === "writing") {
+      navigate({
+        view: "reader",
+        documentId: m.documentId,
+        pageNumber: route.pageNumber,
+        annotationId: route.annotationId,
+      });
+      return;
+    }
     navigate({
+      ...lastReaderRoute.current,
       view: "reader",
       documentId: m.documentId,
       pageNumber: lastReaderPage.current,
@@ -577,6 +588,7 @@ export function App() {
 
   function returnSource(q: Question) {
     if (!doc || !m) return;
+    setSourceOrigin(route);
     const id = q.sourceAnnotationIds[0];
     let target: Rect | undefined;
     let targetPageNo = lastReaderPage.current;
@@ -634,6 +646,18 @@ export function App() {
     page &&
     `${m.documentId}:${page.id}:annotation:${active.id}@r${m.contentRevision}`;
 
+  const activePracticeRoute =
+    session &&
+    !session.finished &&
+    lastPracticeRoute?.documentId === m?.documentId
+      ? lastPracticeRoute
+      : null;
+  const practiceReturnRoute =
+    sourceOrigin?.view === "practice" &&
+    sourceOrigin.documentId === m?.documentId
+      ? sourceOrigin
+      : null;
+
   return (
     <>
       <header className="top">
@@ -666,6 +690,7 @@ export function App() {
                 aria-current={route?.view === "reader" ? "page" : undefined}
                 onClick={() =>
                   navigate({
+                    ...lastReaderRoute.current,
                     view: "reader",
                     documentId: m.documentId,
                     pageNumber: lastReaderPage.current,
@@ -678,18 +703,18 @@ export function App() {
                 aria-current={route?.view === "practice" ? "page" : undefined}
                 onClick={() => {
                   if (
-                    session &&
-                    !session.finished &&
                     lastPracticeRoute &&
                     lastPracticeRoute.documentId === m.documentId
                   ) {
                     navigate(lastPracticeRoute);
                   } else {
-                    openPracticeSetup();
+                    openPracticeSetup(lastReaderPage.current);
                   }
                 }}
               >
-                {t("Practice")}
+                {session && !session.finished && view !== "practice"
+                  ? t("Resume practice")
+                  : t("Practice")}
               </button>
               <button
                 aria-current={route?.view === "flashcards" ? "page" : undefined}
@@ -697,24 +722,20 @@ export function App() {
                   navigate(
                     lastFlashcardsRoute?.documentId === m.documentId
                       ? lastFlashcardsRoute
-                      : { view: "flashcards", documentId: m.documentId },
+                      : {
+                          view: "flashcards",
+                          documentId: m.documentId,
+                          pageNumber: lastReaderPage.current,
+                        },
                   )
                 }
               >
-                {t("Flashcards")}
+                {flashcardSession &&
+                !flashcardSession.finished &&
+                view !== "flashcards"
+                  ? t("Resume flashcards")
+                  : t("Flashcards")}
               </button>
-              {writingSession &&
-                lastWritingRoute &&
-                lastWritingRoute.documentId === m.documentId && (
-                  <button
-                    aria-current={
-                      route?.view === "writing" ? "page" : undefined
-                    }
-                    onClick={() => navigate(lastWritingRoute)}
-                  >
-                    {t("Writing")}
-                  </button>
-                )}
             </>
           )}
         </nav>
@@ -793,33 +814,32 @@ export function App() {
             </div>
             <div className="actions">
               {view === "reader" ? (
-                <>
-                  <button
-                    onClick={() =>
-                      navigate({
-                        view: "flashcards",
-                        documentId: m!.documentId,
-                        pageNumber: pageNo,
-                      })
-                    }
-                  >
-                    {t("Flashcards for page")}
-                  </button>
-                  <button
-                    onClick={() => openPracticeSetup(pageNo)}
-                    disabled={!content}
-                  >
-                    {t("Practise page")}
-                  </button>
-                  <button
-                    className="primary"
-                    onClick={() => openPracticeSetup()}
-                  >
-                    {t("Practise document")}
-                  </button>
-                </>
+                <button
+                  className="primary"
+                  disabled={
+                    !content && !activePracticeRoute && !practiceReturnRoute
+                  }
+                  onClick={() => {
+                    if (practiceReturnRoute) {
+                      navigate(practiceReturnRoute);
+                      setSourceOrigin(null);
+                    } else if (activePracticeRoute) {
+                      navigate(activePracticeRoute);
+                    } else openPracticeSetup(pageNo);
+                  }}
+                >
+                  {practiceReturnRoute
+                    ? t("Back to practice")
+                    : activePracticeRoute
+                      ? t("Resume practice")
+                      : t("Practise this page")}
+                </button>
               ) : (
-                <button onClick={back}>{t("← Return to reading")}</button>
+                <button onClick={back}>
+                  {view === "writing" && writingOrigin?.view === "flashcards"
+                    ? t("Back to flashcard")
+                    : t("← Return to reading")}
+                </button>
               )}
             </div>
           </div>
@@ -1062,9 +1082,9 @@ export function App() {
                   speech={speech}
                   source={returnSource}
                   newSession={() => dispatchPractice({ type: "clear" })}
-                  back={back}
                   manifest={m!}
                   pages={doc.pages}
+                  scopeLabel={scopeLabel}
                 />
               ) : (
                 <PracticeSetup
@@ -1076,7 +1096,15 @@ export function App() {
                     m!.translationLanguage,
                   )}
                   onStart={startAdaptiveSession}
-                  onBack={back}
+                  pages={m!.pages}
+                  pageNumber={practicePageNo}
+                  onScope={(pageNumber) =>
+                    navigate({
+                      view: "practice",
+                      documentId: m!.documentId,
+                      pageNumber,
+                    })
+                  }
                 />
               );
             })()}
@@ -1113,7 +1141,13 @@ export function App() {
                     annotationId,
                   })
                 }
-                back={back}
+                scopeLabel={
+                  lastFlashcardsRoute.pageNumber === undefined
+                    ? t("Whole document")
+                    : t("Page {value0}", {
+                        value0: lastFlashcardsRoute.pageNumber,
+                      })
+                }
               />
             )}
           {writingSession && (
@@ -1122,7 +1156,6 @@ export function App() {
               session={writingSession}
               dispatch={dispatchWriting}
               visible={view === "writing"}
-              back={back}
             />
           )}
         </main>

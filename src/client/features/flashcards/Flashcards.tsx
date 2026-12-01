@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Manifest, StudyDocument } from "../../../contracts/content.ts";
 import { useI18n } from "../../i18n/I18n.tsx";
+import { StudyScope } from "../../ui/StudyScope.tsx";
 import { FlashcardDetails } from "./FlashcardDetails.tsx";
 import { documentTitle } from "../library/documentTitle.ts";
 import { PronunciationButton } from "../speech/PronunciationButton.tsx";
@@ -29,7 +30,7 @@ export function Flashcards({
   speech,
   onScope,
   onPractise,
-  back,
+  scopeLabel,
 }: {
   doc: StudyDocument;
   documents: Manifest[];
@@ -43,7 +44,7 @@ export function Flashcards({
   speech: Speech;
   onScope: (page?: number) => void;
   onPractise: (pageNumber: number, annotationId: string) => void;
-  back: () => void;
+  scopeLabel: string;
 }) {
   const { t, language } = useI18n();
   const [progress, setProgress] = useState(loadProgress);
@@ -87,6 +88,7 @@ export function Flashcards({
       hidden={!visible}
       aria-label={t("Flashcards")}
     >
+      {session && <p className="session-scope">{scopeLabel}</p>}
       {!session ? (
         <>
           <div className="flashcard-setup">
@@ -117,28 +119,14 @@ export function Flashcards({
                   ))}
                 </select>
               </label>
-              <label htmlFor="flashcard-scope">
-                <span>{t("Study material")}</span>
-                <select
-                  id="flashcard-scope"
-                  value={pageNumber ?? "all"}
-                  onChange={(e) => {
-                    speech.stop();
-                    onScope(
-                      e.target.value === "all"
-                        ? undefined
-                        : Number(e.target.value),
-                    );
-                  }}
-                >
-                  <option value="all">{t("Whole document")}</option>
-                  {doc.manifest.pages.map((page) => (
-                    <option key={page.id} value={page.pageNumber}>
-                      {t("Page {value0}", { value0: page.pageNumber })}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <StudyScope
+                pages={doc.manifest.pages}
+                pageNumber={pageNumber}
+                onChange={(page) => {
+                  speech.stop();
+                  onScope(page);
+                }}
+              />
               <label htmlFor="flashcard-limit">
                 <span>{t("Cards this session")}</span>
                 <select
@@ -224,7 +212,6 @@ export function Flashcards({
             >
               {t("Back to deck")}
             </button>
-            <button onClick={back}>{t("Return to reading")}</button>
           </div>
         </>
       ) : (

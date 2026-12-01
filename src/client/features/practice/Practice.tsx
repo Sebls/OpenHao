@@ -19,9 +19,9 @@ export function Practice({
   speech,
   source,
   newSession,
-  back,
   manifest,
   pages,
+  scopeLabel,
 }: {
   session: PracticeSession;
   dispatch: (action: PracticeAction) => void;
@@ -30,9 +30,9 @@ export function Practice({
   speech: Speech;
   source: (question: Question) => void;
   newSession: () => void;
-  back: () => void;
   manifest: Manifest;
   pages: Record<string, PageContent>;
+  scopeLabel: string;
 }) {
   const { t } = useI18n();
   const q = s.questions[s.index];
@@ -53,6 +53,7 @@ export function Practice({
     const total = records.length;
     return (
       <section className="practice">
+        <p className="session-scope">{scopeLabel}</p>
         <p className="eyebrow">{t("SESSION COMPLETE")}</p>
         <h2>
           {t("{correct} of {total} correct", {
@@ -99,7 +100,6 @@ export function Practice({
             {t("Retry mistakes")}
           </button>
         )}{" "}
-        <button onClick={back}>{t("Return to reading")}</button>{" "}
         <button
           className={mistakes.length === 0 ? "primary" : undefined}
           onClick={newSession}
@@ -129,6 +129,7 @@ export function Practice({
     >
       {(renderText) => (
         <section className="practice">
+          <p className="session-scope">{scopeLabel}</p>
           <div className="practice-header-row">
             <p className="eyebrow">
               {isInfinite

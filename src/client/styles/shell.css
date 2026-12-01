@@ -693,3 +693,21 @@ small {
     grid-column: 2;
   }
 }
+
+.study-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block: 20px;
+  font-size: 0.875rem;
+}
+.study-scope select {
+  max-width: 100%;
+}
+.flashcard-selectors .study-scope {
+  margin-block: 0;
+}
+.session-scope {
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+}

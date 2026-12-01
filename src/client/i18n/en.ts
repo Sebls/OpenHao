@@ -1,5 +1,10 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "Resume practice": "Resume practice",
+  "Resume flashcards": "Resume flashcards",
+  "Practise this page": "Practise this page",
+  "Back to practice": "Back to practice",
+  "Back to flashcard": "Back to flashcard",
   "End session": "End session",
   "Session summary": "Session summary",
   "Character help": "Character help",

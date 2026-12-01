@@ -1,6 +1,11 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "Resume practice": "Reprendre les exercices",
+  "Resume flashcards": "Reprendre les cartes",
+  "Practise this page": "S’exercer sur cette page",
+  "Back to practice": "Retour aux exercices",
+  "Back to flashcard": "Retour à la carte",
   "End session": "Terminer la séance",
   "Session summary": "Bilan de la séance",
   "Character help": "Aide sur le caractère",
