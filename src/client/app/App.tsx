@@ -917,7 +917,11 @@ export function App() {
                 <button
                   type="button"
                   className="region-toggle"
-                  aria-label={t("Show clickable regions")}
+                  aria-label={
+                    showRegions
+                      ? t("Hide clickable regions")
+                      : t("Show clickable regions")
+                  }
                   title={
                     showRegions
                       ? t("Hide clickable regions")
@@ -930,6 +934,7 @@ export function App() {
                     <path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" />
                     <rect x="7" y="8" width="10" height="8" rx="1" />
                   </svg>
+                  <span>{t("Clickable regions")}</span>
                 </button>
               </div>
             </div>

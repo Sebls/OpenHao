@@ -17,6 +17,22 @@ export function LearningUnits({
   choose: (annotation: Annotation, event?: MouseEvent<HTMLElement>) => void;
 }) {
   const { t, language } = useI18n();
+  const entries = new Map(
+    content.entries.entries.map((entry) => [entry.id, entry]),
+  );
+  const annotations = content.annotations.annotations.filter(
+    (a) => a.reviewStatus === "reviewed",
+  );
+  const occurrences = new Map<string, string[]>();
+  for (const annotation of annotations) {
+    const key = JSON.stringify([
+      annotation.kind,
+      entries.get(annotation.entryId)?.form,
+    ]);
+    const ids = occurrences.get(key) ?? [];
+    ids.push(annotation.id);
+    occurrences.set(key, ids);
+  }
   return (
     <section className="companion">
       <details open>
@@ -43,23 +59,34 @@ export function LearningUnits({
           role="region"
           aria-label={t("Scrollable learning units")}
         >
-          {content.annotations.annotations
-            .filter((a) => a.reviewStatus === "reviewed")
-            .map((a) => {
-              const e = content.entries.entries.find((e) => e.id === a.entryId);
-              return (
-                <button
-                  key={a.id}
-                  data-unit-kind={a.kind}
-                  hidden={unitKind !== "all" && a.kind !== unitKind}
-                  aria-pressed={active?.id === a.id}
-                  onClick={(event) => choose(a, event)}
-                >
-                  <span lang="zh-CN">{e?.form}</span>
-                  <small>{pinyin(e)}</small>
-                </button>
-              );
-            })}
+          {annotations.map((a) => {
+            const e = entries.get(a.entryId);
+            const sameForm = occurrences.get(
+              JSON.stringify([a.kind, e?.form]),
+            )!;
+            const occurrence =
+              sameForm.length > 1 ? sameForm.indexOf(a.id) + 1 : null;
+            return (
+              <button
+                key={a.id}
+                data-unit-kind={a.kind}
+                hidden={unitKind !== "all" && a.kind !== unitKind}
+                aria-pressed={active?.id === a.id}
+                onClick={(event) => choose(a, event)}
+              >
+                <span lang="zh-CN">{e?.form}</span>
+                <small>{pinyin(e)}</small>
+                {occurrence && (
+                  <small>
+                    {t("Occurrence {current} of {total}", {
+                      current: occurrence,
+                      total: sameForm.length,
+                    })}
+                  </small>
+                )}
+              </button>
+            );
+          })}
         </div>
       </details>
       <details>

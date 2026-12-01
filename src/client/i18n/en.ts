@@ -7,6 +7,10 @@ export const en = {
   "Back to flashcard": "Back to flashcard",
   "End session": "End session",
   "Session summary": "Session summary",
+  "Clickable regions": "Clickable regions",
+  "Learning content: {ready} of {total} pages prepared":
+    "Learning content: {ready} of {total} pages prepared",
+  "Occurrence {current} of {total}": "Occurrence {current} of {total}",
   "Character help": "Character help",
   "Character help: {character}": "Character help: {character}",
   "Character details": "Character details",

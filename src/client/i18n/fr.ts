@@ -8,6 +8,10 @@ export const fr = {
   "Back to flashcard": "Retour à la carte",
   "End session": "Terminer la séance",
   "Session summary": "Bilan de la séance",
+  "Clickable regions": "Zones interactives",
+  "Learning content: {ready} of {total} pages prepared":
+    "Contenu pédagogique : {ready} pages préparées sur {total}",
+  "Occurrence {current} of {total}": "Occurrence {current} sur {total}",
   "Character help": "Aide sur le caractère",
   "Character help: {character}": "Aide sur le caractère : {character}",
   "Character details": "Détails du caractère",
