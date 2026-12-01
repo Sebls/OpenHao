@@ -11,6 +11,11 @@ export const en = {
   "Learning content: {ready} of {total} pages prepared":
     "Learning content: {ready} of {total} pages prepared",
   "Occurrence {current} of {total}": "Occurrence {current} of {total}",
+  "Copy information as Markdown": "Copy information as Markdown",
+  "Information copied as Markdown": "Information copied as Markdown",
+  "Copy the Markdown below": "Copy the Markdown below",
+  "Learning information in Markdown": "Learning information in Markdown",
+  "Source reference": "Source reference",
   "Character help": "Character help",
   "Character help: {character}": "Character help: {character}",
   "Character details": "Character details",
