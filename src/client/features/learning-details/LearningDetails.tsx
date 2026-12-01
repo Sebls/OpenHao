@@ -24,6 +24,7 @@ interface Props {
   onPractise?: () => void;
   choose: (annotation: Annotation) => void;
   practiceHelp?: boolean;
+  closeLabel?: string;
 }
 export function LearningDetails({
   entry,
@@ -37,6 +38,7 @@ export function LearningDetails({
   onPractise,
   choose,
   practiceHelp = false,
+  closeLabel,
 }: Props) {
   const { t } = useI18n();
   const [copy, setCopy] = useState("");
@@ -56,7 +58,7 @@ export function LearningDetails({
           aria-label={t("Close learning details")}
         >
           <span className="wide-close">×</span>
-          <span className="narrow-close">{t("← Return to page")}</span>
+          <span className="narrow-close">{closeLabel ?? t("← Return to page")}</span>
         </button>
       </div>
       <h2 lang="zh-CN">{entry.form}</h2>
@@ -139,7 +141,7 @@ export function LearningDetails({
       {!practiceHelp && active && (
         <>
           {!!entry.constituentIds?.length && (
-            <details open>
+            <details>
               <summary>{t("Explore the parts")}</summary>
               <div className="parts">
                 {entry.constituentIds?.map((id) => {

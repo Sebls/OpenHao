@@ -12,13 +12,11 @@ export function FlashcardDetails({
   card,
   speech,
   onClose,
-  onPractise,
 }: {
   doc: StudyDocument;
   card: Flashcard;
   speech: Speech;
   onClose: () => void;
-  onPractise: (pageNumber: number, annotationId: string) => void;
 }) {
   const { t } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -67,6 +65,7 @@ export function FlashcardDetails({
           speech={speech}
           reference={`${doc.manifest.documentId}:${page.id}:annotation:${active.id}@r${doc.manifest.contentRevision}`}
           visible
+          closeLabel={t("Back to flashcard")}
           detailsRef={details}
           onClose={() => {
             speech.stop();
@@ -76,11 +75,6 @@ export function FlashcardDetails({
             speech.stop();
             setAnnotationId(annotation.id);
             details.current?.scrollTo({ top: 0 });
-          }}
-          onPractise={() => {
-            speech.stop();
-            onClose();
-            onPractise(card.pageNumber, active.id);
           }}
         />
       ) : (

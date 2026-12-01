@@ -195,6 +195,7 @@ export function PracticeCharacterHelp({
             visible
             detailsRef={details}
             onClose={close}
+            closeLabel={t("Close character help")}
             choose={(annotation) => {
               speech.stop();
               setDetailAnnotation(annotation);

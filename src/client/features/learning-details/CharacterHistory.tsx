@@ -59,7 +59,7 @@ export function CharacterHistory({
 
   const { assetPath, forms, meaning, origin } = history;
   return (
-    <details className="character-history" open>
+    <details className="character-history">
       <summary>{t("Character history")}</summary>
       {!formsOnly && meaning && (
         <figure className="history-meaning">

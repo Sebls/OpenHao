@@ -29,7 +29,6 @@ export function Flashcards({
   visible,
   speech,
   onScope,
-  onPractise,
   scopeLabel,
 }: {
   doc: StudyDocument;
@@ -43,7 +42,6 @@ export function Flashcards({
   visible: boolean;
   speech: Speech;
   onScope: (page?: number) => void;
-  onPractise: (pageNumber: number, annotationId: string) => void;
   scopeLabel: string;
 }) {
   const { t, language } = useI18n();
@@ -320,8 +318,8 @@ export function Flashcards({
                   ref={infoButton}
                   type="button"
                   className="flashcard-info icon-control"
-                  aria-label={t("Show Hanzi details")}
-                  title={t("Show Hanzi details")}
+                  aria-label={t("Learning details")}
+                  title={t("Learning details")}
                   aria-haspopup="dialog"
                   onClick={() => setDetailsOpen(true)}
                 >
@@ -392,14 +390,6 @@ export function Flashcards({
                 </div>
               </fieldset>
             )}
-            {revealed && card.entry.explanation && (
-              <details key={card.id} className="flashcard-details">
-                <summary>{t("Supporting details")}</summary>
-                <p lang={doc.manifest.translationLanguage}>
-                  {card.entry.explanation}
-                </p>
-              </details>
-            )}
           </>
         )
       )}
@@ -415,7 +405,6 @@ export function Flashcards({
               infoButton.current?.focus({ preventScroll: true }),
             );
           }}
-          onPractise={onPractise}
         />
       )}
       {saveFailed && (

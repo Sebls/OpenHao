@@ -1133,14 +1133,6 @@ export function App() {
                     pageNumber,
                   })
                 }
-                onPractise={(pageNumber, annotationId) =>
-                  navigate({
-                    view: "writing",
-                    documentId: doc.manifest.documentId,
-                    pageNumber,
-                    annotationId,
-                  })
-                }
                 scopeLabel={
                   lastFlashcardsRoute.pageNumber === undefined
                     ? t("Whole document")
