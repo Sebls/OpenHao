@@ -244,3 +244,10 @@ Issue #8 implemented on `gh-pages`, with no image cards and no changes to publis
 
 - Replaced inline success text with an absolutely positioned toast above the copy icon. It fades and dismisses after 2.5 seconds; repeated copies restart the timer and animation. Timers are cleaned up on unmount, reduced-motion mode disables the animation, and failure instructions remain inline with their selectable Markdown fallback.
 - Codex browser confirmed the floating message appears and is removed automatically, with no added layout row or focus transfer. All 64 tests, strict typecheck, lint and production build passed; diff whitespace checks passed. The existing bundle-size advisory remains.
+
+### Mandarin voice selection · 2026-12-02
+
+- Added a collapsed Voice settings section beneath pronunciation in shared learning details, including the flashcard/practice detail views. Local Mandarin voice and speed preferences apply through the shared speech hook and persist separately from lesson content. The existing detail-rendering test fixture now supplies the extended speech interface.
+- Type checking, lint, production build and all 64 tests passed. The full test rerun required sandbox escalation for the localhost test server and Swift compiler cache used by existing OCR tests. The production build retains its large-chunk advisory.
+- Codex in-app browser review on Lesson 1 confirmed the voice list, Tingting (`zh-CN`) and Meijia (`zh-TW`) selection, natural speed, preview Playing/Finished states, refresh, and saved voice/speed after reload. Switching voice returned playback to idle. The controls remained readable at 390 × 844; the temporary viewport was reset.
+- The browser exposed 18 local Mandarin voices; its automatic choice was Eddy. Actual sound quality, physical network disconnection, newly downloaded voice discovery, blocked-storage and unavailable-saved-voice states were not independently verified. Browser completion is not proof of audible offline playback. No voice downloads or macOS settings changes were performed.

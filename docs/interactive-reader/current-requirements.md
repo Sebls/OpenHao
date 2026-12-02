@@ -145,6 +145,8 @@ R16a. Provide Mandarin pinyin with tone marks as the primary written aid. Model 
 
 R17. Offline speech requires a suitable local voice on the target device/browser. Check local voice availability and test with networking disabled. Never silently choose a remote voice. If none works, explain that offline pronunciation is unavailable and retain readable phonetic information. If spoken audio on that device is mandatory, resolve local voice installation or another local audio option before acceptance.
 
+Voice selection update · 2026-12-02: The user authorized a simple voice-selection component. Provide a local Mandarin voice selector, explicit preview, refresh after voice installation, and natural/slower speed choices. Save these interface preferences separately from learning content; retain session operation with a notice if storage is unavailable. The selected voice applies across the reader and exercises. Switching voice cancels playback and resets its listening-availability check. Include Taiwan/Singapore Mandarin options alongside mainland Mandarin, identifying each voice's locale; keep remote and Cantonese voices excluded.
+
 The browser API distinguishes local and remote speech voices through `SpeechSynthesisVoice.localService`; this flag does not replace testing actual offline playback. Reference: [MDN localService documentation](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService), checked 2026-11-19.
 
 ## 8. Practice
