@@ -1,6 +1,26 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "Voice settings": "Réglages de la voix",
+  "Mandarin voice": "Voix mandarine",
+  "Automatic (first local voice)": "Automatique (première voix locale)",
+  "Saved voice unavailable": "Voix enregistrée indisponible",
+  "Current voice: {voice}": "Voix actuelle : {voice}",
+  "Your saved voice is unavailable. Using the first local voice for now.":
+    "Votre voix enregistrée est indisponible. La première voix locale est utilisée pour le moment.",
+  "Speaking speed": "Vitesse de lecture",
+  "Natural · 1×": "Naturelle · 1×",
+  "Slower · 0.8×": "Plus lente · 0.8×",
+  "Slowest · 0.7×": "Très lente · 0.7×",
+  "Stop preview": "Arrêter l’aperçu",
+  "Preview voice": "Écouter la voix",
+  "Refresh voices": "Actualiser les voix",
+  "Voice preferences apply to this session only because browser storage is unavailable.":
+    "Les préférences vocales s’appliquent uniquement à cette session, car le stockage du navigateur est indisponible.",
+  "Only local Mandarin voices are listed. Try Natural speed for a more lifelike rhythm.":
+    "Seules les voix mandarines locales sont proposées. Essayez la vitesse naturelle pour un rythme plus réaliste.",
+  "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Then refresh voices or reopen your browser.":
+    "Sur Mac, ajoutez des voix chinoises dans Réglages Système → Accessibilité → Lire et énoncer (Contenu énoncé sur les anciennes versions). Actualisez ensuite les voix ou rouvrez votre navigateur.",
   "Resume practice": "Reprendre les exercices",
   "Resume flashcards": "Reprendre les cartes",
   "Practise this page": "S’exercer sur cette page",
