@@ -1,5 +1,25 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "Voice settings": "Voice settings",
+  "Mandarin voice": "Mandarin voice",
+  "Automatic (first local voice)": "Automatic (first local voice)",
+  "Saved voice unavailable": "Saved voice unavailable",
+  "Current voice: {voice}": "Current voice: {voice}",
+  "Your saved voice is unavailable. Using the first local voice for now.":
+    "Your saved voice is unavailable. Using the first local voice for now.",
+  "Speaking speed": "Speaking speed",
+  "Natural · 1×": "Natural · 1×",
+  "Slower · 0.8×": "Slower · 0.8×",
+  "Slowest · 0.7×": "Slowest · 0.7×",
+  "Stop preview": "Stop preview",
+  "Preview voice": "Preview voice",
+  "Refresh voices": "Refresh voices",
+  "Voice preferences apply to this session only because browser storage is unavailable.":
+    "Voice preferences apply to this session only because browser storage is unavailable.",
+  "Only local Mandarin voices are listed. Try Natural speed for a more lifelike rhythm.":
+    "Only local Mandarin voices are listed. Try Natural speed for a more lifelike rhythm.",
+  "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Then refresh voices or reopen your browser.":
+    "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Then refresh voices or reopen your browser.",
   "Resume practice": "Resume practice",
   "Resume flashcards": "Resume flashcards",
   "Practise this page": "Practise this page",

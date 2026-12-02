@@ -111,6 +111,32 @@
   font-size: 0.8125rem;
   margin: 12px 0 0;
 }
+.voice-settings {
+  margin-top: 12px;
+}
+.voice-settings label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 0.8125rem;
+}
+.voice-settings select {
+  width: 100%;
+  min-width: 0;
+  font-size: 0.8125rem;
+}
+.voice-settings p {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.voice-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.voice-settings-actions button {
+  font-size: 0.8125rem;
+}
 .details > details {
   margin: 24px 0;
 }
