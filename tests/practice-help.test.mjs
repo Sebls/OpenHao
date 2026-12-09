@@ -156,6 +156,21 @@ test("full details expose source meanings while optional restricted mode hides t
       help,
       /Practise writing|In the original|Explore the parts/,
     );
+    // Stroke diagrams follow written Hanzi, independently of linguistic entry kind.
+    for (const [form, kind] of [["我", "word"]]) {
+      const markup = renderToStaticMarkup(
+        createElement(
+          I18nProvider,
+          null,
+          createElement(LearningDetails, {
+            ...props,
+            entry: entry("stroke-case", form, { kind }),
+            practiceHelp: false,
+          }),
+        ),
+      );
+      assert.match(markup, /Stroke order/, `${kind}: ${form}`);
+    }
     const reader = render(false);
     for (const text of [
       "SECRET_MEANING",
