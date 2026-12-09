@@ -58,7 +58,13 @@ Issue [#8](https://github.com/Sebls/OpenHao/issues/8) authorizes a separate Flas
 
 ### Flashcard Hanzi appearance · 2026-12-10
 
-Settings → Flashcards includes a Hanzi font choice: Site default (initial value), System default, and Stroke-order style. Apply the choice to Hanzi on both sides of the card and save it separately from recall ratings in this browser. Stroke-order style reuses the locally bundled character paths used by stroke diagrams; unavailable characters fall back to the site font. Keep meaning, pinyin, and IPA in the existing interface typography.
+Settings → Flashcards includes a Hanzi font choice: Site default (initial value), System default, and Stroke-order style. Apply the choice to Hanzi on both sides of the card and save it separately from recall ratings in this browser. Stroke-order style reuses the locally bundled character paths used by stroke diagrams; unavailable characters fall back to the site font. While stroke data loads, reserve blank glyph space and reveal the complete form only after every character request settles; never flash the site font during loading. Keep meaning, pinyin, and IPA in the existing interface typography.
+
+### Flashcard overview and session scores · 2026-12-10
+
+The deck setup includes a responsive matrix of small Hanzi cards for the selected document/page scope. Each card opens the existing learning-details modal and has a recall bar below it. Order cards by highest saved rating first, preserving source order for ties and putting unrated cards last with a New label. Honor the selected Hanzi font and its blank loading state. Show a short meaning to distinguish cards with the same written form.
+
+Scores express self-rated recall: Again 0%, Hard 33%, Good 67%, Easy 100%. The deck matrix uses each card’s latest saved rating. Reuse the same matrix after a session ends, showing only graded cards and scores averaged across that session’s attempts (including retries), independently of saved history. Group retries by semantic card ID, show the number of reviews, and omit ungraded cards when ending early. Show an explicit empty state if nothing was graded. Keep session ratings in memory; preserve existing saved-recall storage and weighted practice selection.
 
 ## 2. Product and deployment
 

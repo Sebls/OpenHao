@@ -1,6 +1,25 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "{count} review": "{count} évaluation",
+  New: "Nouvelle",
+  "Your cards": "Vos cartes",
+  "Cards practised this session": "Cartes pratiquées pendant cette session",
+  "Strongest first": "Meilleurs scores en premier",
+  "Session scores average your ratings, including retries. Earlier sessions do not affect these scores.":
+    "Les scores de la session sont la moyenne de vos évaluations, reprises comprises. Les sessions précédentes ne les influencent pas.",
+  "Saved recall reflects your latest rating. New cards have not been rated yet.":
+    "Le rappel enregistré reflète votre dernière évaluation. Les nouvelles cartes n’ont pas encore été évaluées.",
+  "Again 0% · Hard 33% · Good 67% · Easy 100%":
+    "À revoir 0 % · Difficile 33 % · Bien 67 % · Facile 100 %",
+  "{score}% recall": "Rappel : {score} %",
+  "Learning details for {form}: {meaning}":
+    "Détails d’apprentissage pour {form} : {meaning}",
+  "{count} reviews": "{count} évaluations",
+  "{form}: {status}": "{form} : {status}",
+  "No cards were rated in this session.":
+    "Aucune carte n’a été évaluée pendant cette session.",
+
   "Hanzi font": "Police des caractères chinois",
   "Site default": "Police du site",
   "System default": "Police du système",

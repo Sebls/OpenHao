@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   buildDeck,
+  scoreDeck,
+  scoreSession,
   flashcardReducer,
   recordRecall,
   recallWeight,
@@ -311,4 +313,83 @@ test("ending before the first flashcard review produces an empty summary", () =>
   const ended = flashcardReducer(initial, { type: "finish" });
   assert.equal(ended.index, 0);
   assert.equal(ended.finished, true);
+});
+
+test("deck overview orders latest saved recall strongest first, keeping new cards distinct from Again", () => {
+  const base = buildDeck(document())[0];
+  const cards = ["new", "again", "good", "hard", "easy", "another-good"].map(
+    (id) => ({ ...base, id }),
+  );
+  const progress = Object.fromEntries(
+    cards
+      .filter((card) => card.id !== "new")
+      .map((card) => [
+        card.id,
+        {
+          rating: card.id === "another-good" ? "good" : card.id,
+          reviews: 7,
+          lapses: 1,
+        },
+      ]),
+  );
+  const before = structuredClone({ cards, progress });
+  const scored = scoreDeck(cards, progress);
+  assert.deepEqual(
+    scored.map((item) => [item.card.id, item.score]),
+    [
+      ["easy", 100],
+      ["good", 67],
+      ["another-good", 67],
+      ["hard", 33],
+      ["again", 0],
+      ["new", null],
+    ],
+  );
+  assert.deepEqual({ cards, progress }, before);
+});
+
+test("session scores average retries, exclude ungraded cards and reset independently of saved history", () => {
+  const [first, second] = buildDeck(document(), 1);
+  let session = flashcardReducer(null, {
+    type: "start",
+    cards: [first, second],
+  });
+  assert.deepEqual(scoreSession(session), []);
+  const grade = (rating) => {
+    session = flashcardReducer(session, { type: "reveal" });
+    session = flashcardReducer(session, { type: "rate", rating });
+  };
+  grade("again");
+  const firstReview = session;
+  assert.equal(firstReview.reviews.length, 1);
+  assert.deepEqual(
+    scoreSession(flashcardReducer(session, { type: "finish" })).map((item) => [
+      item.card.id,
+      item.score,
+      item.reviews,
+    ]),
+    [[first.id, 0, 1]],
+  );
+  grade("easy");
+  grade("good");
+  assert.equal(session.finished, true);
+  assert.deepEqual(
+    scoreSession(session).map((item) => [
+      item.card.id,
+      item.score,
+      item.reviews,
+    ]),
+    [
+      [second.id, 100, 1],
+      [first.id, 33, 2],
+    ],
+  );
+  assert.equal(firstReview.reviews.length, 1);
+  assert.equal(session.reviews.length, 3);
+  const restart = flashcardReducer(session, { type: "start", cards: [first] });
+  assert.deepEqual(scoreSession(restart), []);
+  assert.deepEqual(
+    scoreSession(flashcardReducer(restart, { type: "finish" })),
+    [],
+  );
 });

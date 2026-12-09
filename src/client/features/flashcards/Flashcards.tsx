@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Manifest, StudyDocument } from "../../../contracts/content.ts";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { StudyScope } from "../../ui/StudyScope.tsx";
+import { FlashcardGrid } from "./FlashcardGrid.tsx";
 import { FlashcardHanzi } from "./FlashcardHanzi.tsx";
 import type { HanziFont } from "./useHanziFont.ts";
 import { FlashcardDetails } from "./FlashcardDetails.tsx";
@@ -10,6 +11,8 @@ import { PronunciationButton } from "../speech/PronunciationButton.tsx";
 import type { Speech } from "../speech/useSpeech.ts";
 import {
   buildDeck,
+  scoreDeck,
+  scoreSession,
   type FlashcardAction,
   type FlashcardSession,
   loadProgress,
@@ -222,6 +225,14 @@ export function Flashcards({
                 )}
               </p>
             </details>
+            {visible && deck.length > 0 && (
+              <FlashcardGrid
+                items={scoreDeck(deck, progress)}
+                doc={doc}
+                speech={speech}
+                font={hanziFont}
+              />
+            )}
           </div>
         </>
       ) : complete ? (
@@ -236,6 +247,15 @@ export function Flashcards({
               again: session.again,
             })}
           </p>
+          {visible && (
+            <FlashcardGrid
+              items={scoreSession(session)}
+              doc={doc}
+              speech={speech}
+              font={hanziFont}
+              sessionOnly
+            />
+          )}
           <div className="setup-actions">
             <button
               className="primary"
