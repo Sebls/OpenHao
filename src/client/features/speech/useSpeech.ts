@@ -34,6 +34,17 @@ export function useSpeech() {
     setVoices(mandarinVoices(window.speechSynthesis?.getVoices() ?? []));
   }
   useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key === speechPreferenceKey || event.key === null) {
+        stop();
+        setPreferences(readPreferences());
+        setSaved(true);
+      }
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+  useEffect(() => {
     if (!window.speechSynthesis) return;
     refreshVoices();
     speechSynthesis.addEventListener("voiceschanged", refreshVoices);

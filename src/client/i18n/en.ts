@@ -1,5 +1,10 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "Settings sections": "Settings sections",
+  Settings: "Settings",
+  "Close settings": "Close settings",
+  "Saved in this browser and applied to every pronunciation player.":
+    "Saved in this browser and applied to every pronunciation player.",
   "Voice settings": "Voice settings",
   "Mandarin voice": "Mandarin voice",
   "Automatic (prefer mainland Mandarin)":

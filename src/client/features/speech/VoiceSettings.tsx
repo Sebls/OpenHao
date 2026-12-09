@@ -10,8 +10,8 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
   const id = useId();
   const previewing = speech.activeText === preview;
   return (
-    <details className="voice-settings">
-      <summary>{t("Voice settings")}</summary>
+    <section className="voice-settings" aria-label={t("Voice settings")}>
+      <h3>{t("Voice settings")}</h3>
       <label htmlFor={`${id}-voice`}>{t("Mandarin voice")}</label>
       <select
         id={`${id}-voice`}
@@ -91,6 +91,6 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
           "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Then refresh voices or reopen your browser.",
         )}
       </p>
-    </details>
+    </section>
   );
 }

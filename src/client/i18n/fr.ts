@@ -1,6 +1,11 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "Settings sections": "Sections des réglages",
+  Settings: "Réglages",
+  "Close settings": "Fermer les réglages",
+  "Saved in this browser and applied to every pronunciation player.":
+    "Enregistrés dans ce navigateur et appliqués à tous les lecteurs de prononciation.",
   "Voice settings": "Réglages de la voix",
   "Mandarin voice": "Voix mandarine",
   "Automatic (prefer mainland Mandarin)":
