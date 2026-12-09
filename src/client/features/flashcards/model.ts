@@ -212,6 +212,7 @@ export function saveProgress(
 
 export interface FlashcardSession {
   queue: Flashcard[];
+  reviews: { card: Flashcard; rating: Rating }[];
   index: number;
   again: number;
   revealed: boolean;
@@ -233,6 +234,7 @@ export function flashcardReducer(
   if (action.type === "start")
     return {
       queue: [...action.cards],
+      reviews: [],
       index: 0,
       again: 0,
       revealed: false,
@@ -247,6 +249,10 @@ export function flashcardReducer(
   if (action.type === "reveal") return { ...session, revealed: true };
   if (!session.revealed) return session;
   return {
+    reviews: [
+      ...session.reviews,
+      { card: session.queue[session.index], rating: action.rating },
+    ],
     queue:
       action.rating === "again"
         ? [...session.queue, session.queue[session.index]]
@@ -257,4 +263,62 @@ export function flashcardReducer(
     finished:
       session.index + 1 >= session.queue.length && action.rating !== "again",
   };
+}
+
+export const ratingPoints: Record<Rating, number> = {
+  again: 0,
+  hard: 1,
+  good: 2,
+  easy: 3,
+};
+
+export interface ScoredCard {
+  card: Flashcard;
+  score: number | null;
+  rating?: Rating;
+  reviews: number;
+}
+
+/** Stable ties preserve source order and distinct semantic cards. */
+function strongestFirst(cards: ScoredCard[]): ScoredCard[] {
+  return cards.sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+}
+
+export function scoreDeck(deck: Flashcard[], progress: Progress): ScoredCard[] {
+  return strongestFirst(
+    deck.map((card) => {
+      const saved = progress[card.id];
+      return {
+        card,
+        score: saved
+          ? Math.round((ratingPoints[saved.rating] / 3) * 100)
+          : null,
+        rating: saved?.rating,
+        reviews: saved?.reviews ?? 0,
+      };
+    }),
+  );
+}
+
+/** Session scores average every graded attempt, independently of saved history. */
+export function scoreSession(session: FlashcardSession): ScoredCard[] {
+  const cards = new Map<
+    string,
+    { card: Flashcard; points: number; reviews: number }
+  >();
+  for (const { card, rating } of session.reviews) {
+    const previous = cards.get(card.id);
+    cards.set(card.id, {
+      card,
+      points: (previous?.points ?? 0) + ratingPoints[rating],
+      reviews: (previous?.reviews ?? 0) + 1,
+    });
+  }
+  return strongestFirst(
+    [...cards.values()].map(({ card, points, reviews }) => ({
+      card,
+      score: Math.round((points / (reviews * 3)) * 100),
+      reviews,
+    })),
+  );
 }

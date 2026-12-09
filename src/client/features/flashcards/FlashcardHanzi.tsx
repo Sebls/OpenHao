@@ -14,7 +14,12 @@ export function FlashcardHanzi({
   form: string;
   font: HanziFont;
 }) {
-  const [data, setData] = useState<Record<string, CharacterData>>({});
+  const [loaded, setLoaded] = useState<{
+    form: string;
+    data: Record<string, CharacterData>;
+  } | null>(null);
+  const pending = font === "strokes" && loaded?.form !== form;
+  const data = loaded?.form === form ? loaded.data : {};
   useEffect(() => {
     if (font !== "strokes") return;
     const controller = new AbortController();
@@ -33,28 +38,32 @@ export function FlashcardHanzi({
       }),
     ).then((results) => {
       if (!controller.signal.aborted)
-        setData(
-          Object.fromEntries(results.filter((result) => result !== null)),
-        );
+        setLoaded({
+          form,
+          data: Object.fromEntries(results.filter((result) => result !== null)),
+        });
     });
     return () => controller.abort();
   }, [form, font]);
 
   return (
-    <span className={`flashcard-glyphs flashcard-font-${font}`}>
+    <span
+      className={`flashcard-glyphs flashcard-font-${font}`}
+      aria-busy={pending}
+    >
       {font === "strokes" ? (
         <>
           <span className="sr-only">{form}</span>
           <span aria-hidden="true">
             {Array.from(form, (character, index) =>
-              data[character] ? (
+              pending || data[character] ? (
                 <svg
                   key={index}
                   viewBox="0 0 260 260"
                   className="flashcard-stroke-glyph"
                 >
                   <g transform={strokeDiagramTransform} fill="currentColor">
-                    {data[character].strokes.map((path, stroke) => (
+                    {data[character]?.strokes.map((path, stroke) => (
                       <path key={stroke} d={path} />
                     ))}
                   </g>

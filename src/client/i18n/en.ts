@@ -1,5 +1,24 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "{count} review": "{count} review",
+  New: "New",
+  "Your cards": "Your cards",
+  "Cards practised this session": "Cards practised this session",
+  "Strongest first": "Strongest first",
+  "Session scores average your ratings, including retries. Earlier sessions do not affect these scores.":
+    "Session scores average your ratings, including retries. Earlier sessions do not affect these scores.",
+  "Saved recall reflects your latest rating. New cards have not been rated yet.":
+    "Saved recall reflects your latest rating. New cards have not been rated yet.",
+  "Again 0% · Hard 33% · Good 67% · Easy 100%":
+    "Again 0% · Hard 33% · Good 67% · Easy 100%",
+  "{score}% recall": "{score}% recall",
+  "Learning details for {form}: {meaning}":
+    "Learning details for {form}: {meaning}",
+  "{count} reviews": "{count} reviews",
+  "{form}: {status}": "{form}: {status}",
+  "No cards were rated in this session.":
+    "No cards were rated in this session.",
+
   "Hanzi font": "Hanzi font",
   "Site default": "Site default",
   "System default": "System default",
