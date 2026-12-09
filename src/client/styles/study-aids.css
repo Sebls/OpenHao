@@ -290,3 +290,25 @@
   border-top: 1px solid var(--line);
   padding-top: 24px;
 }
+
+.stroke-character-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px;
+  scroll-snap-type: x proximity;
+}
+.stroke-character-strip button {
+  flex: 0 0 56px;
+  min-height: 56px;
+  padding: 4px;
+  font-size: 1.75rem;
+  scroll-snap-align: start;
+}
+.stroke-character-strip button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px var(--primary);
+}
+.stroke-character-hint {
+  font-size: 0.875rem;
+  margin: 16px 0 8px;
+}

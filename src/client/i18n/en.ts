@@ -10,6 +10,8 @@ export const en = {
     "Choose how pronunciation plays when you open a character, word, or phrase.",
   "Play automatically on each new selection":
     "Play automatically on each new selection",
+  "Choose a character to see its stroke order.":
+    "Choose a character to see its stroke order.",
   Settings: "Settings",
   "Close settings": "Close settings",
   "Saved in this browser and applied to every pronunciation player.":

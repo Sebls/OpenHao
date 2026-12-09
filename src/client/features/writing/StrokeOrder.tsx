@@ -1,5 +1,5 @@
 import { useI18n } from "../../i18n/I18n.tsx";
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { Entry } from "../../../contracts/content.ts";
 import { writingCharacters } from "./model.ts";
 import { WritingBoard } from "./WritingBoard.tsx";
@@ -25,9 +25,10 @@ export function StrokeOrder({
   onPractise?: () => void;
 }) {
   const { t } = useI18n();
+  const viewerId = useId();
   const characters = writingCharacters(entry.form);
   const [expanded, setExpanded] = useState(readStrokeOrderPreference);
-  const singleCharacter = characters.length === 1;
+  const [selectedIndex, setSelectedIndex] = useState(0);
   if (!characters.length) return null;
   const practiceButton = onPractise && (
     <button className="full" onClick={onPractise}>
@@ -40,7 +41,7 @@ export function StrokeOrder({
       )}
     </button>
   );
-  if (!singleCharacter) return practiceButton;
+
   return (
     <>
       <details
@@ -59,11 +60,45 @@ export function StrokeOrder({
       >
         <summary>{t("Stroke order")}</summary>
         {expanded && (
-          <WritingBoard
-            character={characters[0]}
-            mode="watch"
-            visible={visible}
-          />
+          <>
+            {characters.length > 1 && (
+              <>
+                <p className="stroke-character-hint">
+                  {t("Choose a character to see its stroke order.")}
+                </p>
+                <div
+                  className="stroke-character-strip"
+                  role="group"
+                  aria-label={t("Characters")}
+                >
+                  {characters.map((character, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      lang="zh-CN"
+                      aria-label={t("Character {value0}: {value1}", {
+                        value0: index + 1,
+                        value1: character,
+                      })}
+                      aria-pressed={selectedIndex === index}
+                      aria-controls={viewerId}
+                      onClick={() => setSelectedIndex(index)}
+                    >
+                      {character}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+            <div id={viewerId} className="stroke-character-viewer">
+              <WritingBoard
+                key={selectedIndex}
+                character={characters[selectedIndex]}
+                mode="watch"
+                visible={visible}
+              />
+            </div>
+          </>
         )}
       </details>
       {practiceButton}

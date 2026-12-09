@@ -11,6 +11,8 @@ export const fr = {
     "Choisissez comment écouter la prononciation à l’ouverture d’un caractère, d’un mot ou d’une phrase.",
   "Play automatically on each new selection":
     "Lecture automatique à chaque nouvelle sélection",
+  "Choose a character to see its stroke order.":
+    "Choisissez un caractère pour voir l’ordre de ses traits.",
   Settings: "Réglages",
   "Close settings": "Fermer les réglages",
   "Saved in this browser and applied to every pronunciation player.":
