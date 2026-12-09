@@ -9,6 +9,7 @@ test("speech defaults, existing preferences, and invalid storage", () => {
   const defaults = {
     voiceURI: "",
     rate: 0.7,
+    flashcardAutoplay: true,
   };
   for (const raw of [null, "broken", "null", "{}", '{"rate":99}']) {
     assert.deepEqual(parseSpeechPreferences(raw), defaults);
@@ -18,10 +19,10 @@ test("speech defaults, existing preferences, and invalid storage", () => {
     voiceURI: "tingting",
     rate: 1,
   });
-  assert.deepEqual(parseSpeechPreferences('{"rate":0.5}'), {
-    ...defaults,
-    rate: 0.5,
-  });
+  assert.deepEqual(
+    parseSpeechPreferences('{"rate":0.5,"flashcardAutoplay":false}'),
+    { ...defaults, rate: 0.5, flashcardAutoplay: false },
+  );
 });
 
 test("automatic voice prefers mainland Mandarin and falls back to local Mandarin only", () => {

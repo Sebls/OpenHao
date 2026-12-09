@@ -2,10 +2,15 @@
 export const en = {
   Language: "Language",
   "Settings sections": "Settings sections",
+  "Choose how pronunciation plays when you open a new card.":
+    "Choose how pronunciation plays when you open a new card.",
   Settings: "Settings",
   "Close settings": "Close settings",
   "Saved in this browser and applied to every pronunciation player.":
     "Saved in this browser and applied to every pronunciation player.",
+  "Flashcard pronunciation": "Flashcard pronunciation",
+  "Play automatically on each new card": "Play automatically on each new card",
+  "Play manually": "Play manually",
   "Voice settings": "Voice settings",
   "Mandarin voice": "Mandarin voice",
   "Automatic (prefer mainland Mandarin)":

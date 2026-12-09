@@ -1,6 +1,6 @@
 import { useI18n } from "../../i18n/I18n.tsx";
 import type { MessageKey } from "../../i18n/en.ts";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import {
   mandarinVoices,
@@ -55,7 +55,8 @@ export function useSpeech() {
       clearTimeout(timer.current);
     };
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // Invalidate before child autoplay effects run when voices arrive late.
     // A changed device voice must pass playback again before listening practice.
     utteranceId.current++;
     window.speechSynthesis?.cancel();
@@ -136,6 +137,9 @@ export function useSpeech() {
       if (speakingRates.includes(rate))
         changePreferences({ ...preferences, rate });
     },
+    flashcardAutoplay: preferences.flashcardAutoplay,
+    setFlashcardAutoplay: (flashcardAutoplay: boolean) =>
+      changePreferences({ ...preferences, flashcardAutoplay }),
     preferencesSaved: saved,
     refreshVoices,
     working: !!voice && verifiedVoice === voice.voiceURI,

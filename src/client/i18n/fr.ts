@@ -3,10 +3,16 @@ import type { MessageKey } from "./en.ts";
 export const fr = {
   Language: "Langue",
   "Settings sections": "Sections des réglages",
+  "Choose how pronunciation plays when you open a new card.":
+    "Choisissez comment écouter la prononciation à l’ouverture d’une nouvelle carte.",
   Settings: "Réglages",
   "Close settings": "Fermer les réglages",
   "Saved in this browser and applied to every pronunciation player.":
     "Enregistrés dans ce navigateur et appliqués à tous les lecteurs de prononciation.",
+  "Flashcard pronunciation": "Prononciation des cartes mémoire",
+  "Play automatically on each new card":
+    "Lecture automatique à chaque nouvelle carte",
+  "Play manually": "Lecture manuelle",
   "Voice settings": "Réglages de la voix",
   "Mandarin voice": "Voix mandarine",
   "Automatic (prefer mainland Mandarin)":
