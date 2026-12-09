@@ -56,6 +56,10 @@ Issue [#8](https://github.com/Sebls/OpenHao/issues/8) authorizes a separate Flas
 - Page/document scopes share progress for identical semantic cards. Identity includes document, explanation language, unit kind, Hanzi, meaning and reviewed pronunciations. Distinct readings/meanings remain separate, unchanged cards survive revisions, and corrected meanings/readings start fresh.
 - Handle unavailable/full browser storage explicitly, ignore malformed records safely, and persist successful writes across reloads. Active sessions reset on reload. Clearing browser data removes recall preferences. No account or synchronization is required.
 
+### Flashcard Hanzi appearance · 2026-12-10
+
+Settings → Flashcards includes a Hanzi font choice: Site default (initial value), System default, and Stroke-order style. Apply the choice to Hanzi on both sides of the card and save it separately from recall ratings in this browser. Stroke-order style reuses the locally bundled character paths used by stroke diagrams; unavailable characters fall back to the site font. Keep meaning, pinyin, and IPA in the existing interface typography.
+
 ## 2. Product and deployment
 
 ### Writing practice update · 2026-11-23

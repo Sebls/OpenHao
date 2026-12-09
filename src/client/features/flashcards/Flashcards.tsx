@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Manifest, StudyDocument } from "../../../contracts/content.ts";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { StudyScope } from "../../ui/StudyScope.tsx";
+import { FlashcardHanzi } from "./FlashcardHanzi.tsx";
+import type { HanziFont } from "./useHanziFont.ts";
 import { FlashcardDetails } from "./FlashcardDetails.tsx";
 import { documentTitle } from "../library/documentTitle.ts";
 import { PronunciationButton } from "../speech/PronunciationButton.tsx";
@@ -30,6 +32,7 @@ export function Flashcards({
   speech,
   onScope,
   scopeLabel,
+  hanziFont,
 }: {
   doc: StudyDocument;
   documents: Manifest[];
@@ -43,6 +46,7 @@ export function Flashcards({
   speech: Speech;
   onScope: (page?: number) => void;
   scopeLabel: string;
+  hanziFont: HanziFont;
 }) {
   const { t, language } = useI18n();
   const [progress, setProgress] = useState(loadProgress);
@@ -297,7 +301,7 @@ export function Flashcards({
                       className="flashcard-hanzi"
                       lang="zh-CN"
                     >
-                      {card.entry.form}
+                      <FlashcardHanzi form={card.entry.form} font={hanziFont} />
                     </span>
                     <span className="flip-card-hint">
                       <span aria-hidden="true">↻ </span>
@@ -310,7 +314,12 @@ export function Flashcards({
                   >
                     <span className="flip-card-meta">
                       {t("Meaning")}
-                      <span lang="zh-CN">{card.entry.form}</span>
+                      <span lang="zh-CN">
+                        <FlashcardHanzi
+                          form={card.entry.form}
+                          font={hanziFont}
+                        />
+                      </span>
                     </span>
                     <span
                       id="flashcard-back-content"

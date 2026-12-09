@@ -42,6 +42,7 @@ import { ReadingLayout } from "../features/reader/ReadingLayout.tsx";
 import { Source } from "../features/reader/Source.tsx";
 import { anchorRects } from "../features/reader/geometry.ts";
 import { LanguageMenu } from "../ui/LanguageMenu.tsx";
+import { useHanziFont } from "../features/flashcards/useHanziFont.ts";
 import { SiteSettings } from "../features/speech/SiteSettings.tsx";
 import { useSpeech } from "../features/speech/useSpeech.ts";
 import { WritingPractice } from "../features/writing/WritingPractice.tsx";
@@ -96,6 +97,7 @@ export function App() {
   );
   const [writingOrigin, setWritingOrigin] = useState<AppRoute | null>(null);
   const [sourceOrigin, setSourceOrigin] = useState<AppRoute | null>(null);
+  const hanziFont = useHanziFont();
   const [flashcardLimit, setFlashcardLimit] = useState(20);
   const [session, dispatchPractice] = useReducer(practiceReducer, null);
   const [writingSession, dispatchWriting] = useReducer(writingReducer, null);
@@ -793,7 +795,7 @@ export function App() {
               }
             }}
           />
-          <SiteSettings speech={speech} />
+          <SiteSettings speech={speech} hanziFont={hanziFont} />
         </div>
       </header>
       {route === null && (
@@ -1143,6 +1145,7 @@ export function App() {
                 onDocument={(documentId) =>
                   navigate({ view: "flashcards", documentId })
                 }
+                hanziFont={hanziFont.font}
                 limit={flashcardLimit}
                 onLimit={setFlashcardLimit}
                 session={flashcardSession}

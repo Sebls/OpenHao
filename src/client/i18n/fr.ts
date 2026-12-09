@@ -1,6 +1,15 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "Hanzi font": "Police des caractères chinois",
+  "Site default": "Police du site",
+  "System default": "Police du système",
+  "Stroke-order style": "Style des diagrammes de traits",
+  "Applies to Hanzi on both sides of flashcards. Stroke-order style uses the same character shapes as stroke diagrams, with the site font as a fallback.":
+    "S’applique aux caractères chinois des deux côtés des cartes. Le style des diagrammes reprend la forme de leurs caractères ; la police du site sert de remplacement si nécessaire.",
+  "The Hanzi font applies to this session only because browser storage is unavailable.":
+    "La police des caractères chinois s’applique uniquement à cette session, car le stockage du navigateur est indisponible.",
+
   Language: "Langue",
   "Settings sections": "Sections des réglages",
   "Choose how pronunciation plays when you open a new card.":

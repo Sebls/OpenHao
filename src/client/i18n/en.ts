@@ -1,5 +1,14 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "Hanzi font": "Hanzi font",
+  "Site default": "Site default",
+  "System default": "System default",
+  "Stroke-order style": "Stroke-order style",
+  "Applies to Hanzi on both sides of flashcards. Stroke-order style uses the same character shapes as stroke diagrams, with the site font as a fallback.":
+    "Applies to Hanzi on both sides of flashcards. Stroke-order style uses the same character shapes as stroke diagrams, with the site font as a fallback.",
+  "The Hanzi font applies to this session only because browser storage is unavailable.":
+    "The Hanzi font applies to this session only because browser storage is unavailable.",
+
   Language: "Language",
   "Settings sections": "Settings sections",
   "Choose how pronunciation plays when you open a new card.":
