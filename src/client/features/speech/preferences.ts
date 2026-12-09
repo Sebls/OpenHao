@@ -1,5 +1,7 @@
 export const speechPreferenceKey = "reader.speech.v1";
-export const speakingRates = [0.7, 0.8, 1];
+export const speakingRates = [
+  0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5,
+];
 export interface SpeechPreferences {
   voiceURI: string;
   rate: number;
@@ -18,7 +20,7 @@ export function parseSpeechPreferences(
     rate:
       typeof saved?.rate === "number" && speakingRates.includes(saved.rate)
         ? saved.rate
-        : 0.8,
+        : 0.7,
   };
 }
 

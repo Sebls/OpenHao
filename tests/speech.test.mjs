@@ -8,7 +8,7 @@ import {
 test("speech defaults, existing preferences, and invalid storage", () => {
   const defaults = {
     voiceURI: "",
-    rate: 0.8,
+    rate: 0.7,
   };
   for (const raw of [null, "broken", "null", "{}", '{"rate":99}']) {
     assert.deepEqual(parseSpeechPreferences(raw), defaults);
@@ -17,6 +17,10 @@ test("speech defaults, existing preferences, and invalid storage", () => {
     ...defaults,
     voiceURI: "tingting",
     rate: 1,
+  });
+  assert.deepEqual(parseSpeechPreferences('{"rate":0.5}'), {
+    ...defaults,
+    rate: 0.5,
   });
 });
 

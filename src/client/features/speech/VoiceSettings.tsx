@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { useI18n } from "../../i18n/I18n.tsx";
+import { speakingRates } from "./preferences.ts";
 import type { Speech } from "./useSpeech.ts";
 
 const preview = "你好！我是学生。你呢？";
@@ -53,9 +54,11 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
         value={speech.rate}
         onChange={(event) => speech.setRate(Number(event.target.value))}
       >
-        <option value={1}>{t("Natural · 1×")}</option>
-        <option value={0.8}>{t("Slower · 0.8×")}</option>
-        <option value={0.7}>{t("Slowest · 0.7×")}</option>
+        {speakingRates.map((rate) => (
+          <option key={rate} value={rate}>
+            {Math.round(rate * 100)}%
+          </option>
+        ))}
       </select>
       <div className="voice-settings-actions">
         <button
