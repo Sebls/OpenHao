@@ -4,7 +4,18 @@ import { HeaderAction, SettingsIcon } from "../../ui/HeaderAction.tsx";
 import { VoiceSettings } from "./VoiceSettings.tsx";
 import type { Speech } from "./useSpeech.ts";
 
-export function SiteSettings({ speech }: { speech: Speech }) {
+import type {
+  HanziFont,
+  HanziFontPreference,
+} from "../flashcards/useHanziFont.ts";
+
+export function SiteSettings({
+  speech,
+  hanziFont,
+}: {
+  speech: Speech;
+  hanziFont: HanziFontPreference;
+}) {
   const { t } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
   const [section, setSection] = useState<"voice" | "reader" | "flashcards">(
@@ -124,6 +135,36 @@ export function SiteSettings({ speech }: { speech: Speech }) {
                   </option>
                   <option value="manual">{t("Play manually")}</option>
                 </select>
+                {section === "flashcards" && (
+                  <>
+                    <label htmlFor={`${id}-hanzi-font`}>
+                      {t("Hanzi font")}
+                    </label>
+                    <select
+                      id={`${id}-hanzi-font`}
+                      value={hanziFont.font}
+                      onChange={(event) =>
+                        hanziFont.changeFont(event.target.value as HanziFont)
+                      }
+                    >
+                      <option value="site">{t("Site default")}</option>
+                      <option value="system">{t("System default")}</option>
+                      <option value="strokes">{t("Stroke-order style")}</option>
+                    </select>
+                    <p className="settings-description">
+                      {t(
+                        "Applies to Hanzi on both sides of flashcards. Stroke-order style uses the same character shapes as stroke diagrams, with the site font as a fallback.",
+                      )}
+                    </p>
+                    {!hanziFont.saved && (
+                      <p role="status">
+                        {t(
+                          "The Hanzi font applies to this session only because browser storage is unavailable.",
+                        )}
+                      </p>
+                    )}
+                  </>
+                )}
                 {!speech.preferencesSaved && (
                   <p role="status">
                     {t(

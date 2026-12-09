@@ -322,3 +322,13 @@
   margin-bottom: 14px;
   max-width: 46ch;
 }
+
+.flashcard-font-system {
+  font-family: system-ui, sans-serif;
+}
+.flashcard-stroke-glyph {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+}
