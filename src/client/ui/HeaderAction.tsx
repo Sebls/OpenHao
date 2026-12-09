@@ -44,6 +44,9 @@ export function HeaderAction({
       className={`header-action ${className}`}
       aria-label={label}
     >
+      <span className="header-action-label" aria-hidden="true">
+        <span>{label}</span>
+      </span>
       {children}
     </button>
   );

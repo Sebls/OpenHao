@@ -722,6 +722,26 @@ small {
   height: 22px;
   flex-shrink: 0;
 }
+.header-action-label {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  margin-right: 0;
+  transition:
+    grid-template-columns 180ms ease,
+    margin-right 180ms ease,
+    opacity 150ms ease;
+}
+.header-action-label > span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.header-action:is(:hover, :focus-visible) .header-action-label {
+  grid-template-columns: 1fr;
+  margin-right: 8px;
+  opacity: 1;
+}
 .language-menu {
   position: relative;
 }
@@ -852,5 +872,10 @@ small {
   .settings-close {
     top: 8px;
     right: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-action-label {
+    transition: none;
   }
 }
