@@ -1,5 +1,6 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  Language: "Language",
   "Settings sections": "Settings sections",
   Settings: "Settings",
   "Close settings": "Close settings",

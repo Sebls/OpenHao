@@ -1,6 +1,7 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  Language: "Langue",
   "Settings sections": "Sections des réglages",
   Settings: "Réglages",
   "Close settings": "Fermer les réglages",

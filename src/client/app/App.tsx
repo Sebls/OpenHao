@@ -41,6 +41,7 @@ import { PdfViewport } from "../features/reader/PdfViewport.tsx";
 import { ReadingLayout } from "../features/reader/ReadingLayout.tsx";
 import { Source } from "../features/reader/Source.tsx";
 import { anchorRects } from "../features/reader/geometry.ts";
+import { LanguageMenu } from "../ui/LanguageMenu.tsx";
 import { SiteSettings } from "../features/speech/SiteSettings.tsx";
 import { useSpeech } from "../features/speech/useSpeech.ts";
 import { WritingPractice } from "../features/writing/WritingPractice.tsx";
@@ -741,43 +742,28 @@ export function App() {
           )}
         </nav>
         <div className="top-actions">
-          <div
-            className="site-languages"
-            role="group"
-            aria-label={t("Site language")}
-          >
-            {(["en", "fr"] as const).map((next) => (
-              <button
-                key={next}
-                type="button"
-                aria-label={next === "en" ? "English" : "Français"}
-                lang={next}
-                aria-pressed={language === next}
-                onClick={() => {
-                  if (next === language) return;
-                  speech.stop();
-                  setError("");
-                  setNotice("");
-                  const counterpart = variants.find(
-                    (candidate) => candidate.translationLanguage === next,
-                  );
-                  if (route && route.view !== "library" && counterpart) {
-                    navigate(
-                      { ...route, documentId: counterpart.documentId },
-                      { language: next },
-                    );
-                  } else {
-                    setDoc(null);
-                    dispatchPractice({ type: "clear" });
-                    dispatchWriting({ type: "clear" });
-                    navigate({ view: "library" }, { language: next });
-                  }
-                }}
-              >
-                {next.toUpperCase()}
-              </button>
-            ))}
-          </div>
+          <LanguageMenu
+            onChange={(next) => {
+              if (next === language) return;
+              speech.stop();
+              setError("");
+              setNotice("");
+              const counterpart = variants.find(
+                (candidate) => candidate.translationLanguage === next,
+              );
+              if (route && route.view !== "library" && counterpart) {
+                navigate(
+                  { ...route, documentId: counterpart.documentId },
+                  { language: next },
+                );
+              } else {
+                setDoc(null);
+                dispatchPractice({ type: "clear" });
+                dispatchWriting({ type: "clear" });
+                navigate({ view: "library" }, { language: next });
+              }
+            }}
+          />
           <SiteSettings speech={speech} />
         </div>
       </header>

@@ -16,6 +16,21 @@ export function SettingsIcon() {
     </svg>
   );
 }
+export function LanguageIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 5h12M9 3v2M5 5c1 5 4 8 8 10M13 5c-1 5-4 8-9 11M13 21l4-11 4 11M14.5 17h5" />
+    </svg>
+  );
+}
 export function HeaderAction({
   label,
   children,
