@@ -10,7 +10,7 @@
     grid-template-columns: 1fr auto;
     gap: 16px;
   }
-  .top nav {
+  .top > nav {
     gap: 20px;
   }
   .brand small {
@@ -93,11 +93,11 @@
   .brand > span {
     font-size: 26px;
   }
-  .top nav {
+  .top > nav {
     gap: 14px;
     flex-wrap: wrap;
   }
-  .top nav button {
+  .top > nav button {
     font-size: 0.8125rem;
   }
   .library,

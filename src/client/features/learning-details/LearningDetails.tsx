@@ -8,7 +8,6 @@ import type {
 } from "../../../contracts/content.ts";
 import { PronunciationButton } from "../speech/PronunciationButton.tsx";
 import type { Speech } from "../speech/useSpeech.ts";
-import { VoiceSettings } from "../speech/VoiceSettings.tsx";
 import { StrokeOrder } from "../writing/StrokeOrder.tsx";
 import { CharacterHistory } from "./CharacterHistory.tsx";
 import { pinyin } from "./pronunciation.ts";
@@ -143,7 +142,6 @@ export function LearningDetails({
         {!practiceHelp && entry.pronunciationNote && (
           <p className="pronunciation-note">{entry.pronunciationNote}</p>
         )}
-        <VoiceSettings speech={speech} />
       </div>
       {!practiceHelp && entry.explanation && <p>{entry.explanation}</p>}
       <ToneContours entry={entry} entries={content.entries.entries} />

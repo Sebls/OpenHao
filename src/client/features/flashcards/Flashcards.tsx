@@ -67,6 +67,37 @@ export function Flashcards({
     else heading.current?.focus({ preventScroll: true });
   }, [visible, card?.id, session?.index, complete]);
 
+  // Include the queue position so a one-card retry still plays again.
+  const autoplayed = useRef<{ card: typeof card; index: number } | null>(null);
+  const speechRef = useRef(speech);
+  speechRef.current = speech;
+  useEffect(() => {
+    if (!card || complete) {
+      autoplayed.current = null;
+      return;
+    }
+    if (!visible) return;
+    if (!speech.flashcardAutoplay) {
+      autoplayed.current = { card, index: session!.index };
+      return;
+    }
+    if (
+      !speech.available ||
+      (autoplayed.current?.card === card &&
+        autoplayed.current?.index === session?.index)
+    )
+      return;
+    autoplayed.current = { card, index: session!.index };
+    speechRef.current.speak(card.entry.speechTarget || card.entry.form);
+  }, [
+    visible,
+    card,
+    session?.index,
+    complete,
+    speech.available,
+    speech.flashcardAutoplay,
+  ]);
+
   function rate(rating: Rating) {
     if (!card || !session || !revealed) return;
     speech.stop();

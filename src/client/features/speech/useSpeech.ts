@@ -1,17 +1,19 @@
 import { useI18n } from "../../i18n/I18n.tsx";
 import type { MessageKey } from "../../i18n/en.ts";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-const preferenceKey = "reader.speech.v1";
-function readPreferences(): { voiceURI: string; rate: number } {
+import {
+  mandarinVoices,
+  parseSpeechPreferences,
+  speakingRates,
+  speechPreferenceKey,
+  type SpeechPreferences,
+} from "./preferences.ts";
+function readPreferences(): SpeechPreferences {
   try {
-    const saved = JSON.parse(localStorage.getItem(preferenceKey) || "null");
-    return {
-      voiceURI: typeof saved?.voiceURI === "string" ? saved.voiceURI : "",
-      rate: [0.7, 0.8, 1].includes(saved?.rate) ? saved.rate : 0.8,
-    };
+    return parseSpeechPreferences(localStorage.getItem(speechPreferenceKey));
   } catch {
-    return { voiceURI: "", rate: 0.8 };
+    return parseSpeechPreferences(null);
   }
 }
 
@@ -29,16 +31,19 @@ export function useSpeech() {
     voices.find((v) => v.voiceURI === preferences.voiceURI) ?? voices[0];
   const voiceURI = voice?.voiceURI;
   function refreshVoices() {
-    setVoices(
-      window.speechSynthesis
-        ?.getVoices()
-        .filter(
-          (v) =>
-            v.localService &&
-            /^zh[-_](CN|TW|SG|Hans|Hant)(?:[-_]|$)/i.test(v.lang),
-        ) ?? [],
-    );
+    setVoices(mandarinVoices(window.speechSynthesis?.getVoices() ?? []));
   }
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key === speechPreferenceKey || event.key === null) {
+        stop();
+        setPreferences(readPreferences());
+        setSaved(true);
+      }
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
   useEffect(() => {
     if (!window.speechSynthesis) return;
     refreshVoices();
@@ -50,7 +55,8 @@ export function useSpeech() {
       clearTimeout(timer.current);
     };
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
+    // Invalidate before child autoplay effects run when voices arrive late.
     // A changed device voice must pass playback again before listening practice.
     utteranceId.current++;
     window.speechSynthesis?.cancel();
@@ -70,7 +76,7 @@ export function useSpeech() {
     stop();
     setPreferences(next);
     try {
-      localStorage.setItem(preferenceKey, JSON.stringify(next));
+      localStorage.setItem(speechPreferenceKey, JSON.stringify(next));
       setSaved(true);
     } catch {
       setSaved(false);
@@ -128,9 +134,15 @@ export function useSpeech() {
     },
     rate: preferences.rate,
     setRate: (rate: number) => {
-      if ([0.7, 0.8, 1].includes(rate))
+      if (speakingRates.includes(rate))
         changePreferences({ ...preferences, rate });
     },
+    readerAutoplay: preferences.readerAutoplay,
+    setReaderAutoplay: (readerAutoplay: boolean) =>
+      changePreferences({ ...preferences, readerAutoplay }),
+    flashcardAutoplay: preferences.flashcardAutoplay,
+    setFlashcardAutoplay: (flashcardAutoplay: boolean) =>
+      changePreferences({ ...preferences, flashcardAutoplay }),
     preferencesSaved: saved,
     refreshVoices,
     working: !!voice && verifiedVoice === voice.voiceURI,

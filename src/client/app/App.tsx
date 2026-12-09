@@ -41,6 +41,8 @@ import { PdfViewport } from "../features/reader/PdfViewport.tsx";
 import { ReadingLayout } from "../features/reader/ReadingLayout.tsx";
 import { Source } from "../features/reader/Source.tsx";
 import { anchorRects } from "../features/reader/geometry.ts";
+import { LanguageMenu } from "../ui/LanguageMenu.tsx";
+import { SiteSettings } from "../features/speech/SiteSettings.tsx";
 import { useSpeech } from "../features/speech/useSpeech.ts";
 import { WritingPractice } from "../features/writing/WritingPractice.tsx";
 import {
@@ -315,6 +317,35 @@ export function App() {
   useEffect(() => {
     speechRef.current.stop();
   }, [view]);
+
+  const lastReaderPronunciation = useRef<string | null>(null);
+  useEffect(() => {
+    const key =
+      activeDocMatchesRoute && active && entry && m && page
+        ? `${m.documentId}:${m.contentRevision}:${page.id}:${active.id}`
+        : null;
+    if (!key) {
+      lastReaderPronunciation.current = null;
+      return;
+    }
+    if (lastReaderPronunciation.current === key) return;
+    // Manual selections count as opened, so enabling autoplay waits for the next one.
+    if (!speech.readerAutoplay) {
+      lastReaderPronunciation.current = key;
+      return;
+    }
+    if (!speech.available || !entry) return;
+    lastReaderPronunciation.current = key;
+    speechRef.current.speak(entry.speechTarget || entry.form);
+  }, [
+    activeDocMatchesRoute,
+    active,
+    entry,
+    m,
+    page,
+    speech.available,
+    speech.readerAutoplay,
+  ]);
 
   // Sync Practice scope when on a practice route; clear stale session on scope change.
   useEffect(() => {
@@ -739,42 +770,30 @@ export function App() {
             </>
           )}
         </nav>
-        <div
-          className="site-languages"
-          role="group"
-          aria-label={t("Site language")}
-        >
-          {(["en", "fr"] as const).map((next) => (
-            <button
-              key={next}
-              type="button"
-              aria-label={next === "en" ? "English" : "Français"}
-              lang={next}
-              aria-pressed={language === next}
-              onClick={() => {
-                if (next === language) return;
-                speech.stop();
-                setError("");
-                setNotice("");
-                const counterpart = variants.find(
-                  (candidate) => candidate.translationLanguage === next,
+        <div className="top-actions">
+          <LanguageMenu
+            onChange={(next) => {
+              if (next === language) return;
+              speech.stop();
+              setError("");
+              setNotice("");
+              const counterpart = variants.find(
+                (candidate) => candidate.translationLanguage === next,
+              );
+              if (route && route.view !== "library" && counterpart) {
+                navigate(
+                  { ...route, documentId: counterpart.documentId },
+                  { language: next },
                 );
-                if (route && route.view !== "library" && counterpart) {
-                  navigate(
-                    { ...route, documentId: counterpart.documentId },
-                    { language: next },
-                  );
-                } else {
-                  setDoc(null);
-                  dispatchPractice({ type: "clear" });
-                  dispatchWriting({ type: "clear" });
-                  navigate({ view: "library" }, { language: next });
-                }
-              }}
-            >
-              {next.toUpperCase()}
-            </button>
-          ))}
+              } else {
+                setDoc(null);
+                dispatchPractice({ type: "clear" });
+                dispatchWriting({ type: "clear" });
+                navigate({ view: "library" }, { language: next });
+              }
+            }}
+          />
+          <SiteSettings speech={speech} />
         </div>
       </header>
       {route === null && (

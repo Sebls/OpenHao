@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { useI18n } from "../../i18n/I18n.tsx";
+import { speakingRates } from "./preferences.ts";
 import type { Speech } from "./useSpeech.ts";
 
 const preview = "你好！我是学生。你呢？";
@@ -9,8 +10,8 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
   const id = useId();
   const previewing = speech.activeText === preview;
   return (
-    <details className="voice-settings">
-      <summary>{t("Voice settings")}</summary>
+    <section className="voice-settings" aria-label={t("Voice settings")}>
+      <h3>{t("Voice settings")}</h3>
       <label htmlFor={`${id}-voice`}>{t("Mandarin voice")}</label>
       <select
         id={`${id}-voice`}
@@ -18,7 +19,7 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
         disabled={!speech.available}
         onChange={(event) => speech.selectVoice(event.target.value)}
       >
-        <option value="">{t("Automatic (first local voice)")}</option>
+        <option value="">{t("Automatic (prefer mainland Mandarin)")}</option>
         {speech.voiceMissing && (
           <option value={speech.selectedVoiceURI}>
             {t("Saved voice unavailable")}
@@ -36,7 +37,7 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
       {speech.voiceMissing && (
         <p role="status">
           {t(
-            "Your saved voice is unavailable. Using the first local voice for now.",
+            "Your saved voice is unavailable. Using the preferred local Mandarin voice for now.",
           )}
         </p>
       )}
@@ -53,9 +54,11 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
         value={speech.rate}
         onChange={(event) => speech.setRate(Number(event.target.value))}
       >
-        <option value={1}>{t("Natural · 1×")}</option>
-        <option value={0.8}>{t("Slower · 0.8×")}</option>
-        <option value={0.7}>{t("Slowest · 0.7×")}</option>
+        {speakingRates.map((rate) => (
+          <option key={rate} value={rate}>
+            {Math.round(rate * 100)}%
+          </option>
+        ))}
       </select>
       <div className="voice-settings-actions">
         <button
@@ -80,7 +83,7 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
       )}
       <p>
         {t(
-          "Only local Mandarin voices are listed. Try Natural speed for a more lifelike rhythm.",
+          "Only local Mandarin voices are listed. Automatic selection prefers mainland Mandarin (zh-CN).",
         )}
       </p>
       <p>
@@ -88,6 +91,6 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
           "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Then refresh voices or reopen your browser.",
         )}
       </p>
-    </details>
+    </section>
   );
 }
