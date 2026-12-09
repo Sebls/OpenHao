@@ -5,6 +5,12 @@ export const fr = {
   "Settings sections": "Sections des réglages",
   "Choose how pronunciation plays when you open a new card.":
     "Choisissez comment écouter la prononciation à l’ouverture d’une nouvelle carte.",
+  Reader: "Lecteur",
+  "Reader pronunciation": "Prononciation dans le lecteur",
+  "Choose how pronunciation plays when you open a character, word, or phrase.":
+    "Choisissez comment écouter la prononciation à l’ouverture d’un caractère, d’un mot ou d’une phrase.",
+  "Play automatically on each new selection":
+    "Lecture automatique à chaque nouvelle sélection",
   Settings: "Réglages",
   "Close settings": "Fermer les réglages",
   "Saved in this browser and applied to every pronunciation player.":

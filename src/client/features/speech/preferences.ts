@@ -6,6 +6,7 @@ export interface SpeechPreferences {
   voiceURI: string;
   rate: number;
   flashcardAutoplay: boolean;
+  readerAutoplay: boolean;
 }
 export function parseSpeechPreferences(
   value: string | null,
@@ -22,6 +23,8 @@ export function parseSpeechPreferences(
       typeof saved?.rate === "number" && speakingRates.includes(saved.rate)
         ? saved.rate
         : 0.7,
+    readerAutoplay:
+      typeof saved?.readerAutoplay === "boolean" ? saved.readerAutoplay : true,
     flashcardAutoplay:
       typeof saved?.flashcardAutoplay === "boolean"
         ? saved.flashcardAutoplay

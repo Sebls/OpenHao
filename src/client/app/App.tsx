@@ -318,6 +318,35 @@ export function App() {
     speechRef.current.stop();
   }, [view]);
 
+  const lastReaderPronunciation = useRef<string | null>(null);
+  useEffect(() => {
+    const key =
+      activeDocMatchesRoute && active && entry && m && page
+        ? `${m.documentId}:${m.contentRevision}:${page.id}:${active.id}`
+        : null;
+    if (!key) {
+      lastReaderPronunciation.current = null;
+      return;
+    }
+    if (lastReaderPronunciation.current === key) return;
+    // Manual selections count as opened, so enabling autoplay waits for the next one.
+    if (!speech.readerAutoplay) {
+      lastReaderPronunciation.current = key;
+      return;
+    }
+    if (!speech.available || !entry) return;
+    lastReaderPronunciation.current = key;
+    speechRef.current.speak(entry.speechTarget || entry.form);
+  }, [
+    activeDocMatchesRoute,
+    active,
+    entry,
+    m,
+    page,
+    speech.available,
+    speech.readerAutoplay,
+  ]);
+
   // Sync Practice scope when on a practice route; clear stale session on scope change.
   useEffect(() => {
     if (!route || route.view !== "practice" || !doc || !activeDocMatchesRoute) {

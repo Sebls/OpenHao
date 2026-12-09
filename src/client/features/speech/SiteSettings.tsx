@@ -7,7 +7,9 @@ import type { Speech } from "./useSpeech.ts";
 export function SiteSettings({ speech }: { speech: Speech }) {
   const { t } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [section, setSection] = useState<"voice" | "flashcards">("voice");
+  const [section, setSection] = useState<"voice" | "reader" | "flashcards">(
+    "voice",
+  );
   const id = useId();
   return (
     <>
@@ -41,6 +43,14 @@ export function SiteSettings({ speech }: { speech: Speech }) {
               </button>
               <button
                 type="button"
+                aria-current={section === "reader" ? "page" : undefined}
+                onClick={() => setSection("reader")}
+              >
+                <span aria-hidden="true">▥</span>
+                {t("Reader")}
+              </button>
+              <button
+                type="button"
                 aria-current={section === "flashcards" ? "page" : undefined}
                 onClick={() => setSection("flashcards")}
               >
@@ -68,25 +78,49 @@ export function SiteSettings({ speech }: { speech: Speech }) {
                 <VoiceSettings speech={speech} />
               </>
             ) : (
-              <section aria-label={t("Flashcards")}>
-                <h3>{t("Flashcards")}</h3>
+              <section
+                aria-label={t(section === "reader" ? "Reader" : "Flashcards")}
+              >
+                <h3>{t(section === "reader" ? "Reader" : "Flashcards")}</h3>
                 <p>
                   {t(
-                    "Choose how pronunciation plays when you open a new card.",
+                    section === "reader"
+                      ? "Choose how pronunciation plays when you open a character, word, or phrase."
+                      : "Choose how pronunciation plays when you open a new card.",
                   )}
                 </p>
                 <label htmlFor={`${id}-autoplay`}>
-                  {t("Flashcard pronunciation")}
+                  {t(
+                    section === "reader"
+                      ? "Reader pronunciation"
+                      : "Flashcard pronunciation",
+                  )}
                 </label>
                 <select
                   id={`${id}-autoplay`}
-                  value={speech.flashcardAutoplay ? "auto" : "manual"}
+                  value={
+                    (
+                      section === "reader"
+                        ? speech.readerAutoplay
+                        : speech.flashcardAutoplay
+                    )
+                      ? "auto"
+                      : "manual"
+                  }
                   onChange={(event) =>
-                    speech.setFlashcardAutoplay(event.target.value === "auto")
+                    (section === "reader"
+                      ? speech.setReaderAutoplay
+                      : speech.setFlashcardAutoplay)(
+                      event.target.value === "auto",
+                    )
                   }
                 >
                   <option value="auto">
-                    {t("Play automatically on each new card")}
+                    {t(
+                      section === "reader"
+                        ? "Play automatically on each new selection"
+                        : "Play automatically on each new card",
+                    )}
                   </option>
                   <option value="manual">{t("Play manually")}</option>
                 </select>

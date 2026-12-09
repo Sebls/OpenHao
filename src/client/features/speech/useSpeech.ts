@@ -137,6 +137,9 @@ export function useSpeech() {
       if (speakingRates.includes(rate))
         changePreferences({ ...preferences, rate });
     },
+    readerAutoplay: preferences.readerAutoplay,
+    setReaderAutoplay: (readerAutoplay: boolean) =>
+      changePreferences({ ...preferences, readerAutoplay }),
     flashcardAutoplay: preferences.flashcardAutoplay,
     setFlashcardAutoplay: (flashcardAutoplay: boolean) =>
       changePreferences({ ...preferences, flashcardAutoplay }),
