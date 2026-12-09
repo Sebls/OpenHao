@@ -2,16 +2,18 @@ import { useI18n } from "../../i18n/I18n.tsx";
 import type { MessageKey } from "../../i18n/en.ts";
 import { useEffect, useRef, useState } from "react";
 
-const preferenceKey = "reader.speech.v1";
-function readPreferences(): { voiceURI: string; rate: number } {
+import {
+  mandarinVoices,
+  parseSpeechPreferences,
+  speakingRates,
+  speechPreferenceKey,
+  type SpeechPreferences,
+} from "./preferences.ts";
+function readPreferences(): SpeechPreferences {
   try {
-    const saved = JSON.parse(localStorage.getItem(preferenceKey) || "null");
-    return {
-      voiceURI: typeof saved?.voiceURI === "string" ? saved.voiceURI : "",
-      rate: [0.7, 0.8, 1].includes(saved?.rate) ? saved.rate : 0.8,
-    };
+    return parseSpeechPreferences(localStorage.getItem(speechPreferenceKey));
   } catch {
-    return { voiceURI: "", rate: 0.8 };
+    return parseSpeechPreferences(null);
   }
 }
 
@@ -29,15 +31,7 @@ export function useSpeech() {
     voices.find((v) => v.voiceURI === preferences.voiceURI) ?? voices[0];
   const voiceURI = voice?.voiceURI;
   function refreshVoices() {
-    setVoices(
-      window.speechSynthesis
-        ?.getVoices()
-        .filter(
-          (v) =>
-            v.localService &&
-            /^zh[-_](CN|TW|SG|Hans|Hant)(?:[-_]|$)/i.test(v.lang),
-        ) ?? [],
-    );
+    setVoices(mandarinVoices(window.speechSynthesis?.getVoices() ?? []));
   }
   useEffect(() => {
     if (!window.speechSynthesis) return;
@@ -70,7 +64,7 @@ export function useSpeech() {
     stop();
     setPreferences(next);
     try {
-      localStorage.setItem(preferenceKey, JSON.stringify(next));
+      localStorage.setItem(speechPreferenceKey, JSON.stringify(next));
       setSaved(true);
     } catch {
       setSaved(false);
@@ -128,7 +122,7 @@ export function useSpeech() {
     },
     rate: preferences.rate,
     setRate: (rate: number) => {
-      if ([0.7, 0.8, 1].includes(rate))
+      if (speakingRates.includes(rate))
         changePreferences({ ...preferences, rate });
     },
     preferencesSaved: saved,

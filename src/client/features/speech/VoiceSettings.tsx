@@ -18,7 +18,7 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
         disabled={!speech.available}
         onChange={(event) => speech.selectVoice(event.target.value)}
       >
-        <option value="">{t("Automatic (first local voice)")}</option>
+        <option value="">{t("Automatic (prefer mainland Mandarin)")}</option>
         {speech.voiceMissing && (
           <option value={speech.selectedVoiceURI}>
             {t("Saved voice unavailable")}
@@ -36,7 +36,7 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
       {speech.voiceMissing && (
         <p role="status">
           {t(
-            "Your saved voice is unavailable. Using the first local voice for now.",
+            "Your saved voice is unavailable. Using the preferred local Mandarin voice for now.",
           )}
         </p>
       )}
@@ -80,7 +80,7 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
       )}
       <p>
         {t(
-          "Only local Mandarin voices are listed. Try Natural speed for a more lifelike rhythm.",
+          "Only local Mandarin voices are listed. Automatic selection prefers mainland Mandarin (zh-CN).",
         )}
       </p>
       <p>

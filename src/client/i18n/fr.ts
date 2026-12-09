@@ -3,11 +3,12 @@ import type { MessageKey } from "./en.ts";
 export const fr = {
   "Voice settings": "Réglages de la voix",
   "Mandarin voice": "Voix mandarine",
-  "Automatic (first local voice)": "Automatique (première voix locale)",
+  "Automatic (prefer mainland Mandarin)":
+    "Automatique (mandarin de Chine en priorité)",
   "Saved voice unavailable": "Voix enregistrée indisponible",
   "Current voice: {voice}": "Voix actuelle : {voice}",
-  "Your saved voice is unavailable. Using the first local voice for now.":
-    "Votre voix enregistrée est indisponible. La première voix locale est utilisée pour le moment.",
+  "Your saved voice is unavailable. Using the preferred local Mandarin voice for now.":
+    "Votre voix enregistrée est indisponible. La voix mandarine locale prioritaire est utilisée.",
   "Speaking speed": "Vitesse de lecture",
   "Natural · 1×": "Naturelle · 1×",
   "Slower · 0.8×": "Plus lente · 0.8×",
@@ -17,8 +18,8 @@ export const fr = {
   "Refresh voices": "Actualiser les voix",
   "Voice preferences apply to this session only because browser storage is unavailable.":
     "Les préférences vocales s’appliquent uniquement à cette session, car le stockage du navigateur est indisponible.",
-  "Only local Mandarin voices are listed. Try Natural speed for a more lifelike rhythm.":
-    "Seules les voix mandarines locales sont proposées. Essayez la vitesse naturelle pour un rythme plus réaliste.",
+  "Only local Mandarin voices are listed. Automatic selection prefers mainland Mandarin (zh-CN).":
+    "Seules les voix mandarines locales sont proposées. Le choix automatique privilégie le mandarin de Chine (zh-CN).",
   "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Then refresh voices or reopen your browser.":
     "Sur Mac, ajoutez des voix chinoises dans Réglages Système → Accessibilité → Lire et énoncer (Contenu énoncé sur les anciennes versions). Actualisez ensuite les voix ou rouvrez votre navigateur.",
   "Resume practice": "Reprendre les exercices",

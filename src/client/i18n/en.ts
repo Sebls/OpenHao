@@ -2,11 +2,12 @@
 export const en = {
   "Voice settings": "Voice settings",
   "Mandarin voice": "Mandarin voice",
-  "Automatic (first local voice)": "Automatic (first local voice)",
+  "Automatic (prefer mainland Mandarin)":
+    "Automatic (prefer mainland Mandarin)",
   "Saved voice unavailable": "Saved voice unavailable",
   "Current voice: {voice}": "Current voice: {voice}",
-  "Your saved voice is unavailable. Using the first local voice for now.":
-    "Your saved voice is unavailable. Using the first local voice for now.",
+  "Your saved voice is unavailable. Using the preferred local Mandarin voice for now.":
+    "Your saved voice is unavailable. Using the preferred local Mandarin voice for now.",
   "Speaking speed": "Speaking speed",
   "Natural · 1×": "Natural · 1×",
   "Slower · 0.8×": "Slower · 0.8×",
@@ -16,8 +17,8 @@ export const en = {
   "Refresh voices": "Refresh voices",
   "Voice preferences apply to this session only because browser storage is unavailable.":
     "Voice preferences apply to this session only because browser storage is unavailable.",
-  "Only local Mandarin voices are listed. Try Natural speed for a more lifelike rhythm.":
-    "Only local Mandarin voices are listed. Try Natural speed for a more lifelike rhythm.",
+  "Only local Mandarin voices are listed. Automatic selection prefers mainland Mandarin (zh-CN).":
+    "Only local Mandarin voices are listed. Automatic selection prefers mainland Mandarin (zh-CN).",
   "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Then refresh voices or reopen your browser.":
     "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Then refresh voices or reopen your browser.",
   "Resume practice": "Resume practice",
