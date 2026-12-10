@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { PracticeCharacterHelp } from "./PracticeCharacterHelp.tsx";
 import { useI18n } from "../../i18n/I18n.tsx";
 import type {
@@ -71,21 +72,32 @@ export function Practice({
           const mistakePhrase = questionPhrase(item, pages);
           return (
             <article key={`${item.id}-${idx}`}>
-              <h3>{item.prompt}</h3>
+              <h3>
+                <ChineseText text={item.prompt} />
+              </h3>
               {mistakePhrase && (
                 <p className="practice-phrase" lang="zh-CN">
-                  {mistakePhrase}
+                  <ChineseText text={mistakePhrase} />
                 </p>
               )}
               <p className="answer-incorrect">
                 {t("✕ Your answer:")}{" "}
-                {item.options.find((o) => o.id === rec.choice)?.text}
+                <ChineseText
+                  text={item.options.find((o) => o.id === rec.choice)?.text}
+                />
               </p>
               <p className="answer-correct">
                 {t("✓ Correct answer:")}{" "}
-                {item.options.find((o) => o.id === item.correctOptionId)?.text}
+                <ChineseText
+                  text={
+                    item.options.find((o) => o.id === item.correctOptionId)
+                      ?.text
+                  }
+                />
               </p>
-              <p>{item.explanation}</p>
+              <p>
+                <ChineseText text={item.explanation} />
+              </p>
               <button onClick={() => source(item)}>
                 {t("See original context")}
               </button>
@@ -240,11 +252,17 @@ export function Practice({
               {!correct && (
                 <p>
                   {t("Correct answer:")}{" "}
-                  {q.options.find((o) => o.id === q.correctOptionId)?.text}
+                  <ChineseText
+                    text={
+                      q.options.find((o) => o.id === q.correctOptionId)?.text
+                    }
+                  />
                 </p>
               )}
               <h4>{t("Why this answer")}</h4>
-              <p lang={q.explanationLanguage}>{q.explanation}</p>
+              <p lang={q.explanationLanguage}>
+                <ChineseText text={q.explanation} />
+              </p>
               <div className="practice-actions-inline">
                 <button onClick={() => source(q)}>
                   {t("See original context")}
