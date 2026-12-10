@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from "react";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { HeaderAction, SettingsIcon } from "../../ui/HeaderAction.tsx";
+import { StudyIcon } from "../../ui/StudyIcon.tsx";
 import { VoiceSettings } from "./VoiceSettings.tsx";
 import type { Speech } from "./useSpeech.ts";
 
@@ -49,7 +50,7 @@ export function SiteSettings({
                 aria-current={section === "voice" ? "page" : undefined}
                 onClick={() => setSection("voice")}
               >
-                <span aria-hidden="true">♫</span>
+                <StudyIcon kind="voice" />
                 {t("Voice settings")}
               </button>
               <button
@@ -57,7 +58,7 @@ export function SiteSettings({
                 aria-current={section === "reader" ? "page" : undefined}
                 onClick={() => setSection("reader")}
               >
-                <span aria-hidden="true">▥</span>
+                <StudyIcon kind="reader" />
                 {t("Reader")}
               </button>
               <button
@@ -65,7 +66,7 @@ export function SiteSettings({
                 aria-current={section === "flashcards" ? "page" : undefined}
                 onClick={() => setSection("flashcards")}
               >
-                <span aria-hidden="true">▤</span>
+                <StudyIcon kind="flashcards" />
                 {t("Flashcards")}
               </button>
             </nav>
