@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { useEffect, useState } from "react";
 import {
   loadCharacter,
@@ -69,13 +70,15 @@ export function FlashcardHanzi({
                   </g>
                 </svg>
               ) : (
-                <span key={index}>{character}</span>
+                <span key={index}>
+                  <ChineseText text={character} />
+                </span>
               ),
             )}
           </span>
         </>
       ) : (
-        form
+        <ChineseText text={form} />
       )}
     </span>
   );
