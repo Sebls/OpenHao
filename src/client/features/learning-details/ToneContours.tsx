@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { useId, useState } from "react";
 import type { Entry } from "../../../contracts/content.ts";
@@ -107,7 +108,7 @@ export function ToneContours({
                     lang="zh-CN"
                     aria-hidden="true"
                   >
-                    {syllable.character}
+                    <ChineseText text={syllable.character} />
                   </span>
                   <svg
                     viewBox="0 0 100 80"

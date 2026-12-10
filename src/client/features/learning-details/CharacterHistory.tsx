@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { translateContent } from "../../i18n/content.ts";
 import React from "react";
@@ -42,7 +43,9 @@ export function CharacterHistory({
             height="52"
             loading="lazy"
           />
-          <figcaption>{translateContent(meaning, language)}</figcaption>
+          <figcaption>
+            <ChineseText text={translateContent(meaning, language)} />
+          </figcaption>
         </figure>
       )}
       <div className="stroke-progression-header">
@@ -78,10 +81,12 @@ export function CharacterHistory({
                   <img src={`${assetPath}${form.file}`} alt="" loading="lazy" />
                 </div>
                 <figcaption>
-                  {translateContent(form.label, language)}
+                  <ChineseText text={translateContent(form.label, language)} />
                   {form.period && (
                     <span className="history-period">
-                      {translateContent(form.period, language)}
+                      <ChineseText
+                        text={translateContent(form.period, language)}
+                      />
                     </span>
                   )}
                 </figcaption>
@@ -98,7 +103,7 @@ export function CharacterHistory({
                     : "zh-Hans"
                 }
               >
-                {character}
+                <ChineseText text={character} />
               </div>
               <figcaption>{t("Modern")}</figcaption>
             </figure>
@@ -107,13 +112,18 @@ export function CharacterHistory({
       </div>
       {!formsOnly && origin && (
         <div className="history-origin">
-          <p>{translateContent(origin.text, language)}</p>
+          <p>
+            <ChineseText text={translateContent(origin.text, language)} />
+          </p>
           <p className="history-sources">
             {origin.sources.map((source, index) => (
               <React.Fragment key={source.url}>
                 {index > 0 && " · "}
                 <a href={source.url} target="_blank" rel="noreferrer">
-                  {translateContent(source.label, language)} ↗
+                  <ChineseText
+                    text={translateContent(source.label, language)}
+                  />{" "}
+                  ↗
                 </a>
               </React.Fragment>
             ))}

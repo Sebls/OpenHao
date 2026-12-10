@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { useI18n } from "../../i18n/I18n.tsx";
 import type { RefObject } from "react";
 import { useEffect, useState } from "react";
@@ -79,8 +80,14 @@ export function LearningDetails({
           </span>
         </button>
       </div>
-      <h2 lang="zh-CN">{entry.form}</h2>
-      {!practiceHelp && <p className="meaning">{entry.meaning}</p>}
+      <h2 lang="zh-CN">
+        <ChineseText text={entry.form} />
+      </h2>
+      {!practiceHelp && (
+        <p className="meaning">
+          <ChineseText text={entry.meaning} />
+        </p>
+      )}
       <div className="pronunciation">
         <span className="field-label">Pinyin</span>
         <div className="pronunciation-transcription">
@@ -140,10 +147,16 @@ export function LearningDetails({
           </p>
         </div>
         {!practiceHelp && entry.pronunciationNote && (
-          <p className="pronunciation-note">{entry.pronunciationNote}</p>
+          <p className="pronunciation-note">
+            <ChineseText text={entry.pronunciationNote} />
+          </p>
         )}
       </div>
-      {!practiceHelp && entry.explanation && <p>{entry.explanation}</p>}
+      {!practiceHelp && entry.explanation && (
+        <p>
+          <ChineseText text={entry.explanation} />
+        </p>
+      )}
       <ToneContours entry={entry} entries={content.entries.entries} />
       <StrokeOrder
         key={`stroke-order:${entry.id}`}
@@ -177,7 +190,10 @@ export function LearningDetails({
                         disabled={!a}
                         onClick={() => a && choose(a)}
                       >
-                        <span lang="zh-CN">{e.form}</span> · {e.meaning}
+                        <span lang="zh-CN">
+                          <ChineseText text={e.form} />
+                        </span>{" "}
+                        · <ChineseText text={e.meaning} />
                       </button>
                     )
                   );
@@ -188,19 +204,23 @@ export function LearningDetails({
           {entry.grammar && (
             <details>
               <summary>{t("How it works")}</summary>
-              <p>{entry.grammar}</p>
+              <p>
+                <ChineseText text={entry.grammar} />
+              </p>
             </details>
           )}
           <details>
             <summary>{t("In the original")}</summary>
             <p lang="zh-CN">
-              {
-                content.layout.lines.find(
-                  (l) =>
-                    l.start <= active.anchors[0].start &&
-                    l.end >= active.anchors[0].end,
-                )?.exactText
-              }
+              <ChineseText
+                text={
+                  content.layout.lines.find(
+                    (l) =>
+                      l.start <= active.anchors[0].start &&
+                      l.end >= active.anchors[0].end,
+                  )?.exactText
+                }
+              />
             </p>
             <div className="parts">
               {content.annotations.annotations
@@ -228,8 +248,10 @@ export function LearningDetails({
                   return (
                     context && (
                       <button key={a.id} onClick={() => choose(a)}>
-                        <span lang="zh-CN">{context.form}</span> ·{" "}
-                        {context.meaning}
+                        <span lang="zh-CN">
+                          <ChineseText text={context.form} />
+                        </span>{" "}
+                        · <ChineseText text={context.meaning} />
                       </button>
                     )
                   );
