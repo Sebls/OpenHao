@@ -887,8 +887,13 @@ export function App() {
           )}
           <div style={{ display: view === "reader" ? "block" : "none" }}>
             <div className="reader-tools">
-              <div>
+              <div
+                className="page-navigation"
+                role="group"
+                aria-label={t("Physical page")}
+              >
                 <button
+                  className="icon-control"
                   disabled={pageNo === 1}
                   onClick={() =>
                     m &&
@@ -900,10 +905,12 @@ export function App() {
                   }
                   aria-label={t("Previous page")}
                 >
-                  ←
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m14 6-6 6 6 6" />
+                  </svg>
                 </button>
                 <label>
-                  {t("Physical page")}{" "}
+                  <span className="sr-only">{t("Physical page")}</span>
                   <select
                     value={pageNo}
                     onChange={(e) =>
@@ -926,6 +933,7 @@ export function App() {
                   </select>
                 </label>
                 <button
+                  className="icon-control"
                   disabled={pageNo === m?.source.pageCount}
                   onClick={() =>
                     m &&
@@ -937,7 +945,9 @@ export function App() {
                   }
                   aria-label={t("Next page")}
                 >
-                  →
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m10 6 6 6-6 6" />
+                  </svg>
                 </button>
               </div>
               <div>
