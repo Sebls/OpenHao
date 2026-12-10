@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { useId, useState } from "react";
 import type { Entry } from "../../../contracts/content.ts";
@@ -84,7 +85,7 @@ export function StrokeOrder({
                       aria-controls={viewerId}
                       onClick={() => setSelectedIndex(index)}
                     >
-                      {character}
+                      <ChineseText text={character} />
                     </button>
                   ))}
                 </div>

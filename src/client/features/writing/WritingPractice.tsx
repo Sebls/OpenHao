@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { useEffect, useRef, useState } from "react";
 import { WritingBoard } from "./WritingBoard.tsx";
@@ -96,7 +97,7 @@ export function WritingPractice({
           : t("WRITING PRACTICE · STROKE ORDER")}
       </p>
       <h2 ref={heading} tabIndex={-1} lang="zh-CN">
-        {s.form}
+        <ChineseText text={s.form} />
       </h2>
       <p>{s.meaning}</p>
       {s.pinyin && (
