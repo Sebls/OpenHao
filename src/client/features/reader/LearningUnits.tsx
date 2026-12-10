@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { translateContent } from "../../i18n/content.ts";
 import type { MouseEvent } from "react";
@@ -74,7 +75,9 @@ export function LearningUnits({
                 aria-pressed={active?.id === a.id}
                 onClick={(event) => choose(a, event)}
               >
-                <span lang="zh-CN">{e?.form}</span>
+                <span lang="zh-CN">
+                  <ChineseText text={e?.form} />
+                </span>
                 <small>{pinyin(e)}</small>
                 {occurrence && (
                   <small>
@@ -104,7 +107,7 @@ export function LearningUnits({
           role="region"
           aria-label={t("Scrollable transcription")}
         >
-          {content.text}
+          <ChineseText text={content.text} />
         </pre>
       </details>
       <details>
