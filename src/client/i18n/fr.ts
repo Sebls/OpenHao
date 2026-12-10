@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Voices update automatically when you return to the page.":
+    "Sur Mac, ajoutez des voix chinoises dans Réglages Système → Accessibilité → Lire et énoncer (Contenu énoncé sur les anciennes versions). Les voix se mettent à jour automatiquement à votre retour sur la page.",
+
   "{count} review": "{count} évaluation",
   New: "Nouvelle",
   "Your cards": "Vos cartes",

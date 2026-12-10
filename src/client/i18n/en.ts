@@ -1,5 +1,8 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Voices update automatically when you return to the page.":
+    "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Voices update automatically when you return to the page.",
+
   "{count} review": "{count} review",
   New: "New",
   "Your cards": "Your cards",

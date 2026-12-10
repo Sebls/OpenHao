@@ -68,9 +68,6 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
         >
           {t(previewing ? "Stop preview" : "Preview voice")}
         </button>
-        <button type="button" onClick={speech.refreshVoices}>
-          {t("Refresh voices")}
-        </button>
       </div>
       <p lang="zh-CN">{preview}</p>
       <p role="status">{speech.status}</p>
@@ -88,7 +85,7 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
       </p>
       <p>
         {t(
-          "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Then refresh voices or reopen your browser.",
+          "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Voices update automatically when you return to the page.",
         )}
       </p>
     </section>
