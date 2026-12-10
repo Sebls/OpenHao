@@ -3,6 +3,7 @@
   font:
     16px/1.6 "Geist Variable",
     "Geist",
+    var(--chinese-font, "PingFang SC"),
     "PingFang SC",
     "Microsoft YaHei",
     sans-serif;
@@ -21,7 +22,42 @@
   --correct-surface: #edf8f0;
   --incorrect: #b42318;
   --incorrect-surface: #fff1f0;
-  --mono: "Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
+  --mono:
+    "Geist Mono Variable", "Geist Mono", var(--chinese-font, "PingFang SC"),
+    ui-monospace, monospace;
   color: var(--text);
   background: var(--canvas);
+}
+
+/* Local-only faces restricted to Chinese: Latin, pinyin and IPA keep Geist. */
+@font-face {
+  font-family: "OpenHao Kai";
+  src: local("Kaiti SC"), local("STKaiti"), local("KaiTi");
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+20000-323AF;
+}
+@font-face {
+  font-family: "OpenHao Song";
+  src: local("Songti SC"), local("STSong"), local("SimSun");
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+20000-323AF;
+}
+@font-face {
+  font-family: "OpenHao Hei";
+  src: local("Heiti SC"), local("STHeiti"), local("Microsoft YaHei");
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+20000-323AF;
+}
+:root[data-chinese-font="kai"] {
+  --chinese-font: "OpenHao Kai";
+}
+:root[data-chinese-font="song"] {
+  --chinese-font: "OpenHao Song";
+}
+:root[data-chinese-font="hei"] {
+  --chinese-font: "OpenHao Hei";
+}
+
+/* Only marked Hanzi runs scale; adjacent Latin and the brand keep their metrics. */
+.chinese-text {
+  font-size: calc(1em * var(--chinese-size, 1));
+  font-weight: var(--chinese-weight, inherit);
+  font-synthesis: var(--chinese-synthesis, none);
 }

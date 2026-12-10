@@ -906,6 +906,40 @@ small {
   white-space: nowrap;
   border: 0;
 }
+/* The brand has its own fixed font stack, independent of study preferences. */
+.brand > span {
+  font-family:
+    "Geist Variable", "Geist", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.study-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.chinese-font-sample {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.chinese-font-sample h4 {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+.chinese-font-sample p {
+  font-size: 1.75rem;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 0;
+}
+[data-font-preview="kai"] {
+  font-family: "Geist Variable", "OpenHao Kai", serif;
+}
+[data-font-preview="song"] {
+  font-family: "Geist Variable", "OpenHao Song", serif;
+}
+[data-font-preview="hei"] {
+  font-family: "Geist Variable", "OpenHao Hei", sans-serif;
+}
 @media (pointer: coarse) {
   .reader-tools .icon-control,
   .reader-tools select,
@@ -917,8 +951,27 @@ small {
   }
 }
 
-.study-icon {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+[data-font-preview="default"] {
+  font-family:
+    "Geist Variable", "Geist", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.font-save-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 0.875rem;
+}
+
+.chinese-typography-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 400px) {
+  .chinese-typography-controls {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
