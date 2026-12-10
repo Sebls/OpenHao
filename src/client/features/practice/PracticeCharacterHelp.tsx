@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import {
   useEffect,
   useId,
@@ -94,7 +95,8 @@ export function PracticeCharacterHelp({
   };
   const renderText = (text: string, location: string) =>
     text.split(/(\p{Script=Han})/u).map((character, index) => {
-      if (!characters.has(character)) return character;
+      if (!characters.has(character))
+        return <ChineseText key={index} text={character} />;
       const id = `${location}:${index}`;
       return (
         <button
@@ -102,7 +104,9 @@ export function PracticeCharacterHelp({
           type="button"
           className="practice-character"
           lang="zh-CN"
-          aria-label={t("Character help: {character}", { character })}
+          aria-label={t("Character help: {character}", {
+            character,
+          })}
           aria-expanded={selected?.id === id}
           aria-controls={selected?.id === id ? helpId : undefined}
           onKeyDown={(event) => {
@@ -121,7 +125,7 @@ export function PracticeCharacterHelp({
             }
           }}
         >
-          {character}
+          <ChineseText text={character} />
         </button>
       );
     });

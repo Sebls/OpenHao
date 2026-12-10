@@ -53,3 +53,21 @@ export function localizedDocumentGroups(
     documents.filter((manifest) => manifest.translationLanguage === language),
   );
 }
+
+/** Older v1 translations may share a source without explicit variant metadata. */
+export function translatedVariant(
+  documents: Manifest[],
+  current: Manifest,
+  language: TranslationLanguage,
+): Manifest | undefined {
+  const candidates = documents.filter(
+    (candidate) =>
+      candidate.translationLanguage === language &&
+      (current.variantGroup
+        ? candidate.variantGroup === current.variantGroup
+        : !candidate.variantGroup &&
+          candidate.source.sha256 === current.source.sha256),
+  );
+  // Never pick an arbitrary package when several editions use the same PDF.
+  return candidates.length === 1 ? candidates[0] : undefined;
+}

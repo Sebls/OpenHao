@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { useI18n } from "../../i18n/I18n.tsx";
 import type { Catalog, Manifest } from "../../../contracts/content.ts";
 import { useSequenceLayout } from "../../ui/SequenceLayout.tsx";
@@ -145,7 +146,9 @@ export function Library({
               aria-label={documentTitle(manifest, language)}
             >
               <div className="book-mark" aria-hidden="true">
-                <span lang="zh-CN">你好</span>
+                <span lang="zh-CN">
+                  <ChineseText text="你好" />
+                </span>
                 <small>{t("MANDARIN · BEGINNER")}</small>
               </div>
               <div className="document-content">

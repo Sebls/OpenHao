@@ -18,6 +18,7 @@ import type {
 } from "../../contracts/content.ts";
 import { getCatalog, getDocument } from "../api/library.ts";
 import { LearningDetails } from "../features/learning-details/LearningDetails.tsx";
+import { translatedVariant } from "../features/library/variants.ts";
 import { documentTitle } from "../features/library/documentTitle.ts";
 import { flashcardReducer } from "../features/flashcards/model.ts";
 import { Flashcards } from "../features/flashcards/Flashcards.tsx";
@@ -217,8 +218,10 @@ export function App() {
         const firstReady =
           data.manifest.pages.find((p) => p.state === "ready")?.pageNumber || 1;
         const isVariant =
-          doc?.manifest.variantGroup &&
-          doc.manifest.variantGroup === data.manifest.variantGroup;
+          doc &&
+          (doc.manifest.variantGroup
+            ? doc.manifest.variantGroup === data.manifest.variantGroup
+            : doc.manifest.source.sha256 === data.manifest.source.sha256);
         if (!isVariant) {
           lastReaderPage.current = firstReady;
           lastReaderRoute.current = null;
@@ -248,11 +251,7 @@ export function App() {
   }, [routeDocId, catalogLoaded, catalog.documents, doc, route, language, t]);
 
   const m = doc?.manifest;
-  const variants = m?.variantGroup
-    ? catalog.documents.filter(
-        (candidate) => candidate.variantGroup === m.variantGroup,
-      )
-    : [];
+
   const activeDocMatchesRoute = Boolean(
     m &&
     route &&
@@ -530,6 +529,14 @@ export function App() {
 
   function choose(a: Annotation, event?: MouseEvent<HTMLElement>) {
     if (!m) return;
+    if (active?.id === a.id) {
+      const selectedEntry = content?.entries.entries.find(
+        (e) => e.id === a.entryId,
+      );
+      if (selectedEntry)
+        speech.speak(selectedEntry.speechTarget || selectedEntry.form);
+      return;
+    }
     if (event?.currentTarget instanceof HTMLElement)
       trigger.current = event.currentTarget;
     else if (!active) trigger.current = null;
@@ -779,9 +786,8 @@ export function App() {
               speech.stop();
               setError("");
               setNotice("");
-              const counterpart = variants.find(
-                (candidate) => candidate.translationLanguage === next,
-              );
+              const counterpart =
+                m && translatedVariant(catalog.documents, m, next);
               if (route && route.view !== "library" && counterpart) {
                 navigate(
                   { ...route, documentId: counterpart.documentId },
@@ -881,8 +887,13 @@ export function App() {
           )}
           <div style={{ display: view === "reader" ? "block" : "none" }}>
             <div className="reader-tools">
-              <div>
+              <div
+                className="page-navigation"
+                role="group"
+                aria-label={t("Physical page")}
+              >
                 <button
+                  className="icon-control"
                   disabled={pageNo === 1}
                   onClick={() =>
                     m &&
@@ -894,10 +905,12 @@ export function App() {
                   }
                   aria-label={t("Previous page")}
                 >
-                  ←
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m14 6-6 6 6 6" />
+                  </svg>
                 </button>
                 <label>
-                  {t("Physical page")}{" "}
+                  <span className="sr-only">{t("Physical page")}</span>
                   <select
                     value={pageNo}
                     onChange={(e) =>
@@ -920,6 +933,7 @@ export function App() {
                   </select>
                 </label>
                 <button
+                  className="icon-control"
                   disabled={pageNo === m?.source.pageCount}
                   onClick={() =>
                     m &&
@@ -931,7 +945,9 @@ export function App() {
                   }
                   aria-label={t("Next page")}
                 >
-                  →
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m10 6 6 6-6 6" />
+                  </svg>
                 </button>
               </div>
               <div>

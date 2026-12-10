@@ -1,5 +1,30 @@
 /** English source messages are stable translation keys. Keep complete sentences together. */
 export const en = {
+  "Chinese font size": "Chinese font size",
+  "Chinese font weight": "Chinese font weight",
+  Regular: "Regular",
+  Bold: "Bold",
+
+  "Preview the selected font, then save to apply it across the site. Latin text and the OpenHao logo stay unchanged.":
+    "Preview the selected font, then save to apply it across the site. Latin text and the OpenHao logo stay unchanged.",
+  "Font preview": "Font preview",
+  "Save configuration": "Save configuration",
+  "Configuration saved": "Configuration saved",
+
+  General: "General",
+  "Chinese font": "Chinese font",
+  "Kaiti · brush-style strokes": "Kaiti · brush-style strokes",
+  "Songti · print style": "Songti · print style",
+  "Heiti · simple sans serif": "Heiti · simple sans serif",
+  "Compare the samples before choosing. Latin text, the OpenHao logo, original PDFs, and stroke diagrams keep their appearance.":
+    "Compare the samples before choosing. Latin text, the OpenHao logo, original PDFs, and stroke diagrams keep their appearance.",
+  "These fonts use local system families: Kaiti SC, Songti SC, and Heiti SC. Other devices use the closest available fallback.":
+    "These fonts use local system families: Kaiti SC, Songti SC, and Heiti SC. Other devices use the closest available fallback.",
+  "The Chinese font applies to this session only because browser storage is unavailable.":
+    "The Chinese font applies to this session only because browser storage is unavailable.",
+  "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Voices update automatically when you return to the page.":
+    "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Voices update automatically when you return to the page.",
+
   "{count} review": "{count} review",
   New: "New",
   "Your cards": "Your cards",

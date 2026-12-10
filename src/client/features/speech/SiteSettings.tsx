@@ -1,6 +1,8 @@
 import { useId, useRef, useState } from "react";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { HeaderAction, SettingsIcon } from "../../ui/HeaderAction.tsx";
+import { ChineseFontSettings } from "../../ui/ChineseFontSettings.tsx";
+import { StudyIcon } from "../../ui/StudyIcon.tsx";
 import { VoiceSettings } from "./VoiceSettings.tsx";
 import type { Speech } from "./useSpeech.ts";
 
@@ -18,9 +20,9 @@ export function SiteSettings({
 }) {
   const { t } = useI18n();
   const dialog = useRef<HTMLDialogElement>(null);
-  const [section, setSection] = useState<"voice" | "reader" | "flashcards">(
-    "voice",
-  );
+  const [section, setSection] = useState<
+    "general" | "voice" | "reader" | "flashcards"
+  >("voice");
   const id = useId();
   return (
     <>
@@ -46,10 +48,18 @@ export function SiteSettings({
             <nav aria-label={t("Settings sections")}>
               <button
                 type="button"
+                aria-current={section === "general" ? "page" : undefined}
+                onClick={() => setSection("general")}
+              >
+                <StudyIcon kind="general" />
+                {t("General")}
+              </button>
+              <button
+                type="button"
                 aria-current={section === "voice" ? "page" : undefined}
                 onClick={() => setSection("voice")}
               >
-                <span aria-hidden="true">♫</span>
+                <StudyIcon kind="voice" />
                 {t("Voice settings")}
               </button>
               <button
@@ -57,7 +67,7 @@ export function SiteSettings({
                 aria-current={section === "reader" ? "page" : undefined}
                 onClick={() => setSection("reader")}
               >
-                <span aria-hidden="true">▥</span>
+                <StudyIcon kind="reader" />
                 {t("Reader")}
               </button>
               <button
@@ -65,7 +75,7 @@ export function SiteSettings({
                 aria-current={section === "flashcards" ? "page" : undefined}
                 onClick={() => setSection("flashcards")}
               >
-                <span aria-hidden="true">▤</span>
+                <StudyIcon kind="flashcards" />
                 {t("Flashcards")}
               </button>
             </nav>
@@ -79,7 +89,10 @@ export function SiteSettings({
             >
               <span aria-hidden="true">✕</span>
             </button>
-            {section === "voice" ? (
+            <div hidden={section !== "general"}>
+              <ChineseFontSettings />
+            </div>
+            {section === "general" ? null : section === "voice" ? (
               <>
                 <p className="settings-description">
                   {t(

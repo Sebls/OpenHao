@@ -47,10 +47,17 @@ export function useSpeech() {
   useEffect(() => {
     if (!window.speechSynthesis) return;
     refreshVoices();
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") refreshVoices();
+    };
     speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    window.addEventListener("focus", refreshVoices);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
     return () => {
       utteranceId.current++;
       speechSynthesis.removeEventListener("voiceschanged", refreshVoices);
+      window.removeEventListener("focus", refreshVoices);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
       speechSynthesis.cancel();
       clearTimeout(timer.current);
     };

@@ -1,6 +1,31 @@
 import type { MessageKey } from "./en.ts";
 
 export const fr = {
+  "Chinese font size": "Taille des caractères chinois",
+  "Chinese font weight": "Graisse des caractères chinois",
+  Regular: "Normale",
+  Bold: "Gras",
+
+  "Preview the selected font, then save to apply it across the site. Latin text and the OpenHao logo stay unchanged.":
+    "Prévisualisez la police choisie, puis enregistrez pour l’appliquer au site. Le texte latin et le logo OpenHao restent inchangés.",
+  "Font preview": "Aperçu de la police",
+  "Save configuration": "Enregistrer la configuration",
+  "Configuration saved": "Configuration enregistrée",
+
+  General: "Général",
+  "Chinese font": "Police chinoise",
+  "Kaiti · brush-style strokes": "Kaiti · traits au pinceau",
+  "Songti · print style": "Songti · style imprimé",
+  "Heiti · simple sans serif": "Heiti · sans empattement",
+  "Compare the samples before choosing. Latin text, the OpenHao logo, original PDFs, and stroke diagrams keep their appearance.":
+    "Comparez les exemples avant de choisir. Le texte latin, le logo OpenHao, les PDF originaux et les diagrammes des traits conservent leur apparence.",
+  "These fonts use local system families: Kaiti SC, Songti SC, and Heiti SC. Other devices use the closest available fallback.":
+    "Ces polices utilisent les familles locales du système : Kaiti SC, Songti SC et Heiti SC. Les autres appareils utilisent une police de remplacement disponible.",
+  "The Chinese font applies to this session only because browser storage is unavailable.":
+    "La police chinoise ne s’applique qu’à cette session, car le stockage du navigateur est indisponible.",
+  "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Voices update automatically when you return to the page.":
+    "Sur Mac, ajoutez des voix chinoises dans Réglages Système → Accessibilité → Lire et énoncer (Contenu énoncé sur les anciennes versions). Les voix se mettent à jour automatiquement à votre retour sur la page.",
+
   "{count} review": "{count} évaluation",
   New: "Nouvelle",
   "Your cards": "Vos cartes",

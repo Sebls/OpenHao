@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { useId } from "react";
 import { useI18n } from "../../i18n/I18n.tsx";
 import { speakingRates } from "./preferences.ts";
@@ -68,11 +69,10 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
         >
           {t(previewing ? "Stop preview" : "Preview voice")}
         </button>
-        <button type="button" onClick={speech.refreshVoices}>
-          {t("Refresh voices")}
-        </button>
       </div>
-      <p lang="zh-CN">{preview}</p>
+      <p lang="zh-CN">
+        <ChineseText text={preview} />
+      </p>
       <p role="status">{speech.status}</p>
       {!speech.preferencesSaved && (
         <p role="status">
@@ -88,7 +88,7 @@ export function VoiceSettings({ speech }: { speech: Speech }) {
       </p>
       <p>
         {t(
-          "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Then refresh voices or reopen your browser.",
+          "On Mac, add Chinese voices in System Settings → Accessibility → Read & Speak (Spoken Content on older versions). Voices update automatically when you return to the page.",
         )}
       </p>
     </section>

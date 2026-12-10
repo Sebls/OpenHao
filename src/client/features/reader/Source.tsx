@@ -1,3 +1,4 @@
+import { ChineseText } from "../../ui/ChineseText.tsx";
 import { useI18n } from "../../i18n/I18n.tsx";
 import * as pdfjs from "pdfjs-dist";
 import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -206,8 +207,10 @@ export function Source({
             className="preview"
             style={{ left: Math.max(0, preview.x), top: preview.y + 30 }}
           >
-            <strong lang="zh-CN">{preview.entry.form}</strong> ·{" "}
-            {pinyin(preview.entry)}
+            <strong lang="zh-CN">
+              <ChineseText text={preview.entry.form} />
+            </strong>{" "}
+            · {pinyin(preview.entry)}
             <br />
             {preview.entry.meaning}
           </div>
