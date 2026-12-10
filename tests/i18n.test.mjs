@@ -94,3 +94,51 @@ test("localized libraries include only exact-language variants, with no English 
   assert.deepEqual(localizedDocumentGroups([englishOnly], "fr"), []);
   assert.deepEqual(documents, [englishOnly, pairEn, pairFr, frenchOnly]);
 });
+
+test("language switching finds legacy translations by exact PDF identity", async () => {
+  const { translatedVariant } =
+    await import("../src/client/features/library/variants.ts");
+  const english = {
+    documentId: "book",
+    translationLanguage: "en",
+    source: { sha256: "same-pdf" },
+  };
+  const french = {
+    documentId: "book-fr",
+    translationLanguage: "fr",
+    source: { sha256: "same-pdf" },
+  };
+  const other = {
+    ...french,
+    documentId: "other",
+    source: { sha256: "other-pdf" },
+  };
+  assert.equal(
+    translatedVariant([english, french, other], english, "fr"),
+    french,
+  );
+  assert.equal(translatedVariant([english, french], french, "en"), english);
+  assert.equal(translatedVariant([english, other], english, "fr"), undefined);
+  assert.equal(
+    translatedVariant(
+      [english, french, { ...french, documentId: "ambiguous" }],
+      english,
+      "fr",
+    ),
+    undefined,
+  );
+  const groupedEnglish = { ...english, variantGroup: "explicit" };
+  const groupedFrench = { ...other, variantGroup: "explicit" };
+  assert.equal(
+    translatedVariant(
+      [groupedEnglish, groupedFrench, french],
+      groupedEnglish,
+      "fr",
+    ),
+    groupedFrench,
+  );
+  assert.equal(
+    translatedVariant([groupedEnglish, french], groupedEnglish, "fr"),
+    undefined,
+  );
+});

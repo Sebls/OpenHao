@@ -18,6 +18,7 @@ import type {
 } from "../../contracts/content.ts";
 import { getCatalog, getDocument } from "../api/library.ts";
 import { LearningDetails } from "../features/learning-details/LearningDetails.tsx";
+import { translatedVariant } from "../features/library/variants.ts";
 import { documentTitle } from "../features/library/documentTitle.ts";
 import { flashcardReducer } from "../features/flashcards/model.ts";
 import { Flashcards } from "../features/flashcards/Flashcards.tsx";
@@ -217,8 +218,10 @@ export function App() {
         const firstReady =
           data.manifest.pages.find((p) => p.state === "ready")?.pageNumber || 1;
         const isVariant =
-          doc?.manifest.variantGroup &&
-          doc.manifest.variantGroup === data.manifest.variantGroup;
+          doc &&
+          (doc.manifest.variantGroup
+            ? doc.manifest.variantGroup === data.manifest.variantGroup
+            : doc.manifest.source.sha256 === data.manifest.source.sha256);
         if (!isVariant) {
           lastReaderPage.current = firstReady;
           lastReaderRoute.current = null;
@@ -248,11 +251,7 @@ export function App() {
   }, [routeDocId, catalogLoaded, catalog.documents, doc, route, language, t]);
 
   const m = doc?.manifest;
-  const variants = m?.variantGroup
-    ? catalog.documents.filter(
-        (candidate) => candidate.variantGroup === m.variantGroup,
-      )
-    : [];
+
   const activeDocMatchesRoute = Boolean(
     m &&
     route &&
@@ -779,9 +778,8 @@ export function App() {
               speech.stop();
               setError("");
               setNotice("");
-              const counterpart = variants.find(
-                (candidate) => candidate.translationLanguage === next,
-              );
+              const counterpart =
+                m && translatedVariant(catalog.documents, m, next);
               if (route && route.view !== "library" && counterpart) {
                 navigate(
                   { ...route, documentId: counterpart.documentId },
