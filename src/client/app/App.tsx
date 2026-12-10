@@ -529,6 +529,14 @@ export function App() {
 
   function choose(a: Annotation, event?: MouseEvent<HTMLElement>) {
     if (!m) return;
+    if (active?.id === a.id) {
+      const selectedEntry = content?.entries.entries.find(
+        (e) => e.id === a.entryId,
+      );
+      if (selectedEntry)
+        speech.speak(selectedEntry.speechTarget || selectedEntry.form);
+      return;
+    }
     if (event?.currentTarget instanceof HTMLElement)
       trigger.current = event.currentTarget;
     else if (!active) trigger.current = null;
